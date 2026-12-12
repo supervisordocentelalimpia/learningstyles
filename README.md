@@ -18,6 +18,16 @@ The old version rendered the entire site through Apps Script and could fail to l
 
 The web app is deliberately not a public spreadsheet. The API validates submitted data; recovery tokens authenticate access to individual enrollment records, are hashed in the sheet, and must be treated as passwords. Anonymous enrollment is not identity verification. Limit distribution to intended participants, restrict administrative access, define retention and monitor for unauthorized/spam registrations. The course is open-resource, not a proctored exam. Answer keys in the public curriculum are inspectable. Do not put national IDs or credentials into the repository or URL.
 
+## Short recovery codes
+
+New registrations use a random 16-character code, displayed in four groups of four, with no 0, 1, I or O. The browser derives the existing 64-character API token from this code using SHA-256 with the domain prefix learning-styles/recovery/v1:. The API and sheet schema do not change; previously issued 64-character codes remain valid until explicitly replaced. The short code has 80 bits of random entropy. It is an access credential, not an identifier. Keep it private. Do not recover accounts using national ID alone.
+
+After registration the participant sees the code and can copy it or save a private text file. Reopening the same browser normally restores the session. A new browser accepts either code format, ignoring spaces, hyphens and case. Unsynchronized local work remains on its original browser.
+
+**If a participant loses the code:** the administrator can install the optional [RecoveryAdmin.gs](apps-script/RecoveryAdmin.gs) in the existing spreadsheet-bound Apps Script project (add a script file, paste, save, reload the private spreadsheet). If the project already defines onOpen, merge only the menu creation into it rather than defining onOpen twice. After identity verification, select a single row in Enrollments, choose Course recovery > Replace selected participant code, and confirm. The tool replaces only the stored credential hash, preserves grades and progress, and attempts to record RECOVERY_REISSUED in Course Events. Deliver the new code privately. The old credential becomes invalid. No new web app deployment is needed for this optional editor-only tool; the existing Code.gs JSON API must already be deployed. Test on a private test spreadsheet before using it on a real participant.
+
+The course removes utm_* tracking parameters from its address bar on load and includes a Copy course link button using the canonical URL.
+
 ## Curriculum
 
 Orientation and Diagnostic Test 1: 20 min; four modules of 50 min each (Foundations, Visual Learners, Auditory Learners, Kinesthetic Learners); Diagnostic Test 2: 20 min. Total 240 planned minutes, not verified seat time.
