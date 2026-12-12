@@ -1,46 +1,38 @@
 # LEARNING STYLES
 
-Self-paced EFL professional development. **4 academic hours / 240 planned minutes (60 minutes per hour).** Release 2.0.
+Self-paced EFL professional development. **4 academic hours / 240 planned minutes (60 minutes per hour).** Curriculum 2.0.
 
-## Course pathway
+## Official course
 
-- Registration, orientation, diagnostic: 20 min.
-- Module 1 — Learning Styles: Approaches & Facts: 50 min.
-- Module 2 — Visual Learners: 50 min.
-- Module 3 — Auditory Learners: 50 min.
-- Module 4 — Kinesthetic Learners: 50 min.
-- Final assessment and comparison: 20 min.
+[Open Learning Styles](https://supervisordocentelalimpia.github.io/learningstyles/). The full course, registration form, diagnostics, lessons and certificate interface are hosted on GitHub Pages. No participant is redirected to an Apps Script web page. The browser sends registration and assessment requests as HTTPS POST JSON bodies to the Apps Script endpoint configured in course.json. Only the API communicates with the private spreadsheet. The standalone preview.html file is for testing without personal information and cannot issue a verified certificate.
 
-Each module includes readings, video lessons, flashcards, adaptive Learn, and a quiz. The course discusses preferences critically, without assuming matching instruction to a fixed sensory type improves learning. The initial diagnostic is not graded. The first final attempt is compared with the diagnostic overall and by domain; both use the same items with shuffled order and choices. Practice effects are possible. The best final score counts toward certification.
+## Required update to the existing Apps Script deployment
 
-The original 12-item preference questionnaire assigns one unweighted point per selected category; each score is choices in category divided by 12, multiplied by 100. It has no psychometric validation, norms, or diagnostic cutoffs. The donut and item-by-item scoring make that transparent.
+The old version rendered the entire site through Apps Script and could fail to load remote files. The new Code.gs is a self-contained JSON service, with the assessment answer manifest bundled. It does not retrieve the HTML or curriculum from GitHub.
 
-## Preview and official course
+1. In the existing private spreadsheet, open Extensions > Apps Script and replace all of Code.gs with [apps-script/Code.gs](apps-script/Code.gs). Save.
+2. Select the function **setupCourse** and Run. Approve permissions. This binds the private spreadsheet and validates the existing Enrollments and Course Events headers. Do not share the spreadsheet publicly.
+3. Deploy > Manage deployments > Edit (pencil) > New version. Execute as the owner. For requests from GitHub Pages without Google login, the web app must allow anonymous access (Anyone), if permitted by your organization's policy. Do not change the spreadsheet's sharing settings. If anonymous web apps are prohibited, do not bypass the policy; use an approved authenticated hosting architecture.
+4. Deploy the new version, retaining the existing /exec endpoint. Open /exec directly to check the health response. Expected: {"ok":true,"data":{"service":"learning-styles","apiVersion":2,"version":"2.0","ready":true}}. A JSON response, not a second course page, is correct. If setup is incomplete or headers do not match, the health response reports the category without exposing IDs.
+5. Open GitHub Pages and test registration with a fictitious participant in a separate private test spreadsheet before distributing the production course. Confirm that enrollment, diagnostic, assessment, certificate and download request are recorded. The browser reports a connection failure rather than falsely confirming registration.
 
-[GitHub Pages](https://supervisordocentelalimpia.github.io/learningstyles/) and [preview.html](preview.html) are previews; they do not collect national IDs or issue verified certificates. For actual registration, learners open the existing Apps Script web app's /exec URL. The public preview's Start the course button opens the official registration URL configured in course.json. [Official registration and course](https://script.google.com/macros/s/AKfycbwuZSfzg8DmH2TU4MTL4BS0Wp_XX4xjv3Z8_AQWX5WVVp6iKvd7popDaX4yZhaZuOgozA/exec). Never embed credentials or personal records.
+The web app is deliberately not a public spreadsheet. The API validates submitted data; recovery tokens authenticate access to individual enrollment records, are hashed in the sheet, and must be treated as passwords. Anonymous enrollment is not identity verification. Limit distribution to intended participants, restrict administrative access, define retention and monitor for unauthorized/spam registrations. The course is open-resource, not a proctored exam. Answer keys in the public curriculum are inspectable. Do not put national IDs or credentials into the repository or URL.
 
-The official Apps Script home page collects full name, national identity number and consent before the diagnostic. The server already uses the existing Enrollments and Course Events sheets. Do not change their original headers. No spreadsheet rebuild is needed.
+## Curriculum
 
-## Update an already deployed Apps Script
+Orientation and Diagnostic Test 1: 20 min; four modules of 50 min each (Foundations, Visual Learners, Auditory Learners, Kinesthetic Learners); Diagnostic Test 2: 20 min. Total 240 planned minutes, not verified seat time.
 
-The previous backend can serve the updated frontend and grade the new module/final quizzes when COURSE_REF is main, but it does not record diagnostic or first-final domain results on the server. They remain local until the new backend is deployed.
+Diagnostic Test 1 is ungraded and shows a completion confirmation only. Its score is recorded in the private sheet but omitted from participant API responses until the first final assessment. Diagnostic Test 2 displays both scores and percentage-point change, overall and by domain. The first final attempt is retained for comparison, the best final score is used for certification. The same questions with shuffled choices/order may create familiarity effects.
 
-To enable full before/after tracking, replace Code.gs in the existing bound Apps Script project with [apps-script/Code.gs](apps-script/Code.gs). Save. Keep the existing COURSE_SHEET_ID script property. If COURSE_REF pins an older SHA, set it to the reviewed release or main. Deploy > Manage deployments > Edit > New version > Deploy; keep the existing deployment and URL. Execute as owner, restrict access to authorized learners. No new spreadsheet or new registration scheme is needed. If setup has never been completed, run setupCourse_ from the editor or set COURSE_SHEET_ID directly.
+Learning preferences are scored transparently, one unweighted point per chosen category, not a validated diagnostic instrument. Module 1 includes three automatically corrected activation questions rather than an unreviewed brainstorm. Each module has a referenced video, a link to the original source, an alternative study resource and an automatically corrected question before completion. Video availability and embedding depend on the publisher and browser. No narrated slides or reset button.
 
-The updated backend stores the baseline and first-final result in the existing Progress JSON column and logs DIAGNOSTIC and FIRST_FINAL events. Late baseline synchronization is marked as such. The original worksheet schema is unchanged. Verify with a fictitious participant in a separate private test spreadsheet before distributing the production link.
+Adaptive Learn uses recognition, application, typed recall, delayed repetition of errors and scheduled review. Certification requires all study components, initial mastery, at least 80% in each module quiz and at least 80% in the final assessment. Use the same browser and device to preserve local progress; a private recovery code restores synchronized records. No reset of the existing storage namespace.
 
-## Progress and data handling
+## Files
+- index.html: hosted application, in-page registration, diagnostic comparison.
+- course.json: curriculum, references, video sources, checks and assessment bank.
+- preview.html: standalone embedded-data preview.
+- apps-script/Code.gs: self-contained JSON API for the existing sheet.
+- tests/release.cjs: release consistency checks.
 
-Use the same browser and device, avoid private mode, do not clear site data. There is no reset-preview button. Recovery codes can restore server-recorded enrollment progress. Version 1.1 local data remains under its original storage key; the revised curriculum uses a separate 2.0 namespace so earlier unrelated assessment results are not mislabeled as mastery of the new curriculum.
-
-Registration and verified certificates require the Apps Script version. National ID is stored in the restricted sheet, not public verification. Recovery tokens are hashed server-side; treat the private recovery code like a password. Preview certificates are clearly unverified. Course Events records requested downloads/prints, not evidence that a file was opened.
-
-## Video and references
-
-Each video lesson has the original source link and a relevant alternative study activity if the embed fails. Video publishers, network and browser policies can restrict playback. The introductory video was provided by the course administrator; its playback has not been independently confirmed. The other video links reference SEAL, British Council TeachingEnglish and ProLiteracy. No narrated slide lessons are included. Flashcards retain English speech synthesis where the browser supports it.
-
-Edit course.json for content and video links (replaceWith accepts an HTTPS MP4/WebM or supported YouTube URL). Edit index.html for the interface. Regenerate preview.html after changes. favicon.svg is the course icon. Do not publish identity records.
-
-## Validation
-
-Release 2.0 passed 58 simulated frontend checks and 28 mock backend checks, including diagnostic gating, adaptive practice, before/after comparison, retained first attempt, score calculation, preference scoring, certificate eligibility and recovery. No test participant was written to the actual spreadsheet. Live Google deployment, embedded video playback and device-specific audio require production acceptance testing.
+When changing graded assessment answers, update the bundled grading manifest in Code.gs and deploy the API again. When changing course content, regenerate preview.html. Do not claim production testing before verifying the actual browser-to-Apps-Script connection and video playback.
