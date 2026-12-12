@@ -1,42 +1,43 @@
-/**
- * LEARNING STYLES | Google Apps Script backend
- * Paste this entire file into the Apps Script project bound to the administrative
- * spreadsheet. Set Script Properties COURSE_SHEET_ID (spreadsheet ID) and
- * optionally COURSE_REF (a trusted GitHub commit SHA or main).
- * Deploy as a web app: execute as owner; restrict access to your approved audience.
- * Never publish the spreadsheet itself. No credentials or real data belong in GitHub.
+/** LEARNING STYLES | GitHub Pages JSON API
+ * Paste the complete file into the existing spreadsheet-bound Apps Script.
+ * Run setupCourse in the editor, then update the existing web app deployment.
+ * No spreadsheet ID, participant data or secrets are published in GitHub.
+ * The bundled grading manifest matches the 2.0 curriculum.
  */
-const COURSE_REPO_='https://raw.githubusercontent.com/supervisordocentelalimpia/learningstyles/';
+const RELEASE_GRADING_={"title":"LEARNING STYLES","duration":240,"version":"2.0","pass":80,"modules":[{"id":"m1","quiz":[{"a":3,"opts":[0,1,2,3]},{"a":0,"opts":[0,1,2,3]},{"a":1,"opts":[0,1,2,3]},{"a":2,"opts":[0,1,2,3]},{"a":3,"opts":[0,1,2,3]},{"a":0,"opts":[0,1,2,3]},{"a":1,"opts":[0,1,2,3]},{"a":2,"opts":[0,1,2,3]}]},{"id":"m2","quiz":[{"a":3,"opts":[0,1,2,3]},{"a":0,"opts":[0,1,2,3]},{"a":1,"opts":[0,1,2,3]},{"a":2,"opts":[0,1,2,3]},{"a":3,"opts":[0,1,2,3]},{"a":0,"opts":[0,1,2,3]},{"a":1,"opts":[0,1,2,3]},{"a":2,"opts":[0,1,2,3]}]},{"id":"m3","quiz":[{"a":3,"opts":[0,1,2,3]},{"a":0,"opts":[0,1,2,3]},{"a":1,"opts":[0,1,2,3]},{"a":2,"opts":[0,1,2,3]},{"a":3,"opts":[0,1,2,3]},{"a":0,"opts":[0,1,2,3]},{"a":1,"opts":[0,1,2,3]},{"a":2,"opts":[0,1,2,3]}]},{"id":"m4","quiz":[{"a":3,"opts":[0,1,2,3]},{"a":0,"opts":[0,1,2,3]},{"a":1,"opts":[0,1,2,3]},{"a":2,"opts":[0,1,2,3]},{"a":3,"opts":[0,1,2,3]},{"a":0,"opts":[0,1,2,3]},{"a":1,"opts":[0,1,2,3]},{"a":2,"opts":[0,1,2,3]}]}],"diagnostic":[{"a":3,"opts":[0,1,2,3],"domain":"m1"},{"a":0,"opts":[0,1,2,3],"domain":"m1"},{"a":1,"opts":[0,1,2,3],"domain":"m1"},{"a":2,"opts":[0,1,2,3],"domain":"m1"},{"a":3,"opts":[0,1,2,3],"domain":"m2"},{"a":0,"opts":[0,1,2,3],"domain":"m2"},{"a":1,"opts":[0,1,2,3],"domain":"m2"},{"a":2,"opts":[0,1,2,3],"domain":"m2"},{"a":3,"opts":[0,1,2,3],"domain":"m3"},{"a":0,"opts":[0,1,2,3],"domain":"m3"},{"a":1,"opts":[0,1,2,3],"domain":"m3"},{"a":2,"opts":[0,1,2,3],"domain":"m3"},{"a":3,"opts":[0,1,2,3],"domain":"m4"},{"a":0,"opts":[0,1,2,3],"domain":"m4"},{"a":1,"opts":[0,1,2,3],"domain":"m4"},{"a":2,"opts":[0,1,2,3],"domain":"m4"}],"final":[{"a":3,"opts":[0,1,2,3],"domain":"m1"},{"a":0,"opts":[0,1,2,3],"domain":"m1"},{"a":1,"opts":[0,1,2,3],"domain":"m1"},{"a":2,"opts":[0,1,2,3],"domain":"m1"},{"a":3,"opts":[0,1,2,3],"domain":"m2"},{"a":0,"opts":[0,1,2,3],"domain":"m2"},{"a":1,"opts":[0,1,2,3],"domain":"m2"},{"a":2,"opts":[0,1,2,3],"domain":"m2"},{"a":3,"opts":[0,1,2,3],"domain":"m3"},{"a":0,"opts":[0,1,2,3],"domain":"m3"},{"a":1,"opts":[0,1,2,3],"domain":"m3"},{"a":2,"opts":[0,1,2,3],"domain":"m3"},{"a":3,"opts":[0,1,2,3],"domain":"m4"},{"a":0,"opts":[0,1,2,3],"domain":"m4"},{"a":1,"opts":[0,1,2,3],"domain":"m4"},{"a":2,"opts":[0,1,2,3],"domain":"m4"}]};
 const ENROLL_HEADERS_=['Enrollment ID','Registered at','Full name','National ID','Access token hash','Last activity','Progress JSON','M1 best (%)','M2 best (%)','M3 best (%)','M4 best (%)','Final best (%)','Quiz attempts','Certificate code','Issued at','Download requests','Last download request','Status'];
 const EVENT_HEADERS_=['Timestamp','Enrollment ID','Event','Assessment','Score (%)','Details'];
 const MODS_=['m1','m2','m3','m4'];
 function settings_(){
-  const p=PropertiesService.getScriptProperties();
-  const id=p.getProperty('COURSE_SHEET_ID');
-  const ref=p.getProperty('COURSE_REF')||'main';
-  if(!id||!/^[A-Za-z0-9_-]{20,}$/.test(id))throw Error('The course administrator must configure the private spreadsheet.');
-  if(!/^(main|[a-f0-9]{40})$/.test(ref))throw Error('Invalid course release configuration.');
-  return {id:id,ref:ref};
+  const id=PropertiesService.getScriptProperties().getProperty('COURSE_SHEET_ID');
+  if(!id||!/^[A-Za-z0-9_-]{20,}$/.test(id))throw Error('The course administrator must run setupCourse in the Apps Script editor.');
+  return {id:id,ref:'bundled-2.0'};
 }
-function source_(name){
-  const cfg=settings_(),key='ls:'+cfg.ref+':'+name,cache=CacheService.getScriptCache();
-  let body=cache.get(key);
-  if(body!==null)return body;
-  const r=UrlFetchApp.fetch(COURSE_REPO_+cfg.ref+'/'+name,{muteHttpExceptions:true,followRedirects:true});
-  if(r.getResponseCode()!==200)throw Error('Course source is temporarily unavailable.');
-  body=r.getContentText('UTF-8');
-  if(Utilities.newBlob(body).getBytes().length<95000)cache.put(key,body,120);
-  return body;
-}
-function content_(){return JSON.parse(source_('course.json'))}
-function doGet(){
+function content_(){return RELEASE_GRADING_}
+function json_(value){return ContentService.createTextOutput(JSON.stringify(value)).setMimeType(ContentService.MimeType.JSON)}
+function health_(){
   try{
-    const html=source_('index.html');
-    const data=source_('course.json').replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
-    const marker='<script type="application/json" id="embedded-data"></script>';
-    if(html.indexOf(marker)<0)throw Error('The course HTML is missing its data marker.');
-    return HtmlService.createHtmlOutput(html.replace(marker,()=>'<script type="application/json" id="embedded-data">'+data+'</script>')) .setTitle('LEARNING STYLES').setFaviconUrl('https://supervisordocentelalimpia.github.io/learningstyles/favicon.svg').addMetaTag('viewport','width=device-width, initial-scale=1');
-  }catch(e){return HtmlService.createHtmlOutput('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><h1>Course temporarily unavailable</h1><p>Contact the course administrator. The course configuration or source must be checked.</p></html>').setTitle('LEARNING STYLES')}
+    checkConfiguration_();
+    return {ok:true,data:{service:'learning-styles',apiVersion:2,version:RELEASE_GRADING_.version,ready:true}};
+  }catch(e){
+    // No internal IDs or participant data in the public health response.
+    const msg=String(e&&e.message||'');
+    const code=/run setupCourse/.test(msg)?'CONFIGURATION_REQUIRED':/Administrative/.test(msg)?'SHEET_SCHEMA_ERROR':'SHEET_ACCESS_ERROR';
+    console.error('Course health: '+code);
+    return {ok:false,code:code,message:code==='CONFIGURATION_REQUIRED'?'Course setup is incomplete. The administrator must run setupCourse.':code==='SHEET_SCHEMA_ERROR'?'The administrative tabs or headers must be checked.':'The registration service cannot access its spreadsheet.'};
+  }
+}
+function doGet(){return json_(health_())}
+function doPost(e){
+  try{
+    if(!e||!e.postData||typeof e.postData.contents!=='string'||e.postData.contents.length>60000)return json_({ok:false,message:'Invalid course request.'});
+    const req=JSON.parse(e.postData.contents);
+    if(!req||typeof req!=='object'||Array.isArray(req))return json_({ok:false,message:'Invalid course request.'});
+    if(req.action==='health')return json_(health_());
+    if(!['register','resume','progress','diagnostic','quiz','certificate','download','verify'].includes(req.action))return json_({ok:false,message:'This course action is not supported.'});
+    if(req.version!==RELEASE_GRADING_.version)return json_({ok:false,message:'The course and registration service versions do not match. Contact the administrator.'});
+    return json_(courseApi(req));
+  }catch(e){return json_({ok:false,message:'Invalid course request or temporary service error.'})}
 }
 function sheets_(){
   const ss=SpreadsheetApp.openById(settings_().id);
@@ -148,8 +149,16 @@ function courseApi(req){
       if(action==='register'){
         if(req.consent!==true)throw Error('Consent is required for administrative registration.');
         const name=cleanName_(req.name),nationalId=cleanId_(req.nationalId);
+        const token=String(req.registrationToken||'');
+        if(!/^[a-f0-9]{64}$/.test(token))throw Error('Invalid course registration request. Reload and try again.');
+        const existingToken=find_(sheet,5,hash_(token));
+        if(existingToken){
+          const existing=row_(sheet,existingToken);
+          if(String(existing[2])!==name||String(existing[3])!==nationalId)throw Error('Could not create a new enrollment. Use your recovery code or contact the course administrator.');
+          return {ok:true,data:response_(existing,token)};
+        }
         if(find_(sheet,4,nationalId))throw Error('Could not create a new enrollment. If you already registered, use your recovery code or contact the course administrator.');
-        const id=enrollmentId_(),token=token_(),now=new Date(),record=[id,now,name,nationalId,hash_(token),now,JSON.stringify(progress_({})),0,0,0,0,0,0,'','',0,'','IN PROGRESS'];
+        const id=enrollmentId_(),now=new Date(),record=[id,now,name,nationalId,hash_(token),now,JSON.stringify(progress_({})),0,0,0,0,0,0,'','',0,'','IN PROGRESS'];
         const pos=sheet.getLastRow()+1;if(pos>sheet.getMaxRows())sheet.insertRowsAfter(sheet.getMaxRows(),100);
         sheet.getRange(pos,4,1,2).setNumberFormat('@');
         sheet.getRange(pos,1,1,record.length).setValues([record]);
@@ -238,11 +247,14 @@ function checkConfiguration_(){
 }
 
 /** Run once from the Apps Script editor of the private administrative spreadsheet. */
-function setupCourse_(){
+function setupCourse(){
   const ss=SpreadsheetApp.getActiveSpreadsheet();
-  if(!ss)throw Error('Open Apps Script from the administrative spreadsheet.');
-  PropertiesService.getScriptProperties().setProperty('COURSE_SHEET_ID',ss.getId());
+  if(ss)PropertiesService.getScriptProperties().setProperty('COURSE_SHEET_ID',ss.getId());
+  else settings_();
   const result=checkConfiguration_();
   console.log(JSON.stringify(result));
   return result;
 }
+
+/** Backwards-compatible editor setup name. */
+function setupCourse_(){return setupCourse()}
