@@ -22,7 +22,8 @@ jobs:
         run: |
           node -e "const c=require('./course.json'); if(c.duration!==240||c.modules.length!==4||c.introMinutes+c.finalMinutes+c.modules.reduce((n,m)=>n+m.mins,0)!==240||c.final.length!==16) process.exit(1);"
           mkdir -p _site
-          cp index.html course.json preview.html _site/
+          cp index.html course.json preview.html favicon.svg _site/
+          node tests/release.cjs
       - uses: actions/configure-pages@v5
         with:
           enablement: true
