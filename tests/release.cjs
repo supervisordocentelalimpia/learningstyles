@@ -22,3 +22,31 @@ for(const m of d.modules)assert.deepEqual(manifest.modules.find(x=>x.id===m.id).
 assert.deepEqual(manifest.diagnostic.map(q=>q.a),d.diagnostic.map(q=>q.a));assert.deepEqual(manifest.final.map(q=>q.a),d.final.map(q=>q.a));
 assert.ok(server.includes('function doPost(e)')&&server.includes('baselinePublic_')&&h.includes("method:'POST'"));
 console.log('Registration transport, grading manifest, hidden baseline and automated learning checks verified.');
+
+assert.ok(h.includes('RECOVERY_ALPHABET')&&h.includes('learning-styles/recovery/v1:'));
+assert.ok(h.includes('Copy code')&&h.includes('Save code as a file')&&h.includes('Forgot your recovery code?'));
+assert.ok(h.includes('Copy course link')&&h.includes("window.history.replaceState")&&h.includes('rel="canonical"'));
+assert.ok(!h.includes('registrationToken()'));
+new Function(fs.readFileSync('apps-script/RecoveryAdmin.gs','utf8'));
+const webcrypto=require('node:crypto').webcrypto;
+const store=new Map(),historyCalls=[];
+const pageWindow={location:{href:'https://example.test/learningstyles/?utm_source=chatgpt.com&ref=class#top'},history:{state:null,replaceState:(state,title,url)=>historyCalls.push(url)}};
+const fakeDoc={querySelector:()=>null,addEventListener(){}};
+const js=h.split('<script>').pop().split('</script>')[0].replace(/\ninit\(\);\s*$/,"\n");
+const rc=new Function('document','window','localStorage','crypto','TextEncoder','DATA',js+"\nD=DATA;return {normalizeRecovery,formatRecovery,generateRecovery,recoveryTokenFor,registrationCredential,removeTracking};")(fakeDoc,pageWindow,{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},webcrypto,TextEncoder,d);
+(async()=>{
+ const sample='ABCD-EFGH-JKLM-NPQR';
+ const expected=require('node:crypto').createHash('sha256').update('learning-styles/recovery/v1:ABCDEFGHJKLMNPQR').digest('hex');
+ assert.equal(rc.normalizeRecovery('abcd efgh jklm npqr'),'ABCDEFGHJKLMNPQR');
+ assert.equal(rc.formatRecovery('ABCDEFGHJKLMNPQR'),sample);
+ assert.equal(await rc.recoveryTokenFor(sample),expected);
+ assert.equal(await rc.recoveryTokenFor('a'.repeat(64)),'a'.repeat(64));
+ assert.throws(()=>rc.normalizeRecovery('1234-5678-90AB-CDEF'));
+ const codes=Array.from({length:100},()=>rc.generateRecovery());
+ assert.equal(new Set(codes).size,100);
+ assert.ok(codes.every(code=>/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{16}$/.test(code)));
+ const first=await rc.registrationCredential(),retry=await rc.registrationCredential();
+ assert.deepEqual(first,retry);assert.equal(first.token.length,64);
+ rc.removeTracking();assert.deepEqual(historyCalls,['/learningstyles/?ref=class#top']);
+ console.log('Short recovery codes, deterministic legacy-compatible token derivation, retry, clean URL and administrator utility syntax verified.');
+})().catch(err=>{console.error(err);process.exitCode=1});
