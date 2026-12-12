@@ -18,7 +18,7 @@ function json_(value){return ContentService.createTextOutput(JSON.stringify(valu
 function health_(){
   try{
     checkConfiguration_();
-    return {ok:true,data:{service:'learning-styles',apiVersion:2,version:RELEASE_GRADING_.version,ready:true}};
+    return {ok:true,data:{service:'learning-styles',apiVersion:2,version:RELEASE_GRADING_.version,ready:true,passwordChange:true}};
   }catch(e){
     // No internal IDs or participant data in the public health response.
     const msg=String(e&&e.message||'');
@@ -34,7 +34,7 @@ function doPost(e){
     const req=JSON.parse(e.postData.contents);
     if(!req||typeof req!=='object'||Array.isArray(req))return json_({ok:false,message:'Invalid course request.'});
     if(req.action==='health')return json_(health_());
-    if(!['register','resume','progress','diagnostic','quiz','certificate','download','verify'].includes(req.action))return json_({ok:false,message:'This course action is not supported.'});
+    if(!['register','resume','changePassword','progress','diagnostic','quiz','certificate','download','verify'].includes(req.action))return json_({ok:false,message:'This course action is not supported.'});
     if(req.version!==RELEASE_GRADING_.version)return json_({ok:false,message:'The course and registration service versions do not match. Contact the administrator.'});
     return json_(courseApi(req));
   }catch(e){return json_({ok:false,message:'Invalid course request or temporary service error.'})}
@@ -155,10 +155,10 @@ function courseApi(req){
         const existingToken=find_(sheet,5,hash_(token));
         if(existingToken){
           const existing=row_(sheet,existingToken);
-          if(String(existing[2])!==name||String(existing[3])!==nationalId)throw Error('Could not create a new enrollment. Use your recovery code or contact the course administrator.');
+          if(String(existing[2])!==name||String(existing[3])!==nationalId)throw Error('Could not create a new enrollment. Sign in or contact the course administrator.');
           return {ok:true,data:response_(existing,token)};
         }
-        if(find_(sheet,4,nationalId))throw Error('Could not create a new enrollment. If you already registered, use your recovery code or contact the course administrator.');
+        if(find_(sheet,4,nationalId))throw Error('Could not create a new enrollment. If you already registered, sign in or contact the course administrator.');
         const id=enrollmentId_(),now=new Date(),record=[id,now,name,nationalId,hash_(token),now,JSON.stringify(progress_({})),0,0,0,0,0,0,'','',0,'','IN PROGRESS'];
         const pos=sheet.getLastRow()+1;if(pos>sheet.getMaxRows())sheet.insertRowsAfter(sheet.getMaxRows(),100);
         sheet.getRange(pos,4,1,2).setNumberFormat('@');
@@ -168,6 +168,18 @@ function courseApi(req){
       }
       const token=action==='resume'?req.resumeToken:req.token,a=auth_(sheet,token),pos=a.pos,r=a.row,id=String(r[0]);
       if(action==='resume'){updateActivity_(sheet,pos);return {ok:true,data:response_(r,token)}}
+      if(action==='changePassword'){
+        const nationalId=cleanId_(req.nationalId),next=String(req.newToken||'');
+        if(nationalId!==String(r[3])||!/^[a-f0-9]{64}$/.test(next))throw Error('Your registered identity number or new credential is invalid.');
+        const nextHash=hash_(next),existing=find_(sheet,5,nextHash);
+        if(existing&&existing!==pos)throw Error('Your new credential cannot be used. Choose another password.');
+        if(nextHash===String(r[4]))return {ok:true,data:response_(r,next)};
+        // Only change the authenticated participant's credential. Preserve enrollment and all study records.
+        sheet.getRange(pos,5).setNumberFormat('@').setValue(nextHash);
+        SpreadsheetApp.flush();r[4]=nextHash;
+        try{updateActivity_(sheet,pos);log_(events,id,'PASSWORD_CHANGED','','','Authenticated credential replacement');}catch(e){console.error('Credential replaced; audit update failed.');}
+        return {ok:true,data:response_(r,next)};
+      }
       if(action==='diagnostic'){
         if(req.version!==course.version)throw Error('The course has been updated. Reload before submitting this assessment.');
         const p=progress_(r[6]);
