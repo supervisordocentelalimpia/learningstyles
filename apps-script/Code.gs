@@ -91,7 +91,7 @@ function progress_(v){
 }
 function assessmentRecord_(value){
   const v=value||{},domains={};MODS_.forEach(id=>domains[id]=bounded_(v.domains&&v.domains[id],0,100));
-  return {score:bounded_(v.score,0,100),correct:bounded_(v.correct,0,16),domains:domains,takenAt:iso_(v.takenAt)};
+  return {score:bounded_(v.score,0,100),correct:bounded_(v.correct,0,16),domains:domains,takenAt:iso_(v.takenAt),recordedLate:v.recordedLate===true};
 }
 function evaluate_(bank,answers){
   const domains={},counts={};let correct=0;
@@ -164,10 +164,10 @@ function courseApi(req){
         if(p.diagnostic)return {ok:true,data:p.diagnostic};
         const bank=course.diagnostic;
         if(!validAnswers_(bank,req.answers))throw Error('Complete every assessment question before submitting.');
-        if(MODS_.some((id,i)=>Number(r[7+i])>0)||Number(r[11])>0)throw Error('The course already has recorded assessment results; contact the administrator before recording a new baseline.');
-        const result=evaluate_(bank,req.answers);
+        const recordedLate=MODS_.some((id,i)=>Number(r[7+i])>0)||Number(r[11])>0;
+        const result=evaluate_(bank,req.answers);result.recordedLate=recordedLate;
         p.diagnostic=result;sheet.getRange(pos,7).setValue(JSON.stringify(p));
-        updateActivity_(sheet,pos);log_(events,id,'DIAGNOSTIC','diagnostic',result.score,JSON.stringify(result.domains));SpreadsheetApp.flush();
+        updateActivity_(sheet,pos);log_(events,id,'DIAGNOSTIC','diagnostic',result.score,JSON.stringify({domains:result.domains,recordedLate:result.recordedLate}));SpreadsheetApp.flush();
         return {ok:true,data:result};
       }
       if(action==='progress'){
@@ -191,7 +191,7 @@ function courseApi(req){
           return {ok:true,data:{score:score,correct:Math.round(score*bank.length/100),scores:scores_(r),final:Number(r[11])||0,firstPost:p.firstPost||null}};
         }
         const evaluated=evaluate_(bank,req.answers),correct=evaluated.correct,score=evaluated.score,col=assessment==='final'?12:8+MODS_.indexOf(assessment);
-        if(assessment==='final'&&!p.firstPost){p.firstPost=evaluated;sheet.getRange(pos,7).setValue(JSON.stringify(p));}
+        if(assessment==='final'&&!p.firstPost){p.firstPost=evaluated;sheet.getRange(pos,7).setValue(JSON.stringify(p));log_(events,id,'FIRST_FINAL','final',evaluated.score,JSON.stringify({domains:evaluated.domains,diagnostic:p.diagnostic?.score??null,change:p.diagnostic?evaluated.score-p.diagnostic.score:null,baselineRecordedLate:!!p.diagnostic?.recordedLate}));}
         r[col-1]=Math.max(Number(r[col-1])||0,score);
         if(r[13]){ // Preserve the certified scores and certificate average after issuance.
           log_(events,id,'QUIZ',assessment,score,'attempt:'+attemptId);
