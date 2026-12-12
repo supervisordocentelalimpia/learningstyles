@@ -17,7 +17,7 @@ The original 12-item preference questionnaire assigns one unweighted point per s
 
 ## Preview and official course
 
-[GitHub Pages](https://supervisordocentelalimpia.github.io/learningstyles/) and [preview.html](preview.html) are previews; they do not collect national IDs or issue verified certificates. For actual registration, learners open the existing Apps Script web app's /exec URL. Set the optional enrollmentUrl in course.json to that exact URL if the administrator wants to link the public preview to the registered course. Never embed credentials or personal records.
+[GitHub Pages](https://supervisordocentelalimpia.github.io/learningstyles/) and [preview.html](preview.html) are previews; they do not collect national IDs or issue verified certificates. For actual registration, learners open the existing Apps Script web app's /exec URL. The public preview's Start the course button opens the official registration URL configured in course.json. [Official registration and course](https://script.google.com/macros/s/AKfycbwuZSfzg8DmH2TU4MTL4BS0Wp_XX4xjv3Z8_AQWX5WVVp6iKvd7popDaX4yZhaZuOgozA/exec). Never embed credentials or personal records.
 
 The official Apps Script home page collects full name, national identity number and consent before the diagnostic. The server already uses the existing Enrollments and Course Events sheets. Do not change their original headers. No spreadsheet rebuild is needed.
 
