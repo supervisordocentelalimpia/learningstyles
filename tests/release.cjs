@@ -10,3 +10,6 @@ assert.ok(!h.includes('Original narrated core lesson')&&!h.includes('Reset previ
 assert.deepEqual(JSON.parse(p.match(/<script type="application\/json" id="embedded-data">([\s\S]*?)<\/script>/)[1]),d);
 new Function(h.split('<script>').pop().split('</script>')[0]);new Function(server);
 console.log('Release 2.0 curriculum, source, syntax and standalone preview checks passed.');
+
+assert.match(d.enrollmentUrl,/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/);
+assert.ok(h.includes('Start the course →')&&h.includes('Explore without registering'));
