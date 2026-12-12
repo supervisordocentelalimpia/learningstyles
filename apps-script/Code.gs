@@ -125,7 +125,8 @@ function allScoresPass_(r,pass){return MODS_.every((id,i)=>Number(r[7+i])>=pass)
 function average_(r){return Math.round(r.slice(7,12).reduce((a,b)=>a+(Number(b)||0),0)/5)}
 function iso_(value){if(value instanceof Date)return value.toISOString();const d=new Date(value);return isNaN(d.getTime())?'':d.toISOString()}
 function cert_(r){return r[13]?{name:String(r[2]),average:average_(r),code:String(r[13]),issuedAt:iso_(r[14]),preview:false}:null}
-function response_(r,token){return {enrollmentId:String(r[0]),name:String(r[2]),token:token,progress:progress_(r[6]),scores:scores_(r),final:Number(r[11])||0,cert:cert_(r)}}
+function baselinePublic_(p){return p&&p.diagnostic?(p.firstPost?p.diagnostic:{completed:true,takenAt:p.diagnostic.takenAt,recordedLate:!!p.diagnostic.recordedLate}):null}
+function response_(r,token){const progress=progress_(r[6]);if(progress.diagnostic)progress.diagnostic=baselinePublic_(progress);return {enrollmentId:String(r[0]),name:String(r[2]),token:token,progress:progress,scores:scores_(r),final:Number(r[11])||0,cert:cert_(r)}}
 function updateActivity_(sheet,pos){sheet.getRange(pos,6).setValue(new Date())}
 function completeStatus_(sheet,pos,row,p,pass){
   const completed=!!p.diagnostic&&allStudyDone_(p)&&allScoresPass_(row,pass)&&Number(row[11])>=pass;
@@ -170,14 +171,14 @@ function courseApi(req){
       if(action==='diagnostic'){
         if(req.version!==course.version)throw Error('The course has been updated. Reload before submitting this assessment.');
         const p=progress_(r[6]);
-        if(p.diagnostic)return {ok:true,data:p.diagnostic};
+        if(p.diagnostic)return {ok:true,data:baselinePublic_(p)};
         const bank=course.diagnostic;
         if(!validAnswers_(bank,req.answers))throw Error('Complete every assessment question before submitting.');
         const recordedLate=MODS_.some((id,i)=>Number(r[7+i])>0)||Number(r[11])>0;
         const result=evaluate_(bank,req.answers);result.recordedLate=recordedLate;
         p.diagnostic=result;sheet.getRange(pos,7).setValue(JSON.stringify(p));
         updateActivity_(sheet,pos);log_(events,id,'DIAGNOSTIC','diagnostic',result.score,JSON.stringify({domains:result.domains,recordedLate:result.recordedLate}));SpreadsheetApp.flush();
-        return {ok:true,data:result};
+        return {ok:true,data:baselinePublic_(p)};
       }
       if(action==='progress'){
         const p=mergeProgress_(r[6],req.progress);
@@ -197,7 +198,7 @@ function courseApi(req){
           const ev=events.getRange(existing,1,1,EVENT_HEADERS_.length).getValues()[0];
           if(ev[1]!==id||ev[3]!==assessment||ev[2]!=='QUIZ')throw Error('This attempt identifier is invalid.');
           const score=Number(ev[4]);
-          return {ok:true,data:{score:score,correct:Math.round(score*bank.length/100),scores:scores_(r),final:Number(r[11])||0,firstPost:p.firstPost||null}};
+          return {ok:true,data:{score:score,correct:Math.round(score*bank.length/100),scores:scores_(r),final:Number(r[11])||0,firstPost:p.firstPost||null,diagnostic:p.firstPost?p.diagnostic:null}};
         }
         const evaluated=evaluate_(bank,req.answers),correct=evaluated.correct,score=evaluated.score,col=assessment==='final'?12:8+MODS_.indexOf(assessment);
         if(assessment==='final'&&!p.firstPost){p.firstPost=evaluated;sheet.getRange(pos,7).setValue(JSON.stringify(p));log_(events,id,'FIRST_FINAL','final',evaluated.score,JSON.stringify({domains:evaluated.domains,diagnostic:p.diagnostic?.score??null,change:p.diagnostic?evaluated.score-p.diagnostic.score:null,baselineRecordedLate:!!p.diagnostic?.recordedLate}));}
@@ -207,14 +208,14 @@ function courseApi(req){
           const frozen=row_(sheet,pos);
           sheet.getRange(pos,13).setValue((Number(frozen[12])||0)+1);
           updateActivity_(sheet,pos);
-          return {ok:true,data:{score:score,correct:correct,scores:scores_(frozen),final:Number(frozen[11])||0,firstPost:p.firstPost||null}};
+          return {ok:true,data:{score:score,correct:correct,scores:scores_(frozen),final:Number(frozen[11])||0,firstPost:p.firstPost||null,diagnostic:p.firstPost?p.diagnostic:null}};
         }
         sheet.getRange(pos,col).setValue(r[col-1]);
         sheet.getRange(pos,13).setValue((Number(r[12])||0)+1);
         updateActivity_(sheet,pos);completeStatus_(sheet,pos,r,p,pass);
         log_(events,id,'QUIZ',assessment,score,'attempt:'+attemptId);
         SpreadsheetApp.flush();
-        return {ok:true,data:{score:score,correct:correct,scores:scores_(r),final:Number(r[11])||0,firstPost:p.firstPost||null}};
+        return {ok:true,data:{score:score,correct:correct,scores:scores_(r),final:Number(r[11])||0,firstPost:p.firstPost||null,diagnostic:p.firstPost?p.diagnostic:null}};
       }
       if(action==='certificate'){
         if(r[13])return {ok:true,data:cert_(r)};
