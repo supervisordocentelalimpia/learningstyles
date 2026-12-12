@@ -7,7 +7,7 @@
  */
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Course recovery')
-    .addItem('Replace selected participant code', 'resetSelectedRecoveryCode')
+    .addItem('Issue temporary access code', 'resetSelectedRecoveryCode')
     .addToUi();
 }
 function resetSelectedRecoveryCode() {
@@ -43,6 +43,6 @@ function resetSelectedRecoveryCode() {
     catch (e) { warning = '\n\nThe code was replaced but the audit event could not be saved. Check Course Events.'; }
   } finally { lock.releaseLock(); }
   ui.alert('New private recovery code', code.match(/.{4}/g).join('-') +
-    '\n\nShare this code privately with the verified participant. They should sign out of any old session and choose Resume your course. The previous code is invalid. No grades or progress were changed.' + warning,
+    '\n\nShare this code privately with the verified participant. They should sign out of any old session, choose Use a previous or temporary access code, and set a new password. The previous credential is invalid. No grades or progress were changed.' + warning,
     ui.ButtonSet.OK);
 }
