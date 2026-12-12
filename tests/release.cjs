@@ -27,6 +27,8 @@ console.log('Registration transport, grading manifest, hidden baseline and autom
 
 assert.ok(h.includes("api('registerShort'")&&h.includes("api('shortLogin'"));
 assert.ok(h.includes('name="accessCode"')&&h.includes('maxlength="4"')&&h.includes('YOUR ACCESS CODE'));
+assert.ok(!h.includes('The four-character code will be available when the administrator activates'));
+assert.ok(h.includes('function refreshAccessCode()')&&h.includes('refresh-access-code'));
 assert.ok(!h.includes('passwordFields(')&&!h.includes('Confirm password')&&!h.includes('Copy course link')&&!h.includes('Show recovery code'));
 assert.ok(h.includes('Registered with an older password or recovery code?')&&h.includes("window.history.replaceState")&&h.includes('rel="canonical"'));
 assert.ok(server.includes('function shortLogin_')&&server.includes('function nextCode_')&&server.includes('function setupAccess_'));
@@ -36,7 +38,7 @@ const store=new Map(),historyCalls=[];
 const pageWindow={location:{href:'https://example.test/learningstyles/?utm_source=chatgpt.com&ref=class#top'},history:{state:null,replaceState:(state,title,url)=>historyCalls.push(url)}};
 const fakeDoc={querySelector:()=>null,addEventListener(){}};
 const js=h.split('<script>').pop().split('</script>')[0].replace(/\ninit\(\);\s*$/,"\n");
-const rc=new Function('document','window','localStorage','crypto','TextEncoder','DATA',js+"\nD=DATA;state=blank();official=true;return {normalizeNationalId,normalizeAccessCode,validIssuedCode,registrationToken,passwordTokenFor,recoveryTokenFor,removeTracking,home,setProfile:p=>profile=p};")(fakeDoc,pageWindow,{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},webcrypto,TextEncoder,d);
+const rc=new Function('document','window','localStorage','crypto','TextEncoder','DATA',js+"\nD=DATA;state=blank();official=true;return {normalizeNationalId,normalizeAccessCode,validIssuedCode,registrationToken,passwordTokenFor,recoveryTokenFor,removeTracking,home,accessCodePanel,setAccessCodeStatus:v=>accessCodeStatus=v,setProfile:p=>profile=p};")(fakeDoc,pageWindow,{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},webcrypto,TextEncoder,d);
 (async()=>{
  const id='V12345678',password='Example-only phrase 42';
  assert.equal(rc.normalizeNationalId('v-12.345.678'),id);
@@ -53,6 +55,9 @@ const rc=new Function('document','window','localStorage','crypto','TextEncoder',
  const welcome=rc.home(),registration=welcome.split('id="enroll-form"')[1].split('</form>')[0];
  assert.ok(registration.includes('name="nationalId"')&&registration.includes('name="name"')&&!registration.includes('name="password"'));
  assert.ok(welcome.includes('name="accessCode"')&&welcome.includes('maxlength="4"')&&!welcome.includes('Copy course link'));
+ rc.setProfile({enrollmentId:'TEST-01',name:'Test Participant',token:expected});
+ assert.ok(rc.accessCodePanel().includes('Retrieving your access code'));
+ rc.setAccessCodeStatus('unavailable');assert.ok(rc.accessCodePanel().includes('Try again')&&!rc.accessCodePanel().includes('administrator'));
  rc.setProfile({enrollmentId:'TEST-01',name:'Test Participant',token:expected,accessCode:'A7B9'});
  assert.ok(rc.home().includes('value="A7B9"')&&!rc.home().includes(expected));
  rc.removeTracking();assert.deepEqual(historyCalls,['/learningstyles/?ref=class#top']);
