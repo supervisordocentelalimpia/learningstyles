@@ -12,4 +12,13 @@ new Function(h.split('<script>').pop().split('</script>')[0]);new Function(serve
 console.log('Release 2.0 curriculum, source, syntax and standalone preview checks passed.');
 
 assert.match(d.enrollmentUrl,/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/);
-assert.ok(h.includes('Start the course →')&&h.includes('Explore without registering'));
+assert.ok(h.includes('Start the course →')&&h.includes('name="nationalId"')&&!h.includes('Explore without registering'));
+
+assert.ok(!h.includes('Your ideas (saved locally)')&&!h.includes('Revisit your initial brainstorm'));
+assert.ok(!h.includes("'+state.diagnostic.score+'%"));
+assert.equal(d.warmup.length,3);assert.ok(d.modules.every(m=>m.video.check&&m.video.alternative&&d.refs[m.video.ref]));
+const manifest=new Function(server+"\nreturn RELEASE_GRADING_;")();
+for(const m of d.modules)assert.deepEqual(manifest.modules.find(x=>x.id===m.id).quiz.map(q=>q.a),m.quiz.map(q=>q.a));
+assert.deepEqual(manifest.diagnostic.map(q=>q.a),d.diagnostic.map(q=>q.a));assert.deepEqual(manifest.final.map(q=>q.a),d.final.map(q=>q.a));
+assert.ok(server.includes('function doPost(e)')&&server.includes('baselinePublic_')&&h.includes("method:'POST'"));
+console.log('Registration transport, grading manifest, hidden baseline and automated learning checks verified.');
