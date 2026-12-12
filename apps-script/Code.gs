@@ -35,7 +35,7 @@ function doGet(){
     const data=source_('course.json').replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029');
     const marker='<script type="application/json" id="embedded-data"></script>';
     if(html.indexOf(marker)<0)throw Error('The course HTML is missing its data marker.');
-    return HtmlService.createHtmlOutput(html.replace(marker,()=>'<script type="application/json" id="embedded-data">'+data+'</script>')).setTitle('LEARNING STYLES').addMetaTag('viewport','width=device-width, initial-scale=1');
+    return HtmlService.createHtmlOutput(html.replace(marker,()=>'<script type="application/json" id="embedded-data">'+data+'</script>')) .setTitle('LEARNING STYLES').setFaviconUrl('https://supervisordocentelalimpia.github.io/learningstyles/favicon.svg').addMetaTag('viewport','width=device-width, initial-scale=1');
   }catch(e){return HtmlService.createHtmlOutput('<!doctype html><html lang="en"><meta name="viewport" content="width=device-width,initial-scale=1"><h1>Course temporarily unavailable</h1><p>Contact the course administrator. The course configuration or source must be checked.</p></html>').setTitle('LEARNING STYLES')}
 }
 function sheets_(){
@@ -85,8 +85,20 @@ function progress_(v){
     out[id]={study:p.study===true,video:p.video===true,seen:seen,mastered:mastered,reviewed:reviewed,cards:cards};
   });
   out.turn=bounded_(data.turn,0,10000000);
+  if(data.diagnostic)out.diagnostic=assessmentRecord_(data.diagnostic);
+  if(data.firstPost)out.firstPost=assessmentRecord_(data.firstPost);
   return out;
 }
+function assessmentRecord_(value){
+  const v=value||{},domains={};MODS_.forEach(id=>domains[id]=bounded_(v.domains&&v.domains[id],0,100));
+  return {score:bounded_(v.score,0,100),correct:bounded_(v.correct,0,16),domains:domains,takenAt:iso_(v.takenAt)};
+}
+function evaluate_(bank,answers){
+  const domains={},counts={};let correct=0;
+  bank.forEach((q,i)=>{const hit=Number(q.a===answers[i]);correct+=hit;if(MODS_.includes(q.domain)){counts[q.domain]=(counts[q.domain]||0)+1;domains[q.domain]=(domains[q.domain]||0)+hit}});
+  return {score:Math.round(correct/bank.length*100),correct:correct,domains:Object.fromEntries(Object.keys(counts).map(id=>[id,Math.round(domains[id]/counts[id]*100)])),takenAt:new Date().toISOString()};
+}
+function validAnswers_(bank,answers){return Array.isArray(bank)&&Array.isArray(answers)&&answers.length===bank.length&&answers.every((v,i)=>Number.isInteger(v)&&v>=0&&v<bank[i].opts.length)}
 function bounded_(v,min,max){v=Number(v);return Number.isFinite(v)?Math.max(min,Math.min(max,Math.floor(v))):min}
 function mergeProgress_(old,incoming){
   const a=progress_(old),b=progress_(incoming),merged={};
@@ -100,6 +112,9 @@ function mergeProgress_(old,incoming){
     merged[id]={study:x.study||y.study,video:x.video||y.video,seen:Math.max(x.seen,y.seen,reviewed.length),mastered:Math.max(x.mastered,y.mastered,Object.values(cards).filter(c=>c.masteredEver).length),reviewed:reviewed,cards:cards};
   });
   merged.turn=Math.max(a.turn,b.turn);
+  // Diagnostic and first post-assessment are server-owned; never merge a client-supplied score.
+  if(a.diagnostic)merged.diagnostic=a.diagnostic;
+  if(a.firstPost)merged.firstPost=a.firstPost;
   return merged;
 }
 function moduleDone_(p){return p&&p.study&&p.video&&p.seen===8&&p.mastered===8}
@@ -112,7 +127,7 @@ function cert_(r){return r[13]?{name:String(r[2]),average:average_(r),code:Strin
 function response_(r,token){return {enrollmentId:String(r[0]),name:String(r[2]),token:token,progress:progress_(r[6]),scores:scores_(r),final:Number(r[11])||0,cert:cert_(r)}}
 function updateActivity_(sheet,pos){sheet.getRange(pos,6).setValue(new Date())}
 function completeStatus_(sheet,pos,row,p,pass){
-  const completed=allStudyDone_(p)&&allScoresPass_(row,pass)&&Number(row[11])>=pass;
+  const completed=!!p.diagnostic&&allStudyDone_(p)&&allScoresPass_(row,pass)&&Number(row[11])>=pass;
   sheet.getRange(pos,18).setValue(row[13]?'CERTIFIED':completed?'ELIGIBLE':'IN PROGRESS');
 }
 function courseApi(req){
@@ -143,6 +158,18 @@ function courseApi(req){
       }
       const token=action==='resume'?req.resumeToken:req.token,a=auth_(sheet,token),pos=a.pos,r=a.row,id=String(r[0]);
       if(action==='resume'){updateActivity_(sheet,pos);return {ok:true,data:response_(r,token)}}
+      if(action==='diagnostic'){
+        if(req.version!==course.version)throw Error('The course has been updated. Reload before submitting this assessment.');
+        const p=progress_(r[6]);
+        if(p.diagnostic)return {ok:true,data:p.diagnostic};
+        const bank=course.diagnostic;
+        if(!validAnswers_(bank,req.answers))throw Error('Complete every assessment question before submitting.');
+        if(MODS_.some((id,i)=>Number(r[7+i])>0)||Number(r[11])>0)throw Error('The course already has recorded assessment results; contact the administrator before recording a new baseline.');
+        const result=evaluate_(bank,req.answers);
+        p.diagnostic=result;sheet.getRange(pos,7).setValue(JSON.stringify(p));
+        updateActivity_(sheet,pos);log_(events,id,'DIAGNOSTIC','diagnostic',result.score,JSON.stringify(result.domains));SpreadsheetApp.flush();
+        return {ok:true,data:result};
+      }
       if(action==='progress'){
         const p=mergeProgress_(r[6],req.progress);
         sheet.getRange(pos,7).setValue(JSON.stringify(p));
@@ -152,36 +179,37 @@ function courseApi(req){
       if(action==='quiz'){
         if(req.version!==course.version)throw Error('The course has been updated. Reload before submitting this assessment.');
         const assessment=String(req.id||''),bank=assessment==='final'?course.final:course.modules.find(m=>m.id===assessment)?.quiz;
-        if(!bank||!Array.isArray(req.answers)||req.answers.length!==bank.length||req.answers.some((v,i)=>!Number.isInteger(v)||v<0||v>=bank[i].opts.length))throw Error('Complete every assessment question before submitting.');
+        if(!validAnswers_(bank,req.answers))throw Error('Complete every assessment question before submitting.');
         const attemptId=String(req.attemptId||'');if(!/^[a-zA-Z0-9-]{10,80}$/.test(attemptId))throw Error('Invalid attempt identifier.');
         const p=progress_(r[6]);
-        if(assessment==='final'?(!allStudyDone_(p)||!allScoresPass_(r,pass)):!moduleDone_(p[assessment]))throw Error('Complete the study requirements before submitting this assessment.');
+        if((course.diagnostic&&!p.diagnostic)||(assessment==='final'?(!allStudyDone_(p)||!allScoresPass_(r,pass)):!moduleDone_(p[assessment])))throw Error('Complete the study requirements before submitting this assessment.');
         const existing=find_(events,6,'attempt:'+attemptId);
         if(existing){
           const ev=events.getRange(existing,1,1,EVENT_HEADERS_.length).getValues()[0];
           if(ev[1]!==id||ev[3]!==assessment||ev[2]!=='QUIZ')throw Error('This attempt identifier is invalid.');
           const score=Number(ev[4]);
-          return {ok:true,data:{score:score,correct:Math.round(score*bank.length/100),scores:scores_(r),final:Number(r[11])||0}};
+          return {ok:true,data:{score:score,correct:Math.round(score*bank.length/100),scores:scores_(r),final:Number(r[11])||0,firstPost:p.firstPost||null}};
         }
-        const correct=bank.reduce((n,q,i)=>n+Number(req.answers[i]===q.a),0),score=Math.round(correct/bank.length*100),col=assessment==='final'?12:8+MODS_.indexOf(assessment);
+        const evaluated=evaluate_(bank,req.answers),correct=evaluated.correct,score=evaluated.score,col=assessment==='final'?12:8+MODS_.indexOf(assessment);
+        if(assessment==='final'&&!p.firstPost){p.firstPost=evaluated;sheet.getRange(pos,7).setValue(JSON.stringify(p));}
         r[col-1]=Math.max(Number(r[col-1])||0,score);
         if(r[13]){ // Preserve the certified scores and certificate average after issuance.
           log_(events,id,'QUIZ',assessment,score,'attempt:'+attemptId);
           const frozen=row_(sheet,pos);
           sheet.getRange(pos,13).setValue((Number(frozen[12])||0)+1);
           updateActivity_(sheet,pos);
-          return {ok:true,data:{score:score,correct:correct,scores:scores_(frozen),final:Number(frozen[11])||0}};
+          return {ok:true,data:{score:score,correct:correct,scores:scores_(frozen),final:Number(frozen[11])||0,firstPost:p.firstPost||null}};
         }
         sheet.getRange(pos,col).setValue(r[col-1]);
         sheet.getRange(pos,13).setValue((Number(r[12])||0)+1);
         updateActivity_(sheet,pos);completeStatus_(sheet,pos,r,p,pass);
         log_(events,id,'QUIZ',assessment,score,'attempt:'+attemptId);
         SpreadsheetApp.flush();
-        return {ok:true,data:{score:score,correct:correct,scores:scores_(r),final:Number(r[11])||0}};
+        return {ok:true,data:{score:score,correct:correct,scores:scores_(r),final:Number(r[11])||0,firstPost:p.firstPost||null}};
       }
       if(action==='certificate'){
         if(r[13])return {ok:true,data:cert_(r)};
-        const p=progress_(r[6]);if(!allStudyDone_(p)||!allScoresPass_(r,pass)||Number(r[11])<pass)throw Error('Complete all study requirements and pass every assessment before requesting a certificate.');
+        const p=progress_(r[6]);if((course.diagnostic&&!p.diagnostic)||!allStudyDone_(p)||!allScoresPass_(r,pass)||Number(r[11])<pass)throw Error('Complete all study requirements and pass every assessment before requesting a certificate.');
         r[13]=verificationCode_();r[14]=new Date();sheet.getRange(pos,14,1,2).setValues([[r[13],r[14]]]);sheet.getRange(pos,18).setValue('CERTIFIED');updateActivity_(sheet,pos);
         log_(events,id,'CERTIFICATE_ISSUED','',average_(r),r[13]);SpreadsheetApp.flush();
         return {ok:true,data:cert_(r)};
@@ -205,7 +233,7 @@ function courseApi(req){
 /** Run from the script editor only: checks configured sheet, headers and source. */
 function checkConfiguration_(){
   const cfg=settings_(),s=sheets_(),c=content_();
-  if(c.title!=='LEARNING STYLES'||c.duration!==240||c.modules.length!==4||c.final.length!==16)throw Error('Unexpected curriculum release.');
+  if(c.title!=='LEARNING STYLES'||c.duration!==240||c.modules.length!==4||c.final.length!==16||c.diagnostic?.length!==16)throw Error('Unexpected curriculum release.');
   return {configured:true,release:cfg.ref,version:c.version,modules:c.modules.length,minutes:c.duration,assessmentItems:c.modules.reduce((n,m)=>n+m.quiz.length,0)+c.final.length};
 }
 
