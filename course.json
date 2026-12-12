@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "2.0",
   "title": "LEARNING STYLES",
   "refs": {
     "barbe": [
@@ -46,18 +46,6 @@
       "Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249–255.",
       "https://doi.org/10.1111/j.1467-9280.2006.01693.x"
     ],
-    "dunlosky": [
-      "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques. Psychological Science in the Public Interest, 14(1), 4–58.",
-      "https://doi.org/10.1177/1529100612453266"
-    ],
-    "bjork": [
-      "Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In M. A. Gernsbacher et al. (Eds.), Psychology and the real world (pp. 56–64). Worth.",
-      "https://bjorklab.psych.ucla.edu/research/"
-    ],
-    "dekeyser": [
-      "DeKeyser, R. M. (2020). Skill acquisition theory. In B. VanPatten, G. D. Keating, & S. Wulff (Eds.), Theories in second language acquisition (3rd ed.). Routledge.",
-      "https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/testing-the-threestage-model-of-second-language-skill-acquisition/DF879921EDE594E795CBD8C18A87E86E"
-    ],
     "nation": [
       "Nation, I. S. P. (2007). The four strands. Innovation in Language Learning and Teaching, 1(1), 2–13.",
       "https://doi.org/10.2167/illt039.0"
@@ -93,79 +81,68 @@
     "black": [
       "Black, P., & Wiliam, D. (1998). Assessment and classroom learning. Assessment in Education, 5(1), 7–74.",
       "https://doi.org/10.1080/0969595980050102"
+    ],
+    "budden": [
+      "Budden, J. (n.d.). Using flashcards with young learners. British Council, TeachingEnglish.",
+      "https://www.teachingenglish.org.uk/professional-development/teachers/managing-resources/articles/using-flashcards-young-learners"
+    ],
+    "peachey": [
+      "Peachey, N. (n.d.). A framework for planning a listening skills lesson. British Council, TeachingEnglish.",
+      "https://www.teachingenglish.org.uk/professional-development/teachers/planning-lessons-and-courses/framework-planning-listening-skills"
+    ],
+    "frost": [
+      "Frost, R. (2004). Total physical response – TPR. British Council, TeachingEnglish.",
+      "https://www.teachingenglish.org.uk/professional-development/teachers/managing-lesson/total-physical-response-tpr"
+    ],
+    "oppici": [
+      "Oppici, L., Mathias, B., Narciss, S., & Proske, A. (2023). Benefits of enacting and observing gestures on foreign language vocabulary learning: A systematic review and meta-analysis. Behavioral Sciences, 13(11), 920.",
+      "https://doi.org/10.3390/bs13110920"
+    ],
+    "seal": [
+      "SEAL (2025). Language functions & graphic organizers: Classroom strategies for teachers [Video].",
+      "https://www.youtube.com/watch?v=3gxJGmvjup4"
+    ],
+    "bruzzano": [
+      "Bruzzano, C. (2024). How can we use technology to make engaging listening activities? [Webinar]. British Council, TeachingEnglish.",
+      "https://www.youtube.com/watch?v=rtZ-oaBXBdE"
+    ],
+    "tprvideo": [
+      "ProLiteracy (2012). Total Physical Response, Foreign Language Demonstration [Video].",
+      "https://www.youtube.com/watch?v=j6De52Pzr8c"
     ]
   },
   "modules": [
     {
       "id": "m1",
-      "title": "Learning styles: belief and evidence",
+      "title": "Learning Styles: Approaches & Facts",
       "label": "Foundations",
       "mins": 50,
-      "objective": "Distinguish preferences, aptitudes and outcomes; evaluate the VAK/VARK matching hypothesis using appropriate evidence.",
+      "objective": "Explain VAK/VARK, distinguish preferences from measured abilities, and identify learner needs without unsupported labels.",
       "video": {
-        "title": "How (not) to talk about learning styles",
-        "source": "The Learning Scientists · Dr. Nebel",
-        "id": "qcMw__FvOfU",
-        "focus": "Identify why the belief persists and how to discuss it without dismissing learner differences.",
-        "url": "https://www.youtube.com/watch?v=qcMw__FvOfU",
-        "replaceWith": "",
-        "core": [
-          {
-            "title": "Where did VAK come from?",
-            "body": "Modality-strength accounts classify preferred ways of encountering information into visual, auditory and kinesthetic or tactile categories. Barbe and colleagues described modality strengths; Reid investigated reported perceptual preferences among ESL learners. Fleming and Mills introduced VARK, separating reading/writing from visual representations. These are historical frameworks, not validated prescriptions for assigning teaching methods. VARK is not Gardner's multiple intelligences theory, and tactile touch is not identical to kinesthetic movement.",
-            "example": "A learner might prefer a diagram to an explanation, but this preference is not proof of superior learning with diagrams.",
-            "refs": [
-              "barbe",
-              "reid",
-              "fleming"
-            ]
-          },
-          {
-            "title": "Visual, auditory and kinesthetic modalities",
-            "body": "Visual supports include diagrams, images, maps and visual sequences. Auditory supports include speech, phonological contrasts, dialogues and listening tasks. Kinesthetic or tactile supports involve action, physical response or manipulation. These are resources available to every learner. Avoid descriptions that assume students need one channel or cannot learn through another. Text is read visually but VARK treats reading/writing as its own preference.",
-            "example": "Teach directions using a map, spoken directions and an information-gap route task. Choose each resource because it contributes to the outcome, not because of a label.",
-            "refs": [
-              "fleming",
-              "reid",
-              "pashler"
-            ]
-          },
-          {
-            "title": "Preferences, abilities and learning",
-            "body": "Preference is a reported choice; aptitude is a capacity or performance measured independently; a learning outcome is demonstrated knowledge or skill. Engagement and immediate ease do not necessarily predict retention or transfer. A preference survey may encourage reflection, but its results should not determine a learner's curriculum.",
-            "example": "A student enjoys watching English videos yet struggles to understand a new conversation without subtitles. Assess listening, not the preference.",
-            "refs": [
-              "pashler",
-              "cuevas"
-            ]
-          },
-          {
-            "title": "The meshing hypothesis",
-            "body": "For a convincing test, classify learners using a defined measure, randomly assign members of each group to different instructional methods, and assess everyone with a common test. The optimum method must differ across groups. A crossover in which each group benefits most from its matching method specifically supports the meshing claim. If all groups learn more with diagrams, that may support diagrams for that material, not learning styles.",
-            "example": "Compare groups with visual and auditory preferences under both modes; do not infer learning from how much they enjoyed the lesson.",
-            "refs": [
-              "pashler",
-              "rogowsky"
-            ]
-          },
-          {
-            "title": "What the research permits us to claim",
-            "body": "Pashler et al. found no adequate basis for general implementation. Cuevas reviewed 31 empirical studies and found that stronger designs generally did not support matching; two favorable interactions used other models and had limitations. A 2024 meta-analysis found a small average matching benefit (g = 0.31) but infrequent crossover patterns and weak study quality. The authors did not recommend widespread adoption. These findings do not establish that all possible individual-by-treatment interactions are impossible.",
-            "example": "Keep varied activities, remove fixed labels, check prior knowledge and accessibility needs, and monitor outcomes.",
-            "refs": [
-              "pashler",
-              "cuevas",
-              "meta",
-              "rogowsky"
-            ]
-          }
-        ]
+        "title": "Learning Styles — introductory video",
+        "id": "3_bQUSFzLI4",
+        "source": "Opening video selected for this course",
+        "url": "https://www.youtube.com/watch?v=3_bQUSFzLI4",
+        "focus": "What claims does the video make about learning? Which claims describe preferences and which imply improved achievement?",
+        "ref": "pashler",
+        "resource": "https://doi.org/10.1111/j.1539-6053.2009.01038.x",
+        "alternative": "Read the Facts section and list one claim about preferences and one about learning outcomes. Explain what evidence would be needed to support each.",
+        "replaceWith": ""
       },
       "sections": [
         {
-          "title": "Where did VAK come from?",
-          "body": "Modality-strength accounts classify preferred ways of encountering information into visual, auditory and kinesthetic or tactile categories. Barbe and colleagues described modality strengths; Reid investigated reported perceptual preferences among ESL learners. Fleming and Mills introduced VARK, separating reading/writing from visual representations. These are historical frameworks, not validated prescriptions for assigning teaching methods. VARK is not Gardner's multiple intelligences theory, and tactile touch is not identical to kinesthetic movement.",
-          "example": "A learner might prefer a diagram to an explanation, but this preference is not proof of superior learning with diagrams.",
+          "title": "What do you know about this topic?",
+          "body": "Before reading, activate your knowledge. What is a learning style? How would you identify one? Think of a student who preferred images, listening or hands-on tasks. Did that preference predict success on an independent assessment? Distinguish your observations from your explanations.",
+          "example": "Write two things you believe, one classroom example and one question you want to investigate. Revisit these notes at the end of the course.",
+          "refs": [
+            "pashler",
+            "reid"
+          ]
+        },
+        {
+          "title": "Brainstorm: visual, auditory and kinesthetic",
+          "body": "The historical VAK framework categorizes preferred ways of encountering information into visual, auditory and kinesthetic or tactile modes. Barbe, Swassing and Milone explored modality strengths; Reid investigated ESL learners' perceptual preferences. Fleming and Mills introduced VARK, separating reading/writing from visual representations. These descriptions are useful for discussing preferences, not prescriptions for categorizing every learner.",
+          "example": "List three tools you already use: a map, a dialogue and an action-based task. For each, identify what the student must learn rather than what type of student it is intended for.",
           "refs": [
             "barbe",
             "reid",
@@ -173,42 +150,35 @@
           ]
         },
         {
-          "title": "Visual, auditory and kinesthetic modalities",
-          "body": "Visual supports include diagrams, images, maps and visual sequences. Auditory supports include speech, phonological contrasts, dialogues and listening tasks. Kinesthetic or tactile supports involve action, physical response or manipulation. These are resources available to every learner. Avoid descriptions that assume students need one channel or cannot learn through another. Text is read visually but VARK treats reading/writing as its own preference.",
-          "example": "Teach directions using a map, spoken directions and an information-gap route task. Choose each resource because it contributes to the outcome, not because of a label.",
-          "refs": [
-            "fleming",
-            "reid",
-            "pashler"
-          ]
-        },
-        {
-          "title": "Preferences, abilities and learning",
-          "body": "Preference is a reported choice; aptitude is a capacity or performance measured independently; a learning outcome is demonstrated knowledge or skill. Engagement and immediate ease do not necessarily predict retention or transfer. A preference survey may encourage reflection, but its results should not determine a learner's curriculum.",
-          "example": "A student enjoys watching English videos yet struggles to understand a new conversation without subtitles. Assess listening, not the preference.",
-          "refs": [
-            "pashler",
-            "cuevas"
-          ]
-        },
-        {
-          "title": "The meshing hypothesis",
-          "body": "For a convincing test, classify learners using a defined measure, randomly assign members of each group to different instructional methods, and assess everyone with a common test. The optimum method must differ across groups. A crossover in which each group benefits most from its matching method specifically supports the meshing claim. If all groups learn more with diagrams, that may support diagrams for that material, not learning styles.",
-          "example": "Compare groups with visual and auditory preferences under both modes; do not infer learning from how much they enjoyed the lesson.",
-          "refs": [
-            "pashler",
-            "rogowsky"
-          ]
-        },
-        {
-          "title": "What the research permits us to claim",
-          "body": "Pashler et al. found no adequate basis for general implementation. Cuevas reviewed 31 empirical studies and found that stronger designs generally did not support matching; two favorable interactions used other models and had limitations. A 2024 meta-analysis found a small average matching benefit (g = 0.31) but infrequent crossover patterns and weak study quality. The authors did not recommend widespread adoption. These findings do not establish that all possible individual-by-treatment interactions are impossible.",
-          "example": "Keep varied activities, remove fixed labels, check prior knowledge and accessibility needs, and monitor outcomes.",
+          "title": "FACTS: preferences are not abilities",
+          "body": "Learners can express genuine preferences; an aptitude is assessed separately and a learning outcome is demonstrated through performance. A preference survey may help start a conversation but cannot establish a preferred brain channel or a population distribution. Do not present unsourced percentages such as 65% visual, 30% auditory and 5% kinesthetic as scientific facts. A learner can use all three modalities.",
+          "example": "A teenager chooses videos but cannot interpret a new spoken message. Identify the listening barrier and gather evidence from a listening task, not the survey score.",
           "refs": [
             "pashler",
             "cuevas",
-            "meta",
-            "rogowsky"
+            "reid"
+          ]
+        },
+        {
+          "title": "FACTS: what does research actually show?",
+          "body": "The meshing hypothesis predicts that each reported style group benefits most from a different matching method. To test it, assign participants in each style group randomly to the methods, use the same test and examine a crossover. Pashler et al. found insufficient evidence for general implementation; Cuevas found that rigorous subsequent studies generally did not support matching. Rogowsky et al. also found no matching benefit in their visual/auditory study. A 2024 meta-analysis found a small pooled benefit but inconsistent crossover findings and methodological limitations; it did not recommend widespread adoption.",
+          "example": "If visual- and auditory-preferring learners both learn more from maps on a directions task, that is evidence for maps in that task, not proof of matching.",
+          "refs": [
+            "pashler",
+            "cuevas",
+            "rogowsky",
+            "meta"
+          ]
+        },
+        {
+          "title": "How to identify needs and adapt instruction",
+          "body": "Ask about study preferences and confidence; observe performance with different resources; use short tasks to assess vocabulary, comprehension and independent use; discuss access barriers. Select a modality that fits the learning target, offer flexible supports, and check learning through a new performance. Do not treat eye contact, movement, quietness or enjoyment as diagnostic signs.",
+          "example": "Children: model and observe novel responses. Teens: offer a choice of preparation resources and check an exchange. Adults: negotiate useful study strategies and assess a realistic communicative outcome.",
+          "refs": [
+            "pashler",
+            "cast",
+            "black",
+            "biggs"
           ]
         }
       ],
@@ -274,11 +244,11 @@
           "aliases": []
         },
         {
-          "term": "Neuromyth",
-          "meaning": "A misconception about the brain or learning that is presented as established scientific fact.",
-          "example": "An instructor claims that every learner has a biologically fixed sensory category.",
-          "icon": "brain",
-          "ref": "cuevas",
+          "term": "Needs analysis",
+          "meaning": "Collecting evidence about learning goals, current abilities, barriers and priorities.",
+          "example": "Observe a learner's listening performance and ask which supports help before selecting a strategy.",
+          "icon": "target",
+          "ref": "cast",
           "aliases": []
         }
       ],
@@ -286,12 +256,12 @@
         {
           "q": "Which distinction is central to Pashler et al.'s review?",
           "opts": [
-            "Preference is not evidence that matching instruction improves learning.",
             "Preference is an objective measure of aptitude.",
             "Instruction is effective whenever students enjoy it.",
-            "Modality and learning outcome are interchangeable."
+            "Modality and learning outcome are interchangeable.",
+            "Preference is not evidence that matching instruction improves learning."
           ],
-          "a": 0,
+          "a": 3,
           "why": "Reported preferences do not establish a causal benefit of matching.",
           "ref": "pashler"
         },
@@ -310,36 +280,36 @@
         {
           "q": "Which design can test the matching hypothesis most directly?",
           "opts": [
+            "Compare final grades of students who self-selected videos.",
             "Assign each style group randomly to both methods; use a common outcome test.",
             "Give each style group its preferred method and a different test.",
-            "Survey satisfaction after each group chooses a lesson.",
-            "Compare final grades of students who self-selected videos."
+            "Survey satisfaction after each group chooses a lesson."
           ],
-          "a": 0,
+          "a": 1,
           "why": "Crossed, randomized conditions and comparable assessment allow testing the interaction.",
           "ref": "pashler"
         },
         {
           "q": "Both reported visual and auditory preference groups learn more from maps than from oral descriptions. What is justified?",
           "opts": [
-            "Maps were more effective in this task, but matching is not established.",
-            "Both groups should be relabeled visual learners.",
             "The auditory group failed to demonstrate aptitude.",
-            "VAK matching has been confirmed."
+            "VAK matching has been confirmed.",
+            "Maps were more effective in this task, but matching is not established.",
+            "Both groups should be relabeled visual learners."
           ],
-          "a": 0,
+          "a": 2,
           "why": "One superior method for both groups is not the required crossover.",
           "ref": "pashler"
         },
         {
           "q": "What did Cuevas (2015) conclude about stronger post-2009 studies?",
           "opts": [
-            "They generally failed to support the matching hypothesis.",
             "They consistently proved the VAK model.",
             "They established a reliable VAK prevalence distribution.",
-            "They showed that all students benefit from their preferred modality."
+            "They showed that all students benefit from their preferred modality.",
+            "They generally failed to support the matching hypothesis."
           ],
-          "a": 0,
+          "a": 3,
           "why": "The higher-quality evidence tended to contradict matching.",
           "ref": "cuevas"
         },
@@ -358,26 +328,26 @@
         {
           "q": "A parent asks you to exempt a child labeled visual from listening. What is your best response?",
           "opts": [
+            "Ask the child to retake the style inventory until auditory scores rise.",
             "Provide appropriate listening scaffolds and assess progress toward listening goals.",
             "Replace listening goals with drawing tasks.",
-            "Assign the child to a visual-only group.",
-            "Ask the child to retake the style inventory until auditory scores rise."
+            "Assign the child to a visual-only group."
           ],
-          "a": 0,
+          "a": 1,
           "why": "Access and scaffolds should support the target skill rather than eliminate it.",
           "ref": "pashler"
         },
         {
-          "q": "An instructor displays a pie chart stating 65% visual, 30% auditory and 5% kinesthetic, without a source. What should you do?",
+          "q": "Which is the strongest way to identify a learner's instructional needs?",
           "opts": [
-            "Ask for the sample, instrument and evidence; do not present it as a population fact.",
-            "Adopt it as the course allocation ratio.",
-            "Use the chart to predict each student's score.",
-            "Treat the numbers as validated sensory capacity."
+            "Infer ability from whether the learner moves during lessons.",
+            "Use enjoyment ratings as the only evidence.",
+            "Combine a preference conversation with observed performance, prior knowledge and accessibility needs.",
+            "Use a single VAK questionnaire to assign a permanent label."
           ],
-          "a": 0,
-          "why": "Unattributed percentages cannot justify prevalence claims or instruction.",
-          "ref": "cuevas"
+          "a": 2,
+          "why": "Needs analysis uses multiple sources, not a style diagnosis.",
+          "ref": "cast"
         }
       ],
       "plan": {
@@ -389,285 +359,238 @@
     },
     {
       "id": "m2",
-      "title": "How learning becomes durable",
-      "label": "Learning science",
+      "title": "Visual Learners",
+      "label": "Visual approaches",
       "mins": 50,
-      "objective": "Select and justify multimedia, retrieval, spacing and feedback strategies that support retention and manage cognitive load.",
+      "objective": "Identify visual preferences responsibly and design visual supports that improve comprehension, recall and independent language use.",
       "video": {
-        "title": "Study Strategies: Spaced Practice",
-        "source": "The Learning Scientists",
-        "id": "3WJYp98eys8",
-        "focus": "Explain why reviewing over time is different from massing study. Plan a realistic review schedule.",
-        "url": "https://www.youtube.com/watch?v=3WJYp98eys8",
-        "replaceWith": "",
-        "core": [
-          {
-            "title": "Dual coding and meaningful multimedia",
-            "body": "Paivio distinguished verbal and nonverbal representational systems. Mayer's multimedia theory explains learning from words and pictures through limited-capacity channels and active selection, organization and integration. The point is not to create separate visual and auditory learners; combine complementary representations when they support meaning. Signal relevant details, segment explanations and remove irrelevant decorations.",
-            "example": "For prepositions, combine a diagram of objects with short spoken or written sentences. Test with new arrangements rather than identical pictures.",
-            "refs": [
-              "paivio",
-              "mayer"
-            ]
-          },
-          {
-            "title": "Cognitive load and scaffolding",
-            "body": "Working memory is limited, especially for unfamiliar information. Reduce extraneous load caused by confusing instructions, irrelevant media or unnecessarily split attention. Provide examples, segment complex tasks and fade support as knowledge grows. A challenging task is not automatically a productive difficulty; novices may first need modeling.",
-            "example": "Before an A1 role-play, provide a short model, key chunks and a clear outcome. Then remove the script gradually.",
-            "refs": [
-              "sweller",
-              "mayer"
-            ]
-          },
-          {
-            "title": "Retrieval is not recognition alone",
-            "body": "Retrieval practice asks learners to reconstruct information rather than simply reread it. Free recall, short-answer prompts and meaningful use can expose gaps. Recognition is useful initially but may give an inflated sense of mastery. Corrective feedback and later retrieval help prevent repeated errors. Practice testing and distributed practice have strong support in cognitive psychology.",
-            "example": "Ask students to produce the word from a picture, then use it in a sentence without a word bank; return to it later.",
-            "refs": [
-              "roediger",
-              "dunlosky"
-            ]
-          },
-          {
-            "title": "Spacing, interleaving and desirable difficulty",
-            "body": "Spacing distributes encounters across time; interleaving mixes related types of problems or examples so learners distinguish when to apply them. Desirable difficulties may reduce immediate fluency yet improve later retention, provided learners have the prerequisites and feedback. Our Learn mode increases challenge, revisits missed items after intervening questions and schedules mastered items for future days. It is an original simple scheduler, not Quizlet's proprietary algorithm or a guarantee of lasting retention.",
-            "example": "Retrieve the same language chunks tomorrow, several days later and in a new communicative context. Do not equate three immediate successes with long-term retention.",
-            "refs": [
-              "dunlosky",
-              "roediger",
-              "bjork"
-            ]
-          },
-          {
-            "title": "Measure learning, not clicks",
-            "body": "Immediate performance, delayed retention and transfer are distinct outcomes. Completion and engagement indicators are useful for monitoring participation but cannot establish mastery. Use common criteria and tasks that require reconstruction or application after support is removed. Treat adaptive practice as formative; use later performance evidence to validate instructional decisions.",
-            "example": "A quiz score shows conceptual knowledge. A later novel information-gap exchange offers evidence of transfer to language use.",
-            "refs": [
-              "roediger",
-              "black",
-              "biggs"
-            ]
-          }
-        ]
+        "title": "Language functions & graphic organizers",
+        "id": "3gxJGmvjup4",
+        "source": "SEAL · Classroom strategies for teachers",
+        "url": "https://www.youtube.com/watch?v=3gxJGmvjup4",
+        "focus": "Notice how the organizer supports sequencing, comparison or description. How could you use that structure in your EFL group?",
+        "ref": "seal",
+        "resource": "https://www.teachingenglish.org.uk/professional-development/teachers/managing-resources/articles/using-flashcards-young-learners",
+        "alternative": "Read Budden's flashcard resource. Sketch a three-step sequence: present an image, remove the label for retrieval, then use a new image in a communicative task.",
+        "replaceWith": ""
       },
       "sections": [
         {
-          "title": "Dual coding and meaningful multimedia",
-          "body": "Paivio distinguished verbal and nonverbal representational systems. Mayer's multimedia theory explains learning from words and pictures through limited-capacity channels and active selection, organization and integration. The point is not to create separate visual and auditory learners; combine complementary representations when they support meaning. Signal relevant details, segment explanations and remove irrelevant decorations.",
-          "example": "For prepositions, combine a diagram of objects with short spoken or written sentences. Test with new arrangements rather than identical pictures.",
+          "title": "What is a visual preference?",
+          "body": "VAK traditionally describes visual-preferring learners as choosing diagrams, demonstrations, pictures or spatial representations. In VARK, reading/writing is a separate preference. Treat these choices as reports, not abilities or fixed traits. A student who likes diagrams may still need oral interaction; anyone can benefit from a relevant visual representation.",
+          "example": "Ask: Which resource would you choose to understand a new route? Then observe whether the learner can actually give directions from a new map.",
+          "refs": [
+            "barbe",
+            "fleming",
+            "pashler"
+          ]
+        },
+        {
+          "title": "Why visuals can support learning",
+          "body": "Paivio's dual coding theory distinguishes verbal and nonverbal representations. Mayer's multimedia theory proposes limited-capacity channels and active selection, organization and integration. A relevant image and concise verbal explanation can complement one another. Not all information needs a picture, and redundant or irrelevant media can distract.",
+          "example": "For classroom objects, pair a simple picture with a spoken word and a short label. Later present a new picture without its label and ask for the word.",
           "refs": [
             "paivio",
-            "mayer"
+            "mayer",
+            "sweller"
           ]
         },
         {
-          "title": "Cognitive load and scaffolding",
-          "body": "Working memory is limited, especially for unfamiliar information. Reduce extraneous load caused by confusing instructions, irrelevant media or unnecessarily split attention. Provide examples, segment complex tasks and fade support as knowledge grows. A challenging task is not automatically a productive difficulty; novices may first need modeling.",
-          "example": "Before an A1 role-play, provide a short model, key chunks and a clear outcome. Then remove the script gradually.",
+          "title": "Visual techniques: charts, symbols and color",
+          "body": "Use graphic organizers, timelines, diagrams, maps, picture cards and image sequences to show meaningful relationships. Use symbols and color consistently, label key details, and avoid dense decorative slides. Provide text labels or patterns as well as color for accessibility. Gradually fade visual support when independent language is the target.",
+          "example": "A timeline clarifies past events; a simple map supports giving directions; a color-coded sentence model highlights subject–verb agreement. Remove the coding before independent production.",
           "refs": [
-            "sweller",
-            "mayer"
+            "mayer",
+            "cast",
+            "seal"
           ]
         },
         {
-          "title": "Retrieval is not recognition alone",
-          "body": "Retrieval practice asks learners to reconstruct information rather than simply reread it. Free recall, short-answer prompts and meaningful use can expose gaps. Recognition is useful initially but may give an inflated sense of mastery. Corrective feedback and later retrieval help prevent repeated errors. Practice testing and distributed practice have strong support in cognitive psychology.",
-          "example": "Ask students to produce the word from a picture, then use it in a sentence without a word bank; return to it later.",
+          "title": "Three adaptable EFL activities",
+          "body": "Children: use picture cards to identify animals, hide the labels, and elicit the words from new pictures. Teens: provide two different infographics and ask pairs to exchange facts and reach a decision. Adults: use a map or workflow diagram in a realistic workplace information-gap task; fade the model. Budden's flashcard activities provide practical examples, not evidence for fixed learner types.",
+          "example": "Target outcome: students give two accurate directions using a novel map. Check individual oral directions rather than how attractive their maps are.",
           "refs": [
-            "roediger",
-            "dunlosky"
+            "budden",
+            "ellis",
+            "biggs"
           ]
         },
         {
-          "title": "Spacing, interleaving and desirable difficulty",
-          "body": "Spacing distributes encounters across time; interleaving mixes related types of problems or examples so learners distinguish when to apply them. Desirable difficulties may reduce immediate fluency yet improve later retention, provided learners have the prerequisites and feedback. Our Learn mode increases challenge, revisits missed items after intervening questions and schedules mastered items for future days. It is an original simple scheduler, not Quizlet's proprietary algorithm or a guarantee of lasting retention.",
-          "example": "Retrieve the same language chunks tomorrow, several days later and in a new communicative context. Do not equate three immediate successes with long-term retention.",
+          "title": "Identify what works: visual support checklist",
+          "body": "Ask the learner which resources are helpful, check prior knowledge and visual access, then select a visual aid relevant to the target. Compare responses before and after removing the aid, offer an accessible text or tactile equivalent when appropriate, and check delayed retrieval. Avoid replacing a required listening task with reading merely because the learner reports a visual preference.",
+          "example": "During a pre–while–post listening lesson, use a picture to activate context, hide irrelevant text while listening, and have learners report a detail from a new recording.",
           "refs": [
-            "dunlosky",
-            "roediger",
-            "bjork"
-          ]
-        },
-        {
-          "title": "Measure learning, not clicks",
-          "body": "Immediate performance, delayed retention and transfer are distinct outcomes. Completion and engagement indicators are useful for monitoring participation but cannot establish mastery. Use common criteria and tasks that require reconstruction or application after support is removed. Treat adaptive practice as formative; use later performance evidence to validate instructional decisions.",
-          "example": "A quiz score shows conceptual knowledge. A later novel information-gap exchange offers evidence of transfer to language use.",
-          "refs": [
+            "cast",
             "roediger",
             "black",
-            "biggs"
+            "pashler"
           ]
         }
       ],
       "cards": [
         {
+          "term": "Visual preference",
+          "meaning": "A reported preference for graphic or spatial learning resources.",
+          "example": "A student chooses a route map before a verbal explanation.",
+          "icon": "choice",
+          "ref": "fleming",
+          "aliases": []
+        },
+        {
           "term": "Dual coding",
-          "meaning": "The use of complementary verbal and nonverbal representations to support understanding and memory.",
-          "example": "Pair a picture of an action with a short English phrase.",
+          "meaning": "Using complementary verbal and nonverbal representations.",
+          "example": "Pair a picture of a suitcase with the spoken word.",
           "icon": "channels",
           "ref": "paivio",
           "aliases": []
         },
         {
+          "term": "Graphic organizer",
+          "meaning": "A visual structure that displays relationships among ideas.",
+          "example": "A Venn diagram supports comparing two hobbies.",
+          "icon": "gap",
+          "ref": "seal",
+          "aliases": []
+        },
+        {
+          "term": "Signaling",
+          "meaning": "Highlighting essential information or relationships in a learning resource.",
+          "example": "Use an arrow to show the direction of movement on a map.",
+          "icon": "arrow",
+          "ref": "mayer",
+          "aliases": []
+        },
+        {
           "term": "Cognitive load",
-          "meaning": "The demands that processing information places on limited working-memory resources.",
-          "example": "A beginner struggles to track a fast explanation, dense text and unrelated animation at once.",
+          "meaning": "Demands on limited working-memory resources.",
+          "example": "A crowded slide makes it difficult to find the target verb.",
           "icon": "brain",
           "ref": "sweller",
           "aliases": []
         },
         {
+          "term": "Visual scaffolding",
+          "meaning": "Temporary visual support that helps learners perform a task.",
+          "example": "A sequence of pictures supports an initial story retelling.",
+          "icon": "steps",
+          "ref": "mayer",
+          "aliases": [
+            "visual scaffold"
+          ]
+        },
+        {
           "term": "Retrieval practice",
-          "meaning": "Actively bringing previously learned information to mind without simply rereading it.",
-          "example": "Close the textbook and produce the target expression from memory.",
+          "meaning": "Actively recalling previously learned information.",
+          "example": "Hide the word under a picture and ask students to produce it.",
           "icon": "recall",
           "ref": "roediger",
           "aliases": []
         },
         {
-          "term": "Spaced practice",
-          "meaning": "Distributing learning or retrieval opportunities across time rather than concentrating them in one session.",
-          "example": "Review vocabulary today, tomorrow and several days later.",
-          "icon": "calendar",
-          "ref": "dunlosky",
-          "aliases": [
-            "spacing",
-            "distributed practice"
-          ]
-        },
-        {
-          "term": "Interleaving",
-          "meaning": "Mixing related categories or problem types during practice to improve discrimination and strategy selection.",
-          "example": "Alternate past-simple and present-perfect contexts so learners decide which form fits.",
-          "icon": "mix",
-          "ref": "dunlosky",
+          "term": "Accessible representation",
+          "meaning": "A way to present meaning that reduces perceptual barriers.",
+          "example": "A diagram has text labels and does not rely on color alone.",
+          "icon": "access",
+          "ref": "cast",
           "aliases": []
-        },
-        {
-          "term": "Desirable difficulty",
-          "meaning": "A manageable challenge that can strengthen later retention or transfer despite making immediate performance harder.",
-          "example": "Recall an expression after a delay instead of copying it from a visible model.",
-          "icon": "steps",
-          "ref": "bjork",
-          "aliases": [
-            "desirable difficulties"
-          ]
-        },
-        {
-          "term": "Retention",
-          "meaning": "The ability to recall or perform learning after a delay.",
-          "example": "A learner can retrieve yesterday's target words next week.",
-          "icon": "calendar",
-          "ref": "roediger",
-          "aliases": []
-        },
-        {
-          "term": "Transfer",
-          "meaning": "Applying knowledge or skill appropriately in a new context.",
-          "example": "A student uses a practiced request when solving a different real-life problem.",
-          "icon": "arrow",
-          "ref": "biggs",
-          "aliases": [
-            "learning transfer"
-          ]
         }
       ],
       "quiz": [
         {
-          "q": "Which multimedia design best follows Mayer's approach?",
+          "q": "Which is an example of a visual preference rather than an aptitude?",
           "opts": [
-            "Use a relevant diagram and short coordinated explanation.",
-            "Add unrelated animations to attract every learning style.",
-            "Read a dense slide word for word while adding background music.",
-            "Use only the modality preferred by the learner."
+            "A learner scores 90% on a spatial reasoning test.",
+            "A learner correctly follows a new map.",
+            "A learner recalls five words after a delay.",
+            "A learner reports choosing diagrams when studying."
+          ],
+          "a": 3,
+          "why": "A reported choice is not a measured ability.",
+          "ref": "fleming"
+        },
+        {
+          "q": "Which design applies dual coding appropriately?",
+          "opts": [
+            "Pair a relevant picture with a concise verbal explanation.",
+            "Add decorative images to every page.",
+            "Remove all words for visual-preferring students.",
+            "Show two unrelated illustrations."
           ],
           "a": 0,
-          "why": "Relevant coordinated information supports active integration while limiting extraneous load.",
+          "why": "Complementary verbal and nonverbal representations can support meaning.",
+          "ref": "paivio"
+        },
+        {
+          "q": "A dense infographic overwhelms beginners. What is the best revision?",
+          "opts": [
+            "Assign only visual learners to the task.",
+            "Simplify it and signal the information needed for the task.",
+            "Use more colors and symbols.",
+            "Make all text smaller."
+          ],
+          "a": 1,
+          "why": "Reduce unnecessary cognitive demands and emphasize relevant information.",
           "ref": "mayer"
         },
         {
-          "q": "A novice cannot follow a crowded slide with several simultaneous instructions. What should you change first?",
+          "q": "When is a graphic organizer particularly useful?",
           "opts": [
-            "Segment the explanation, signal the essentials and model a worked example.",
-            "Add a more demanding timed quiz immediately.",
-            "Give the novice an auditory-style label.",
-            "Present additional decorative images."
+            "When the goal is listening discrimination without visual support.",
+            "When its decorative appearance is the only purpose.",
+            "When the learner needs to compare or organize relationships.",
+            "When every student has been assigned a visual label."
           ],
-          "a": 0,
-          "why": "Reduce unnecessary cognitive demands and scaffold the task.",
-          "ref": "sweller"
+          "a": 2,
+          "why": "Select the resource for the structure of the content.",
+          "ref": "seal"
         },
         {
-          "q": "Which activity requires retrieval rather than recognition?",
+          "q": "Which use of color is most accessible?",
           "opts": [
-            "Produce a phrase from memory after seeing a situation.",
-            "Read an identical list again.",
-            "Highlight all the target phrases.",
-            "Copy the model into a notebook."
+            "Use red and green as the only correctness cues.",
+            "Make all text low contrast.",
+            "Use different colors for identical grammatical functions.",
+            "Use consistent colors together with text labels or symbols."
+          ],
+          "a": 3,
+          "why": "Multiple cues improve access without relying on color alone.",
+          "ref": "cast"
+        },
+        {
+          "q": "Which picture-card activity encourages retrieval?",
+          "opts": [
+            "Hide the word and ask the learner to produce it from a new picture.",
+            "Keep the answer visible while the learner copies it.",
+            "Sort pictures by color without using English.",
+            "Count how often cards are viewed."
           ],
           "a": 0,
-          "why": "Producing from memory requires reconstruction.",
+          "why": "Reconstructing information is different from recognition.",
           "ref": "roediger"
         },
         {
-          "q": "Which plan exemplifies spaced practice?",
+          "q": "An adult can read model directions but cannot give directions independently. What is next?",
           "opts": [
-            "Revisit a small word set across several days.",
-            "Repeat the entire set twenty times in one sitting only.",
-            "Review solely just before the immediate test.",
-            "Display the vocabulary permanently without recall."
+            "Assume the visual model established speaking competence.",
+            "Use guided map practice, fade the model and assess a new route orally.",
+            "Retain the complete script permanently.",
+            "Replace speaking with a picture preference quiz."
           ],
-          "a": 0,
-          "why": "Spacing distributes practice across time.",
-          "ref": "dunlosky"
+          "a": 1,
+          "why": "Scaffolding should lead to independent target performance.",
+          "ref": "biggs"
         },
         {
-          "q": "What does interleaving help learners practice?",
+          "q": "A child reports preferring pictures and struggles with listening. What do you do?",
           "opts": [
-            "Selecting the appropriate form among related alternatives.",
-            "Maintaining one identical item in a block until the lesson ends.",
-            "Identifying a fixed learning style.",
-            "Avoiding difficult distinctions."
+            "Give all instructions only as pictures.",
+            "Classify the child as unable to learn through audio.",
+            "Use relevant visuals for context, then practice and assess listening itself.",
+            "Exempt the child from listening."
           ],
-          "a": 0,
-          "why": "Mixed examples help learners distinguish when to apply each pattern.",
-          "ref": "dunlosky"
-        },
-        {
-          "q": "A teacher removes all support before beginners know the relevant phrases. Why might this not be desirable difficulty?",
-          "opts": [
-            "The challenge may exceed current knowledge and prevent productive retrieval.",
-            "Difficulty is beneficial whenever it lowers scores.",
-            "Support should never be provided in a communicative lesson.",
-            "All learners need identical unsupported tasks."
-          ],
-          "a": 0,
-          "why": "Productive difficulty requires suitable prerequisites and feedback.",
-          "ref": "bjork"
-        },
-        {
-          "q": "Learners score well immediately after a memorization activity. How can you investigate retention?",
-          "opts": [
-            "Assess the same target after a meaningful delay without the original answers visible.",
-            "Ask them how easy the activity felt.",
-            "Count how many flashcards they flipped.",
-            "Measure only their immediate reaction time."
-          ],
-          "a": 0,
-          "why": "Delayed testing assesses retention rather than immediate ease.",
-          "ref": "roediger"
-        },
-        {
-          "q": "A learner repeatedly misses a card in Learn. What should the scheduler do?",
-          "opts": [
-            "Give corrective feedback and requeue it after intervening practice.",
-            "Mark it mastered to maintain motivation.",
-            "Only show it again after every card is mastered.",
-            "Permanently remove it from review."
-          ],
-          "a": 0,
-          "why": "Targeted re-retrieval and feedback address weak items.",
-          "ref": "dunlosky"
+          "a": 2,
+          "why": "Preferences do not justify removing target skills.",
+          "ref": "pashler"
         }
       ],
       "plan": {
@@ -679,279 +602,240 @@
     },
     {
       "id": "m3",
-      "title": "From knowing English to using English",
-      "label": "Second language acquisition",
+      "title": "Auditory Learners",
+      "label": "Auditory approaches",
       "mins": 50,
-      "objective": "Differentiate declarative and procedural knowledge; plan opportunities for meaningful input, interaction, output, form-focused practice and fluency.",
+      "objective": "Recognize auditory preferences, distinguish listening processes from preferences, and plan purposeful listening and oral practice for diverse EFL groups.",
       "video": {
-        "title": "Activating grammar for communication",
-        "source": "British Council | TeachingEnglish · Jane Maria Harding da Rosa",
-        "url": "https://www.teachingenglish.org.uk/news-and-events/webinars/webinars-teachers/knowing-subject-webinars",
-        "focus": "Focus on the session on activating grammar; watch a relevant excerpt or use the narrated core lesson. Identify one change that could support independent use.",
-        "replaceWith": "",
-        "core": [
-          {
-            "title": "Language knowledge versus language use",
-            "body": "Knowing that the third-person singular form of have is has is declarative knowledge. Using has appropriately while exchanging information is performance involving procedural knowledge. Skill acquisition theory proposes stages of declarative, procedural and increasingly automatic performance with appropriate practice. Language learning is complex; not every aspect follows a single explicit-to-implicit route. Memorization alone cannot demonstrate conversational automaticity.",
-            "example": "A student completes 'She ___ two brothers' accurately but says 'She have two brothers' in conversation. Model and practice the form in meaningful exchanges, then assess independent use.",
-            "refs": [
-              "dekeyser",
-              "nation"
-            ]
-          },
-          {
-            "title": "Meaningful input and output",
-            "body": "Learners need comprehensible language to interpret meaning and opportunities to express their own meanings. Nation's four strands propose balancing meaning-focused input, meaning-focused output, language-focused learning and fluency development across a course. Explicit vocabulary and grammar work can be valuable, but should complement opportunities to use the language.",
-            "example": "Listen to people describe their families; notice has/have; interview classmates; report genuine details to a new partner.",
-            "refs": [
-              "nation"
-            ]
-          },
-          {
-            "title": "Communicative language teaching and tasks",
-            "body": "Communicative language teaching aims at meaningful communication, not just error-free isolated sentences. Ellis describes a task as primarily meaning-focused, with a gap, reliance on learners' resources and a communicative outcome beyond producing a form. A controlled exercise can prepare learners for a task, but a scripted exchange with no information gap is not necessarily a task. Focus on form can address language needs during or after meaningful use.",
-            "example": "Pairs receive different schedules and agree on a meeting time. Success is a compatible time, plus evidence that the students communicated clearly.",
-            "refs": [
-              "ellis",
-              "nation"
-            ]
-          },
-          {
-            "title": "Fluency, accuracy and feedback",
-            "body": "Repeated meaningful practice can reduce processing demands and build fluency. Give learners adequate opportunities to retrieve and use familiar language, vary partners or details, and reduce support gradually. During communication, avoid disrupting every attempt. Select feedback according to the task goal, error impact and readiness; follow up with another opportunity to use the language.",
-            "example": "Learners rehearse a restaurant request with prompts, then order different items from a new partner without a script. Check whether meaning is conveyed and target forms improve.",
-            "refs": [
-              "dekeyser",
-              "nation",
-              "black"
-            ]
-          },
-          {
-            "title": "Listening and embodied practice",
-            "body": "Listening skills require listening to meaningful language and learning how to process the signal. Visual context and captions can scaffold, but are not substitutes when the outcome is independent listening. Total Physical Response links language to action and can demonstrate comprehension through commands, especially for early stages; adapt movement and offer accessible alternatives. Use action for a communicative purpose rather than assigning a kinesthetic label.",
-            "example": "Children follow 'put the pencil under the book'; then give a partner a novel instruction. Teens hear a short announcement and use the details to make a plan.",
-            "refs": [
-              "field",
-              "asher",
-              "nation"
-            ]
-          }
-        ]
+        "title": "How can we use technology to make engaging listening activities?",
+        "id": "rtZ-oaBXBdE",
+        "source": "Chiara Bruzzano · British Council TeachingEnglish",
+        "url": "https://www.youtube.com/watch?v=rtZ-oaBXBdE",
+        "focus": "Watch a relevant short excerpt and identify one way of turning an audio comprehension test into a learning activity.",
+        "ref": "bruzzano",
+        "resource": "https://www.teachingenglish.org.uk/professional-development/teachers/planning-lessons-and-courses/framework-planning-listening-skills",
+        "alternative": "Read the listening framework. Plan a gist question, a detail question and a post-listening response to one short recording.",
+        "replaceWith": ""
       },
       "sections": [
         {
-          "title": "Language knowledge versus language use",
-          "body": "Knowing that the third-person singular form of have is has is declarative knowledge. Using has appropriately while exchanging information is performance involving procedural knowledge. Skill acquisition theory proposes stages of declarative, procedural and increasingly automatic performance with appropriate practice. Language learning is complex; not every aspect follows a single explicit-to-implicit route. Memorization alone cannot demonstrate conversational automaticity.",
-          "example": "A student completes 'She ___ two brothers' accurately but says 'She have two brothers' in conversation. Model and practice the form in meaningful exchanges, then assess independent use.",
+          "title": "What is an auditory preference?",
+          "body": "Auditory or aural preference describes choosing spoken explanations, conversations, recordings or oral rehearsal. It does not establish a need to hear everything or predict listening proficiency. Listening and speaking are essential EFL skills for all learners. Preferences may be affected by confidence, familiarity and context.",
+          "example": "Ask learners whether audio helps their study, then observe their ability to understand a short unfamiliar message. Do not infer ability from their choice.",
           "refs": [
-            "dekeyser",
-            "nation"
+            "reid",
+            "fleming",
+            "pashler"
           ]
         },
         {
-          "title": "Meaningful input and output",
-          "body": "Learners need comprehensible language to interpret meaning and opportunities to express their own meanings. Nation's four strands propose balancing meaning-focused input, meaning-focused output, language-focused learning and fluency development across a course. Explicit vocabulary and grammar work can be valuable, but should complement opportunities to use the language.",
-          "example": "Listen to people describe their families; notice has/have; interview classmates; report genuine details to a new partner.",
-          "refs": [
-            "nation"
-          ]
-        },
-        {
-          "title": "Communicative language teaching and tasks",
-          "body": "Communicative language teaching aims at meaningful communication, not just error-free isolated sentences. Ellis describes a task as primarily meaning-focused, with a gap, reliance on learners' resources and a communicative outcome beyond producing a form. A controlled exercise can prepare learners for a task, but a scripted exchange with no information gap is not necessarily a task. Focus on form can address language needs during or after meaningful use.",
-          "example": "Pairs receive different schedules and agree on a meeting time. Success is a compatible time, plus evidence that the students communicated clearly.",
-          "refs": [
-            "ellis",
-            "nation"
-          ]
-        },
-        {
-          "title": "Fluency, accuracy and feedback",
-          "body": "Repeated meaningful practice can reduce processing demands and build fluency. Give learners adequate opportunities to retrieve and use familiar language, vary partners or details, and reduce support gradually. During communication, avoid disrupting every attempt. Select feedback according to the task goal, error impact and readiness; follow up with another opportunity to use the language.",
-          "example": "Learners rehearse a restaurant request with prompts, then order different items from a new partner without a script. Check whether meaning is conveyed and target forms improve.",
-          "refs": [
-            "dekeyser",
-            "nation",
-            "black"
-          ]
-        },
-        {
-          "title": "Listening and embodied practice",
-          "body": "Listening skills require listening to meaningful language and learning how to process the signal. Visual context and captions can scaffold, but are not substitutes when the outcome is independent listening. Total Physical Response links language to action and can demonstrate comprehension through commands, especially for early stages; adapt movement and offer accessible alternatives. Use action for a communicative purpose rather than assigning a kinesthetic label.",
-          "example": "Children follow 'put the pencil under the book'; then give a partner a novel instruction. Teens hear a short announcement and use the details to make a plan.",
+          "title": "Listening processes: bottom-up and top-down",
+          "body": "Field distinguishes processes for decoding the speech signal, including sound patterns, word boundaries and connected speech, and using context and prior knowledge to interpret meaning. Develop both: help students notice a problematic phrase and use a realistic purpose for listening. A comprehension score alone may not reveal why a learner struggled.",
+          "example": "A student hears 'Did you' as one unfamiliar word. Replay the short phrase, compare it with a transcript, then use it in a different exchange.",
           "refs": [
             "field",
-            "asher",
-            "nation"
+            "bruzzano"
+          ]
+        },
+        {
+          "title": "Pre–while–post listening",
+          "body": "Peachey describes preparing learners before listening, giving a focused purpose while listening, and responding to or analyzing content afterward. Start with context and a realistic gist question; use a second listening for selected details; give time to compare answers; provide targeted feedback. A transcript can support analysis after an independent listening attempt.",
+          "example": "Children listen and choose an animal, teens identify a weekend plan, adults listen to a workplace message and decide on an action. Change details in a second recording to assess transfer.",
+          "refs": [
+            "peachey",
+            "field"
+          ]
+        },
+        {
+          "title": "Auditory toolkit: dialogue, pronunciation and rehearsal",
+          "body": "Use recordings, short audio models, minimal-pair discrimination, shadowing appropriate to proficiency, oral retrieval, discussion, and information-gap tasks. Give a clear listening purpose, adjust complexity and remove unnecessary background noise. Reading aloud is not the same as listening comprehension; repeating accurately does not automatically demonstrate understanding.",
+          "example": "Play a short model of a request; ask learners to notice stress, rehearse with support and respond to a partner's new request. For adult preparation, offer the recording and transcript, followed by class-time interaction.",
+          "refs": [
+            "field",
+            "nation",
+            "roediger",
+            "flipped"
+          ]
+        },
+        {
+          "title": "Identify barriers and check independent listening",
+          "body": "Observe where a student has difficulty: recognizing sounds, vocabulary, speed, task instructions, unfamiliar accent, working-memory load or hearing access. Use replay, chunking, contextual cues, volume controls and agreed accommodations. Offer multiple voices and authentic variation gradually. Assess a new spoken message without unintentionally substituting reading for the listening objective.",
+          "example": "Have the learner listen to a short announcement, report the time and place, then listen to a different announcement. Compare performance and adjust support.",
+          "refs": [
+            "field",
+            "cast",
+            "black"
           ]
         }
       ],
       "cards": [
         {
-          "term": "Declarative knowledge",
-          "meaning": "Knowledge of facts, rules or information that can be stated explicitly.",
-          "example": "A learner explains why 'she has' is correct.",
-          "icon": "book",
-          "ref": "dekeyser",
-          "aliases": []
-        },
-        {
-          "term": "Procedural knowledge",
-          "meaning": "Knowledge expressed through carrying out a skill or procedure.",
-          "example": "A learner uses has correctly while describing a classmate.",
-          "icon": "action",
-          "ref": "dekeyser",
-          "aliases": []
-        },
-        {
-          "term": "Automaticity",
-          "meaning": "Increasingly efficient performance with less conscious control through suitable practice.",
-          "example": "A learner produces familiar phrases smoothly while attending to meaning.",
-          "icon": "steps",
-          "ref": "dekeyser",
-          "aliases": []
-        },
-        {
-          "term": "Meaning-focused input",
-          "meaning": "Understanding messages through listening or reading with primary attention to meaning.",
-          "example": "Read classmates' profiles to find common interests.",
+          "term": "Auditory preference",
+          "meaning": "A reported preference for spoken information or oral rehearsal.",
+          "example": "A learner chooses a recording over a diagram.",
           "icon": "ear",
-          "ref": "nation",
+          "ref": "fleming",
           "aliases": []
         },
         {
-          "term": "Meaning-focused output",
-          "meaning": "Communicating messages through speaking or writing with primary attention to meaning.",
-          "example": "Explain a real preference to a partner who needs that information.",
-          "icon": "talk",
-          "ref": "nation",
+          "term": "Bottom-up processing",
+          "meaning": "Building meaning from the sounds, words and patterns of speech.",
+          "example": "Identify a reduced phrase in connected speech.",
+          "icon": "ear",
+          "ref": "field",
+          "aliases": [
+            "bottom up processing"
+          ]
+        },
+        {
+          "term": "Top-down processing",
+          "meaning": "Using context and prior knowledge to interpret a spoken message.",
+          "example": "Predict useful language in an airport announcement.",
+          "icon": "brain",
+          "ref": "field",
+          "aliases": [
+            "top down processing"
+          ]
+        },
+        {
+          "term": "Pre-listening",
+          "meaning": "Preparing context, purpose and essential language before listening.",
+          "example": "Predict what a restaurant customer may order.",
+          "icon": "book",
+          "ref": "peachey",
           "aliases": []
         },
         {
-          "term": "Information gap",
-          "meaning": "A difference in knowledge between participants that creates a reason to exchange messages.",
-          "example": "Each partner has a different half of a timetable.",
-          "icon": "gap",
-          "ref": "ellis",
-          "aliases": []
-        },
-        {
-          "term": "Communicative task",
-          "meaning": "A meaning-focused activity with a gap and an outcome other than merely producing correct language.",
-          "example": "Use different menus and budgets to agree on a meal order.",
+          "term": "While-listening",
+          "meaning": "A purposeful task carried out while interpreting a spoken message.",
+          "example": "Listen to identify a meeting time.",
           "icon": "target",
-          "ref": "ellis",
+          "ref": "peachey",
           "aliases": [
-            "task"
+            "while listening"
           ]
         },
         {
-          "term": "Total Physical Response",
-          "meaning": "An approach that connects comprehension of language with physical action.",
-          "example": "Students respond to the instructor's spoken commands with actions.",
-          "icon": "action",
-          "ref": "asher",
-          "aliases": [
-            "tpr"
-          ]
+          "term": "Post-listening",
+          "meaning": "Responding to content or analyzing relevant language after listening.",
+          "example": "Discuss a speaker's decision and notice a useful phrase.",
+          "icon": "talk",
+          "ref": "peachey",
+          "aliases": []
+        },
+        {
+          "term": "Minimal pair",
+          "meaning": "Two words distinguished by one phonemic contrast.",
+          "example": "Learners distinguish ship and sheep in an audio task.",
+          "icon": "ear",
+          "ref": "field",
+          "aliases": []
+        },
+        {
+          "term": "Oral retrieval",
+          "meaning": "Recalling a learned word or expression by speaking without the original model.",
+          "example": "Produce a request from a situation cue.",
+          "icon": "recall",
+          "ref": "roediger",
+          "aliases": []
         }
       ],
       "quiz": [
         {
-          "q": "Which performance best demonstrates the difference between language knowledge and language use?",
+          "q": "Which statement is supported by evidence?",
           "opts": [
-            "A learner states the rule and later uses the form accurately in an unscripted exchange.",
-            "A learner copies a correct rule twice.",
-            "A learner recognizes the correct answer when it is highlighted.",
-            "A learner reports a preference for grammar charts."
+            "Auditory learners cannot learn by reading.",
+            "Listening skill is measured by a preference survey.",
+            "All learners should avoid nonpreferred modes.",
+            "Auditory preferences can exist, but they do not prove that matched instruction is superior."
           ],
-          "a": 0,
-          "why": "Independent use provides evidence beyond verbalizable rule knowledge.",
-          "ref": "dekeyser"
+          "a": 3,
+          "why": "Preferences and demonstrated learning are distinct.",
+          "ref": "pashler"
         },
         {
-          "q": "What can the course's adaptive flashcard mode reasonably support?",
+          "q": "A learner cannot segment a stream of familiar words. Which focus is appropriate?",
           "opts": [
-            "Retrieval of metalinguistic concepts; communicative practice is still needed for language use.",
-            "Automatic oral fluency without speaking.",
-            "Implicit acquisition of all grammatical structures.",
-            "A permanent diagnosis of learner type."
+            "Bottom-up listening practice with short phrases and feedback.",
+            "A visual-style inventory.",
+            "Only predicting the topic without hearing it.",
+            "Replacing audio permanently with written text."
           ],
           "a": 0,
-          "why": "Concept recall does not by itself establish proceduralized L2 use.",
-          "ref": "dekeyser"
+          "why": "Decoding word boundaries is a bottom-up process.",
+          "ref": "field"
         },
         {
-          "q": "Which activity is most clearly meaning-focused input?",
+          "q": "Which activity develops top-down listening?",
           "opts": [
-            "Listen to a short recording to choose a suitable travel option.",
-            "Repeat a pronunciation contrast with no message goal.",
-            "Underline all verbs in an isolated list.",
-            "Memorize a chart of irregular verbs."
+            "Classify the learner by voice preference.",
+            "Predict likely content from the situation and test predictions while listening.",
+            "Repeat isolated sounds without context.",
+            "Copy a transcript without hearing it."
           ],
-          "a": 0,
-          "why": "The listener uses the meaning of the recording to achieve a goal.",
-          "ref": "nation"
+          "a": 1,
+          "why": "Context supports interpretation of the speech signal.",
+          "ref": "field"
         },
         {
-          "q": "Which activity is most clearly meaning-focused output?",
+          "q": "What is a purposeful first listening task?",
           "opts": [
-            "Explain your own plans so a partner can find a mutually free time.",
-            "Copy ten sentences from a model.",
-            "Select the correct definition of a word.",
-            "Listen silently to the instructor's instructions."
+            "Correct every grammar error before listening.",
+            "Memorize the answer key.",
+            "Identify the main purpose or topic of the message.",
+            "Write a complete transcript immediately."
           ],
-          "a": 0,
-          "why": "The speaker communicates genuine information for a purpose.",
-          "ref": "nation"
+          "a": 2,
+          "why": "A manageable gist task prepares for later details.",
+          "ref": "peachey"
         },
         {
-          "q": "Which sequence most closely reflects a balanced language course?",
+          "q": "Which post-listening activity checks meaningful use?",
           "opts": [
-            "Comprehend messages, study forms, communicate and develop fluency with familiar language.",
-            "Spend every lesson on isolated grammar tests.",
-            "Use only free conversation without feedback or learning support.",
-            "Use only flashcards until all vocabulary is memorized."
+            "Replay the audio without a purpose.",
+            "Count how many students preferred the audio.",
+            "Read unrelated definitions.",
+            "Use the information heard to explain a decision to a partner."
           ],
-          "a": 0,
-          "why": "Nation's four strands balance these complementary opportunities across a course.",
-          "ref": "nation"
+          "a": 3,
+          "why": "The response integrates the message with a communicative goal.",
+          "ref": "peachey"
         },
         {
-          "q": "Which activity meets Ellis's task criteria?",
+          "q": "Which task targets a phonological contrast?",
           "opts": [
-            "Partners have different train timetables and agree on a route within a budget.",
-            "All learners read the identical scripted dialogue aloud.",
-            "Students fill in fifteen gaps with a specified verb.",
-            "Students classify themselves by preferred sensory modality."
+            "Distinguish ship and sheep using short spoken examples.",
+            "Read a chart of unrelated grammar rules.",
+            "Match colors to sentence parts.",
+            "Walk to a picture without hearing a word."
           ],
           "a": 0,
-          "why": "There is a gap, focus on meaning, choice of resources and a defined outcome.",
-          "ref": "ellis"
+          "why": "Minimal pairs isolate a meaningful phonemic difference.",
+          "ref": "field"
         },
         {
-          "q": "An A1 student struggles to follow spoken classroom commands. What is appropriate?",
+          "q": "A teenager needs a transcript. Which plan best preserves a listening goal?",
           "opts": [
-            "Model with accessible actions, practice listening and check novel instructions.",
-            "Replace all listening with silent reading because the learner prefers visuals.",
-            "Ask the student to memorize commands without hearing them.",
-            "Correct every gesture without checking understanding."
+            "Assign only written work because of a visual label.",
+            "Offer contextual support and replay; use the transcript for analysis, then check a new spoken message with appropriate accommodations.",
+            "Assess only silent reading without noting the change.",
+            "Deny any accommodation."
           ],
-          "a": 0,
-          "why": "TPR and scaffolding can help comprehension while preserving the listening target.",
-          "ref": "asher"
+          "a": 1,
+          "why": "Access support should preserve or explicitly adapt the assessed construct.",
+          "ref": "cast"
         },
         {
-          "q": "Students know the past simple but rarely use it in conversation. Which plan best supports independent performance?",
+          "q": "What is the best evidence that an audio lesson improved listening?",
           "opts": [
-            "Model, rehearse meaningful exchanges, repeat with new information, fade prompts and assess a novel task.",
-            "Give a rule explanation again and stop.",
-            "Use a learning-style test and split students by preference.",
-            "Require fast free speech without prior language support."
+            "Students repeat a memorized sentence.",
+            "Students watch the whole recording.",
+            "Independent comprehension of a new comparable spoken message.",
+            "Students say they enjoy podcasts."
           ],
-          "a": 0,
-          "why": "Appropriate meaningful practice and feedback can help proceduralization.",
-          "ref": "dekeyser"
+          "a": 2,
+          "why": "A new task provides stronger evidence than enjoyment or completion.",
+          "ref": "field"
         }
       ],
       "plan": {
@@ -963,292 +847,241 @@
     },
     {
       "id": "m4",
-      "title": "Designing outcome-focused EFL",
-      "label": "Instructional design",
+      "title": "Kinesthetic Learners",
+      "label": "Action & experience",
       "mins": 50,
-      "objective": "Design an aligned, accessible learning sequence for children, teens or adults and select assessment evidence appropriate to the communicative outcome.",
+      "objective": "Adapt hands-on, tactile and movement-based techniques to language objectives, design inclusive tasks, and evaluate learning independently of physical participation.",
       "video": {
-        "title": "Task-based learning",
-        "source": "British Council | TeachingEnglish",
-        "url": "https://www.teachingenglish.org.uk/professional-development/teachers/managing-lesson/unit-9-task-based-learning",
-        "focus": "Observe the task-based activity or use the narrated core lesson. Identify the communicative outcome and adapt it to children, teens or adults.",
-        "replaceWith": "",
-        "core": [
-          {
-            "title": "Start with the outcome",
-            "body": "Constructive alignment connects observable outcomes, learning activities and assessment. Specify what the learner will do, in what conditions and how success will be judged. Work backward from a realistic communicative performance. Distinguish the language objective (e.g., asking about preferences) from the task outcome (e.g., agreeing on a group activity).",
-            "example": "By the end, learners will ask and answer three questions about sports preferences, give one reason and agree on an activity. Observe each interaction using explicit criteria.",
-            "refs": [
-              "biggs",
-              "ellis",
-              "black"
-            ]
-          },
-          {
-            "title": "Children: concrete, brief and meaningful",
-            "body": "Children may benefit from concrete contexts, routines, modeling, stories, play and movement when those choices are developmentally appropriate. Keep instructions short and demonstrate them. Do not diagnose children as kinesthetic because they enjoy moving. Provide accessible participation options and check comprehension through novel, low-pressure actions or utterances.",
-            "example": "In a classroom treasure hunt, children listen to clues, point to or move toward objects, then tell a partner where an object is. Check a new clue rather than counting movement.",
-            "refs": [
-              "asher",
-              "cast",
-              "biggs"
-            ]
-          },
-          {
-            "title": "Teens: agency, relevance and interaction",
-            "body": "Adolescents vary in confidence, proficiency and interests. Use age-relevant decisions and peer interaction with equitable roles, language support and respectful feedback. Avoid assigning identities that restrict participation. Design for a concrete task outcome and assess each learner's contribution.",
-            "example": "Groups compare school-event options, negotiate a plan and report their decision; each learner asks a question and justifies one preference.",
-            "refs": [
-              "ellis",
-              "cast",
-              "biggs"
-            ]
-          },
-          {
-            "title": "Adults: andragogy and flipped instruction",
-            "body": "Andragogy emphasizes relevance, experience, readiness, autonomy and problem-centered learning as useful design considerations, not universal adult traits. Flipped learning moves suitable preparation before class and uses class time for application, interaction and feedback. Do not assume all adults have technology access, time or self-regulation skills. Offer short, accessible preparation with alternatives and an in-class contingency.",
-            "example": "Before class, adults review a brief job-interview model and retrieve key expressions. In class, they solve an interview task with changing questions and receive targeted feedback.",
-            "refs": [
-              "knowles",
-              "flipped",
-              "nation"
-            ]
-          },
-          {
-            "title": "UDL, assessment and reflective practice",
-            "body": "UDL 3.0 considers multiple means of engagement, representation, and action and expression to reduce barriers. Preserve the construct being assessed: if listening is the outcome, provide accessible scaffolding without replacing the listening evidence with a reading-only task. Formative assessment uses evidence to adapt instruction. A teacher-development MCQ can assess judgment, but classroom implementation requires additional observation or a portfolio.",
-            "example": "Design a lesson, collect samples of student performance, reflect on evidence, and revise. Offer choice where it does not change the assessed construct.",
-            "refs": [
-              "cast",
-              "black",
-              "biggs"
-            ]
-          }
-        ]
-      },
-      "extra": {
-        "title": "Task-based learning classroom observation",
-        "url": "https://www.teachingenglish.org.uk/professional-development/teachers/managing-lesson/unit-9-task-based-learning"
+        "title": "Total Physical Response, Foreign Language Demonstration",
+        "id": "j6De52Pzr8c",
+        "source": "ProLiteracy · TPR demonstration",
+        "url": "https://www.youtube.com/watch?v=j6De52Pzr8c",
+        "focus": "Observe how a teacher models actions and gradually checks comprehension without requiring immediate speech. The target language shown is Indonesian; transfer the technique to English.",
+        "ref": "tprvideo",
+        "resource": "https://www.teachingenglish.org.uk/professional-development/teachers/managing-lesson/total-physical-response-tpr",
+        "alternative": "Read Frost's TPR guide. Write three simple commands and a new combination, then plan an accessible alternative for students who prefer not to move.",
+        "replaceWith": ""
       },
       "sections": [
         {
-          "title": "Start with the outcome",
-          "body": "Constructive alignment connects observable outcomes, learning activities and assessment. Specify what the learner will do, in what conditions and how success will be judged. Work backward from a realistic communicative performance. Distinguish the language objective (e.g., asking about preferences) from the task outcome (e.g., agreeing on a group activity).",
-          "example": "By the end, learners will ask and answer three questions about sports preferences, give one reason and agree on an activity. Observe each interaction using explicit criteria.",
+          "title": "What is a kinesthetic preference?",
+          "body": "Kinesthetic preference refers to choosing movement or concrete action; tactile preference emphasizes touch and manipulating materials. The terms overlap in VAK descriptions but are not identical. Enjoying movement, gesturing or difficulty sitting still does not diagnose a learning type. Choose activity according to task demands, learner access and evidence.",
+          "example": "A child prefers manipulating objects. Observe whether using objects supports accurate comprehension, then check a novel command without copying peers.",
           "refs": [
-            "biggs",
-            "ellis",
-            "black"
+            "barbe",
+            "reid",
+            "pashler"
           ]
         },
         {
-          "title": "Children: concrete, brief and meaningful",
-          "body": "Children may benefit from concrete contexts, routines, modeling, stories, play and movement when those choices are developmentally appropriate. Keep instructions short and demonstrate them. Do not diagnose children as kinesthetic because they enjoy moving. Provide accessible participation options and check comprehension through novel, low-pressure actions or utterances.",
-          "example": "In a classroom treasure hunt, children listen to clues, point to or move toward objects, then tell a partner where an object is. Check a new clue rather than counting movement.",
+          "title": "Total Physical Response and gesture-based learning",
+          "body": "James Asher developed TPR, in which learners respond physically to language. It can be useful for beginner commands, concrete vocabulary, prepositions and directions. Start by modeling, give familiar commands, combine them in new ways and invite learners to give instructions. Oppici et al.'s review found no reliable advantage of enactment over observing modeled gestures for studied L2 vocabulary tasks; evidence quality was low. Movement is not mandatory for all learners.",
+          "example": "Model 'put the pencil under the book.' Ask learners to respond to new object combinations by acting, pointing, directing a partner or choosing an accessible equivalent.",
           "refs": [
             "asher",
-            "cast",
-            "biggs"
+            "frost",
+            "oppici"
           ]
         },
         {
-          "title": "Teens: agency, relevance and interaction",
-          "body": "Adolescents vary in confidence, proficiency and interests. Use age-relevant decisions and peer interaction with equitable roles, language support and respectful feedback. Avoid assigning identities that restrict participation. Design for a concrete task outcome and assess each learner's contribution.",
-          "example": "Groups compare school-event options, negotiate a plan and report their decision; each learner asks a question and justifies one preference.",
+          "title": "Hands-on techniques: use, not movement for its own sake",
+          "body": "Use realia, sorting tasks, manipulatives, role-play, simulations, learning stations and scavenger hunts. A meaningful task has a language purpose and an observable result; moving around alone does not establish learning. Reduce unnecessary rules, provide language support and fade it as learners gain control.",
+          "example": "Students receive different shopping lists and a budget. They negotiate purchases, use play money or an accessible digital equivalent, and report how they stayed within the budget.",
           "refs": [
             "ellis",
-            "cast",
-            "biggs"
+            "biggs",
+            "cast"
           ]
         },
         {
-          "title": "Adults: andragogy and flipped instruction",
-          "body": "Andragogy emphasizes relevance, experience, readiness, autonomy and problem-centered learning as useful design considerations, not universal adult traits. Flipped learning moves suitable preparation before class and uses class time for application, interaction and feedback. Do not assume all adults have technology access, time or self-regulation skills. Offer short, accessible preparation with alternatives and an in-class contingency.",
-          "example": "Before class, adults review a brief job-interview model and retrieve key expressions. In class, they solve an interview task with changing questions and receive targeted feedback.",
+          "title": "Adapt activities for children, teens and adults",
+          "body": "Children: model short commands with objects and allow everyone to respond safely. Teens: use a mystery or information-gap station with rotating roles and a concrete decision. Adults: simulate a workplace or travel problem using authentic objects, forms or digital tools, with options for seated participation. Choice should remove barriers, not confine people to a fixed style.",
+          "example": "In a directions task, students guide a partner through a tabletop map or a safe room route. Adults can use a realistic site plan; all groups must give and follow new directions.",
           "refs": [
+            "asher",
+            "ellis",
             "knowles",
-            "flipped",
-            "nation"
+            "cast"
           ]
         },
         {
-          "title": "UDL, assessment and reflective practice",
-          "body": "UDL 3.0 considers multiple means of engagement, representation, and action and expression to reduce barriers. Preserve the construct being assessed: if listening is the outcome, provide accessible scaffolding without replacing the listening evidence with a reading-only task. Formative assessment uses evidence to adapt instruction. A teacher-development MCQ can assess judgment, but classroom implementation requires additional observation or a portfolio.",
-          "example": "Design a lesson, collect samples of student performance, reflect on evidence, and revise. Offer choice where it does not change the assessed construct.",
+          "title": "Check learning and integrate modalities",
+          "body": "Separate participation from performance. A learner may copy a gesture without understanding the words. Check individual responses to novel commands, ask learners to explain their decision, and retrieve target language after a delay. Combine visual, auditory and action supports where useful, then reduce them and assess the intended outcome. Offer alternatives to physical movement; do not require touch or public performance against learners' needs.",
+          "example": "A teacher shows an action, says the command, and students respond. Later the teacher gives an unfamiliar combination with no model, followed by a partner giving commands.",
           "refs": [
-            "cast",
+            "oppici",
             "black",
-            "biggs"
+            "roediger",
+            "cast"
           ]
         }
       ],
       "cards": [
         {
-          "term": "Constructive alignment",
-          "meaning": "Aligning learning outcomes, learning activities and assessment around intended performance.",
-          "example": "A speaking goal is practiced in a communicative exchange and assessed through speaking.",
-          "icon": "target",
-          "ref": "biggs",
+          "term": "Kinesthetic preference",
+          "meaning": "A reported preference for movement, action or concrete experience.",
+          "example": "A learner chooses to try a new procedure rather than read about it.",
+          "icon": "action",
+          "ref": "barbe",
           "aliases": []
         },
         {
-          "term": "Outcome-focused instruction",
-          "meaning": "Planning instruction around observable evidence of the intended learning rather than content coverage alone.",
-          "example": "The instructor starts by deciding what students will independently be able to do.",
-          "icon": "target",
-          "ref": "biggs",
+          "term": "Tactile preference",
+          "meaning": "A reported preference for touching or manipulating materials.",
+          "example": "A learner chooses to sort physical vocabulary cards.",
+          "icon": "choice",
+          "ref": "reid",
           "aliases": []
         },
         {
-          "term": "Andragogy",
-          "meaning": "A framework emphasizing adult learners' experience, autonomy, relevance and problem-centered learning.",
-          "example": "Adults practice resolving an authentic workplace communication problem.",
-          "icon": "people",
-          "ref": "knowles",
-          "aliases": []
-        },
-        {
-          "term": "Flipped learning",
-          "meaning": "Preparing suitable material before class so class time can focus on application, interaction and feedback.",
-          "example": "Learners review a brief model at home and solve a meaningful task in class.",
-          "icon": "flip",
-          "ref": "flipped",
+          "term": "Total Physical Response",
+          "meaning": "A language teaching approach linking comprehension with physical responses.",
+          "example": "Students follow the teacher's spoken classroom commands.",
+          "icon": "action",
+          "ref": "asher",
           "aliases": [
-            "flipped classroom",
-            "flipped approach"
+            "tpr"
           ]
         },
         {
-          "term": "Universal Design for Learning",
-          "meaning": "Designing multiple means of engagement, representation and action/expression to reduce barriers.",
-          "example": "Offer an accessible transcript and playback controls while preserving an intended listening assessment.",
-          "icon": "access",
-          "ref": "cast",
-          "aliases": [
-            "udl"
-          ]
+          "term": "Realia",
+          "meaning": "Real objects used to contextualize and practice language.",
+          "example": "Use menus and coins for a shopping task.",
+          "icon": "book",
+          "ref": "frost",
+          "aliases": []
         },
         {
-          "term": "Scaffolding",
-          "meaning": "Temporary, responsive support that enables performance and is gradually reduced as competence develops.",
-          "example": "Use sentence starters during rehearsal and remove them during independent practice.",
+          "term": "Gesture enactment",
+          "meaning": "Performing a movement associated with meaning.",
+          "example": "A learner mimes opening a window.",
+          "icon": "action",
+          "ref": "oppici",
+          "aliases": []
+        },
+        {
+          "term": "Gesture observation",
+          "meaning": "Watching a meaningful gesture without necessarily performing it.",
+          "example": "A learner watches an instructor model the action of stirring.",
+          "icon": "choice",
+          "ref": "oppici",
+          "aliases": []
+        },
+        {
+          "term": "Learning station",
+          "meaning": "A designated activity area with a specific learning task.",
+          "example": "Groups rotate through stations to solve clues in English.",
           "icon": "steps",
-          "ref": "mayer",
-          "aliases": []
-        },
-        {
-          "term": "Formative assessment",
-          "meaning": "Collecting and using evidence during learning to adjust instruction and help learners improve.",
-          "example": "An exit task reveals a misconception; the instructor reteaches and checks it again.",
-          "icon": "check",
-          "ref": "black",
-          "aliases": []
+          "ref": "ellis",
+          "aliases": [
+            "learning stations"
+          ]
         },
         {
           "term": "Task outcome",
-          "meaning": "The concrete result achieved by communicating, beyond simply using a target form correctly.",
-          "example": "Partners agree on a feasible meeting time.",
-          "icon": "gap",
+          "meaning": "An observable result achieved by communicating.",
+          "example": "Pairs agree on a feasible route within a budget.",
+          "icon": "target",
           "ref": "ellis",
           "aliases": []
         }
       ],
       "quiz": [
         {
-          "q": "Which outcome is most observable?",
+          "q": "What distinguishes tactile from kinesthetic preferences?",
           "opts": [
-            "Learners will ask three questions, record three answers and report one result.",
-            "Learners will understand sports better.",
-            "Learners will enjoy the lesson.",
-            "Learners will become visual learners."
+            "They diagnose two different permanent brain types.",
+            "Tactile learners cannot listen.",
+            "Kinesthetic learners must move in every task.",
+            "Tactile emphasizes touch and manipulation; kinesthetic emphasizes action or movement."
           ],
-          "a": 0,
-          "why": "The first option specifies measurable performance.",
-          "ref": "biggs"
+          "a": 3,
+          "why": "The terms describe related preferences, not fixed capacities.",
+          "ref": "barbe"
         },
         {
-          "q": "The objective is giving and following directions. Which assessment is aligned?",
+          "q": "Which is the essential feature of TPR?",
           "opts": [
-            "Use a new map and observe successful oral direction exchanges.",
-            "Give a written test of country capitals.",
-            "Count the images used by the instructor.",
-            "Administer a learning-style survey."
+            "Learners demonstrate comprehension by responding to language with action.",
+            "Students run without hearing instructions.",
+            "Students memorize only written definitions.",
+            "Students take a style inventory."
           ],
           "a": 0,
-          "why": "The assessment directly elicits the intended communication.",
-          "ref": "biggs"
-        },
-        {
-          "q": "A group of children enjoys movement. What is the sound rationale for using a movement activity?",
-          "opts": [
-            "It can contextualize instructions and demonstrate comprehension when aligned with the goal.",
-            "The children must be classified as kinesthetic learners.",
-            "Movement alone guarantees learning.",
-            "Children should never use quiet listening tasks."
-          ],
-          "a": 0,
-          "why": "Action is a strategy, not an immutable learner label.",
+          "why": "TPR connects linguistic input with a meaningful physical response.",
           "ref": "asher"
         },
         {
-          "q": "Several teens are reluctant to speak publicly. Which design supports agency and interaction?",
+          "q": "What does Oppici et al.'s review suggest?",
           "opts": [
-            "Provide paired rehearsal, equitable roles and a meaningful decision before reporting.",
-            "Require every learner to deliver an unprepared public speech first.",
-            "Remove all speaking from the curriculum.",
-            "Assign fixed auditory and visual groups."
+            "Movement guarantees long-term retention.",
+            "Observation and enactment produced comparable outcomes in the studied L2 vocabulary tasks, with limitations.",
+            "All learners must perform every gesture.",
+            "Observing gestures never helps vocabulary."
+          ],
+          "a": 1,
+          "why": "No reliable added enactment advantage was found in the included studies.",
+          "ref": "oppici"
+        },
+        {
+          "q": "Which is a meaningful hands-on EFL task?",
+          "opts": [
+            "Students copy gestures without interpreting instructions.",
+            "Learners are sorted into fixed kinesthetic groups.",
+            "Partners use different shopping lists and agree on purchases within a budget.",
+            "Learners move around without using the target language."
+          ],
+          "a": 2,
+          "why": "The activity requires communication to achieve a result.",
+          "ref": "ellis"
+        },
+        {
+          "q": "A child follows commands by copying a classmate. How do you check comprehension?",
+          "opts": [
+            "Count participation as comprehension.",
+            "Repeat the identical model while everyone copies.",
+            "Ask about the child's preferred learning style.",
+            "Give a new individual instruction with no model, using an accessible response."
+          ],
+          "a": 3,
+          "why": "Novel individual responses give more direct evidence.",
+          "ref": "asher"
+        },
+        {
+          "q": "A teen cannot comfortably participate in a movement task. What should the instructor do?",
+          "opts": [
+            "Offer a seated or accessible equivalent that preserves the language outcome.",
+            "Remove the learner from the activity.",
+            "Require movement as the only evidence.",
+            "Give an unrelated grammar worksheet."
           ],
           "a": 0,
-          "why": "Flexible supports reduce barriers while maintaining the speaking outcome.",
+          "why": "Reduce barriers while preserving the target performance.",
           "ref": "cast"
         },
         {
-          "q": "Some adult learners have intermittent internet access. What is the strongest flipped design?",
+          "q": "Which adult activity uses realia purposefully?",
           "opts": [
-            "Offer brief downloadable or printable preparation and a short in-class catch-up before application.",
-            "Require continuous streaming and exclude unprepared learners.",
-            "Move all communicative practice to independent study.",
-            "Replace the course outcome with video completion."
+            "Display objects solely to satisfy a learning-style label.",
+            "Use authentic forms in a simulated appointment and exchange the information needed.",
+            "Handle objects without using language.",
+            "Make adults play a compulsory children's movement game."
           ],
-          "a": 0,
-          "why": "Flipped learning requires feasible access and protects class time for application.",
-          "ref": "flipped"
-        },
-        {
-          "q": "What is an appropriate use of andragogy?",
-          "opts": [
-            "Make learning relevant to adults' goals and experiences while allowing support and choice.",
-            "Assume all adults are fully autonomous and technologically proficient.",
-            "Avoid feedback because adults should teach themselves.",
-            "Give every adult identical occupational tasks regardless of needs."
-          ],
-          "a": 0,
-          "why": "Andragogy offers design considerations, not fixed traits.",
+          "a": 1,
+          "why": "A practical, relevant problem supports adult learning.",
           "ref": "knowles"
         },
         {
-          "q": "A learner needs accessibility support for listening. Which response preserves the assessment construct?",
+          "q": "What is a sound final check of an action-based vocabulary activity?",
           "opts": [
-            "Provide agreed accommodations and listening scaffolds while still gathering valid listening evidence.",
-            "Substitute a reading-only score for listening without noting the change.",
-            "Group the learner according to VAK type.",
-            "Assess speed of clicking as listening competence."
+            "Record enjoyment only.",
+            "Assume physical action creates automatic fluency.",
+            "Retrieve the expression after a delay and use it in a new situation.",
+            "Measure the number of movements."
           ],
-          "a": 0,
-          "why": "Supports should reduce barriers without silently changing the intended construct.",
-          "ref": "cast"
-        },
-        {
-          "q": "A course quiz shows a high score on pedagogical theory. What additional evidence supports classroom transfer?",
-          "opts": [
-            "Observe a redesigned lesson or review student performance against a rubric.",
-            "Count how many lecture pages the instructor opened.",
-            "Ask the instructor to repeat the learning-style questionnaire.",
-            "Use only the quiz score as proof of teaching effectiveness."
-          ],
-          "a": 0,
-          "why": "Performance evidence is needed to evaluate teaching application.",
-          "ref": "black"
+          "a": 2,
+          "why": "Delayed retrieval and novel application are stronger evidence.",
+          "ref": "roediger"
         }
       ],
       "plan": {
@@ -1261,196 +1094,212 @@
   ],
   "final": [
     {
-      "q": "Case | A learner identifies as visual, yet recognizes grammar on paper and struggles to interpret spoken requests. What is your first instructional decision?",
+      "q": "A teacher wants to identify learner needs before adapting a lesson. Which evidence is strongest?",
       "opts": [
-        "Assess listening needs; scaffold with contextual visuals and progressively require listening-based responses.",
-        "Replace listening with visual grammar charts.",
-        "Classify the learner as auditory because listening is the target.",
-        "Use a preference survey as the sole placement instrument."
+        "Use only a VAK questionnaire.",
+        "Infer a style from body movement.",
+        "Use age as a proxy for learning style.",
+        "Combine learner-reported preferences with short performance tasks and accessibility information."
       ],
-      "a": 0,
-      "why": "The target skill and observed need guide support, not a style category.",
-      "ref": "pashler"
+      "a": 3,
+      "why": "Preferences are not a diagnosis of abilities.",
+      "ref": "pashler",
+      "domain": "m1"
     },
     {
-      "q": "Case | Two groups are taught by their preferred modality and both enjoy the lessons. What additional evidence is needed before recommending matching?",
+      "q": "Which experiment could demonstrate the matching hypothesis?",
       "opts": [
-        "Random assignment within each group, both instructional methods, a common test and a matching crossover.",
-        "A larger satisfaction survey.",
-        "A chart of how many learners selected each style.",
-        "Different tests designed to favor each group's modality."
+        "Randomly assign members of each preference group to both methods, use a common test and examine a crossover.",
+        "Teach each group its preferred mode and compare different tests.",
+        "Compare satisfaction across groups.",
+        "Teach everyone with pictures and count clicks."
       ],
       "a": 0,
-      "why": "The design must permit a causal comparison of style-by-method effects.",
-      "ref": "pashler"
+      "why": "A matching crossover is the critical pattern.",
+      "ref": "pashler",
+      "domain": "m1"
     },
     {
-      "q": "Case | An instructor adds music, flashing icons and narration duplicating the full text of a slide. A2 learners miss the essential message. What change is best?",
+      "q": "An instructor claims a class is 65% visual without a source. What is the appropriate response?",
       "opts": [
-        "Remove irrelevant elements, signal relevant information and segment the explanation.",
-        "Keep all media because more channels always help.",
-        "Use the presentation only for auditory learners.",
-        "Increase animation speed to maintain attention."
+        "Use it to predict each student's grades.",
+        "Ask for the sample, instrument and evidence; do not treat it as a population fact.",
+        "Use the percentage to allocate teaching time.",
+        "Accept it as a biological classification."
       ],
-      "a": 0,
-      "why": "Manage limited working-memory capacity and integrate relevant media.",
-      "ref": "mayer"
+      "a": 1,
+      "why": "Unsupported prevalence statistics cannot guide instruction.",
+      "ref": "cuevas",
+      "domain": "m1"
     },
     {
-      "q": "Case | After reviewing expressions, learners select correct meanings but cannot produce the expressions the next day. Which intervention is best?",
+      "q": "A learner prefers video but performs poorly on independent listening. Which response is strongest?",
       "opts": [
-        "Add cued and free recall, feedback, later retrieval and meaningful use.",
-        "Repeat the same recognition test immediately only.",
-        "Make more colorful flashcards without retrieval.",
-        "Label these learners as low-visual learners."
+        "Label the student visual and use only pictures.",
+        "Assume preference is proof of ability.",
+        "Identify the listening difficulty and use appropriate scaffolds and new listening tasks.",
+        "Remove listening from the curriculum."
       ],
-      "a": 0,
-      "why": "Active retrieval and delayed practice address retention; use supports transfer.",
-      "ref": "roediger"
+      "a": 2,
+      "why": "Match supports to the goal and measured needs.",
+      "ref": "cast",
+      "domain": "m1"
     },
     {
-      "q": "Case | In Learn, a teacher repeatedly misses 'information gap.' What algorithmic action is best?",
+      "q": "A teacher wants to clarify the relationship between events in a story. Which visual aid is most useful?",
       "opts": [
-        "Explain the error, lower difficulty if needed and schedule another attempt after other terms.",
-        "Count exposure as mastery.",
-        "Never present the term again to avoid frustration.",
-        "Advance automatically based on total clicks."
+        "Several decorative photos with no relation to the story.",
+        "A dense unrelated grammar table.",
+        "A preference survey.",
+        "A simple labeled timeline paired with a concise explanation."
       ],
-      "a": 0,
-      "why": "Adaptive practice should respond to demonstrated familiarity.",
-      "ref": "dunlosky"
+      "a": 3,
+      "why": "A relevant representation shows meaningful relationships.",
+      "ref": "mayer",
+      "domain": "m2"
     },
     {
-      "q": "Case | Students explain when to use 'has' but say 'she have' during an interview. What evidence is missing?",
+      "q": "A child names pictures while the words are visible. How can the instructor investigate retention?",
       "opts": [
-        "Independent, appropriate use in communication.",
-        "Knowledge of the written rule.",
-        "A report of visual preferences.",
-        "Recognition of the verb in a chart."
+        "Hide the words, elicit them from new pictures and check again later.",
+        "Keep the words visible during every test.",
+        "Count the number of cards flipped.",
+        "Ask whether the child enjoys pictures."
       ],
       "a": 0,
-      "why": "Rule recall is declarative; spontaneous use needs separate performance evidence.",
-      "ref": "dekeyser"
+      "why": "Retrieval and delayed assessment provide better evidence.",
+      "ref": "roediger",
+      "domain": "m2"
     },
     {
-      "q": "Case | An instructor teaches only grammar explanations and drills. Which course-level revision is strongest?",
+      "q": "A color-coded grammar chart is hard for some learners to distinguish. What is the best adaptation?",
       "opts": [
-        "Balance language-focused learning with meaning-focused input, output and fluency development.",
-        "Remove all grammar instruction.",
-        "Add a learning-style test before every class.",
-        "Keep the curriculum but display more colors."
+        "Classify the students as nonvisual.",
+        "Add clear labels or symbols, maintain contrast and use color consistently.",
+        "Increase dependence on red and green alone.",
+        "Remove all grammatical explanations."
       ],
-      "a": 0,
-      "why": "Nation proposes complementary strands rather than exclusive method choices.",
-      "ref": "nation"
+      "a": 1,
+      "why": "Accessible visual representations use redundant cues.",
+      "ref": "cast",
+      "domain": "m2"
     },
     {
-      "q": "Case | In a sports lesson, which task creates a real communicative outcome?",
+      "q": "Teens use a map for giving directions. Which outcome is most meaningful?",
       "opts": [
-        "Students gather different classmates' preferences and agree on a sports club activity.",
-        "Students recite the same scripted preferences from the board.",
-        "Students match words to pictures without exchanging information.",
-        "Students individually conjugate ten unrelated verbs."
+        "Name the preferred visual modality.",
+        "Copy every model sentence.",
+        "Give and follow accurate directions on a new map without a complete script.",
+        "Produce the most attractive map."
       ],
-      "a": 0,
-      "why": "A real information or opinion gap supports a meaning-focused decision.",
-      "ref": "ellis"
+      "a": 2,
+      "why": "Align the assessment with independent communicative performance.",
+      "ref": "biggs",
+      "domain": "m2"
     },
     {
-      "q": "Case | Children complete a TPR activity by copying peers' movements. How should the instructor verify comprehension?",
+      "q": "Students miss word boundaries in connected speech. Which support is most appropriate?",
       "opts": [
-        "Give each child a novel accessible spoken instruction without peer copying.",
-        "Record the group's excitement.",
-        "Assume movement indicates comprehension.",
-        "Administer a VAK questionnaire."
+        "Show only pictures of the topic.",
+        "Replace listening with writing.",
+        "Ask learners to choose a style label.",
+        "Replay short phrases, analyze the signal and practice identifying the words in a new recording."
       ],
-      "a": 0,
-      "why": "Independent responses to new instructions offer better evidence.",
-      "ref": "asher"
+      "a": 3,
+      "why": "Bottom-up practice targets decoding difficulties.",
+      "ref": "field",
+      "domain": "m3"
     },
     {
-      "q": "Case | A teen group participates actively, but one student dominates every discussion. Which change best supports the outcome?",
+      "q": "An instructor wants a purposeful listening sequence. Which plan is strongest?",
       "opts": [
-        "Assign rotating roles and require each learner to exchange a meaningful contribution.",
-        "Give the dominant learner all future speaking roles.",
-        "Measure only the group's final product.",
-        "Divide the group by reported learning styles."
+        "Activate context, listen for gist and details, then use the information in a response.",
+        "Play audio repeatedly without a goal.",
+        "Read the transcript only.",
+        "Ask for a full transcription before introducing the context."
       ],
       "a": 0,
-      "why": "Equitable opportunities and individual evidence improve alignment.",
-      "ref": "cast"
+      "why": "Pre–while–post sequencing supports purposeful listening.",
+      "ref": "peachey",
+      "domain": "m3"
     },
     {
-      "q": "Case | Adult learners work variable shifts and cannot all complete long online preparation. How do you adapt a flipped sequence?",
+      "q": "A student enjoys podcasts but cannot discriminate two phonemes. What evidence is needed?",
       "opts": [
-        "Offer short flexible preparation, an accessible alternative and a catch-up activity; preserve in-class practice.",
-        "Make all lessons asynchronous without interaction.",
-        "Fail learners who cannot stream the preparation.",
-        "Skip all preparation and practice the same exam answers."
+        "A written vocabulary survey alone.",
+        "Performance on a spoken minimal-pair task and later discrimination in new examples.",
+        "A higher auditory preference score.",
+        "A count of podcasts downloaded."
       ],
-      "a": 0,
-      "why": "Access and relevance support adults without losing the purpose of flipped learning.",
-      "ref": "flipped"
+      "a": 1,
+      "why": "Listening aptitude and performance require appropriate tasks.",
+      "ref": "field",
+      "domain": "m3"
     },
     {
-      "q": "Case | The objective is an unscripted job interview. Which assessment is best aligned?",
+      "q": "Adults prepare with an audio model before class. Which classroom activity best develops use?",
       "opts": [
-        "An interview with new questions scored against communication, relevance and comprehensibility criteria.",
-        "A multiple-choice survey about preferred interview resources.",
-        "A test of unrelated vocabulary definitions.",
-        "A score based on time spent watching a video."
+        "Take a style inventory instead of speaking.",
+        "Copy the transcript for the entire lesson.",
+        "A meaningful exchange with new information, followed by targeted feedback.",
+        "Listen to the identical audio without interaction."
       ],
-      "a": 0,
-      "why": "Performance assessment should elicit the intended task.",
-      "ref": "biggs"
+      "a": 2,
+      "why": "Preparation should support purposeful language use.",
+      "ref": "nation",
+      "domain": "m3"
     },
     {
-      "q": "Case | A student uses a screen reader. A visually dense map activity is intended to teach directions. Which approach is strongest?",
+      "q": "A student responds to TPR by imitating peers. How can the instructor assess learning?",
       "opts": [
-        "Provide an accessible spatial representation or route description and an equivalent communicative task.",
-        "Exclude the student because the activity is visual.",
-        "Replace the goal with spelling without discussion.",
-        "Ask the student to select a different learning-style category."
+        "Count how many times the learner moved.",
+        "Repeat the exact demonstration.",
+        "Ask the learner to report a kinesthetic score.",
+        "Give a novel spoken command and check an individual accessible response."
       ],
-      "a": 0,
-      "why": "UDL addresses barriers while maintaining a meaningful target.",
-      "ref": "cast"
+      "a": 3,
+      "why": "Independent responses distinguish comprehension from imitation.",
+      "ref": "asher",
+      "domain": "m4"
     },
     {
-      "q": "Case | A teacher uses an exit ticket and notices students cannot distinguish two expressions. What makes the assessment formative?",
+      "q": "A learner cannot enact a gesture. What does the gesture research permit?",
       "opts": [
-        "Using the evidence to revise instruction and provide another opportunity to demonstrate learning.",
-        "Entering the scores without changing instruction.",
-        "Treating participation as a fixed ability.",
-        "Using only a final grade at the end of the course."
+        "Offer gesture observation or an accessible equivalent; check vocabulary learning.",
+        "Exclude the learner from the activity.",
+        "Require movement because observation never helps.",
+        "Assume gesture observation guarantees retention."
       ],
       "a": 0,
-      "why": "Formative assessment informs next teaching and learning steps.",
-      "ref": "black"
+      "why": "Observation can support learning; the evidence is limited and context-specific.",
+      "ref": "oppici",
+      "domain": "m4"
     },
     {
-      "q": "Case | A learner succeeds using a familiar memorized dialogue but fails in a new setting. Which result needs further development?",
+      "q": "Which hands-on adult task has a communicative outcome?",
       "opts": [
-        "Transfer to a novel communicative context.",
-        "Reported preference stability.",
-        "Number of flashcards viewed.",
-        "Immediate recognition of familiar words."
+        "Recite identical sentences without an information gap.",
+        "Use real appointment forms to negotiate a feasible booking.",
+        "Arrange cards by color without a language purpose.",
+        "Move around to satisfy a kinesthetic label."
       ],
-      "a": 0,
-      "why": "Transfer requires application beyond the practiced example.",
-      "ref": "biggs"
+      "a": 1,
+      "why": "Meaning-focused action should serve a defined result.",
+      "ref": "ellis",
+      "domain": "m4"
     },
     {
-      "q": "Case | A coordinator wants to claim that certified teachers now teach more effectively. What evidence is necessary beyond course completion?",
+      "q": "A teacher wants to know whether a multimodal activity worked. What should be measured?",
       "opts": [
-        "Classroom implementation evidence and learner outcomes assessed against defined criteria.",
-        "The number of course registrations alone.",
-        "The number of downloaded certificates alone.",
-        "The self-reported learning preferences of instructors."
+        "The learner's dominant style.",
+        "The number of participants who enjoyed the lesson.",
+        "Independent target performance, delayed recall or transfer, not only engagement.",
+        "The total number of visual, auditory and movement activities."
       ],
-      "a": 0,
-      "why": "A course certificate demonstrates its own assessment requirements, not automatic classroom impact.",
-      "ref": "black"
+      "a": 2,
+      "why": "Learning outcomes require evidence beyond participation.",
+      "ref": "black",
+      "domain": "m4"
     }
   ],
   "preference": [
@@ -1513,11 +1362,249 @@
       "Sketching connections",
       "Talking it through",
       "Demonstrating a procedure"
+    ],
+    [
+      "When practicing a new classroom routine, which option would you choose first?",
+      "An illustrated sequence",
+      "A spoken walkthrough",
+      "Rehearsing the routine"
+    ],
+    [
+      "When learning new directions, what would you choose to begin?",
+      "A labeled route map",
+      "A short spoken guide",
+      "Trying the route or moving a marker"
     ]
   ],
   "pass": 80,
   "duration": 240,
   "academicHours": 4,
-  "introMinutes": 10,
-  "finalMinutes": 30
+  "introMinutes": 20,
+  "finalMinutes": 20,
+  "diagnostic": [
+    {
+      "q": "A teacher wants to identify learner needs before adapting a lesson. Which evidence is strongest?",
+      "opts": [
+        "Use only a VAK questionnaire.",
+        "Infer a style from body movement.",
+        "Use age as a proxy for learning style.",
+        "Combine learner-reported preferences with short performance tasks and accessibility information."
+      ],
+      "a": 3,
+      "why": "Preferences are not a diagnosis of abilities.",
+      "ref": "pashler",
+      "domain": "m1"
+    },
+    {
+      "q": "Which experiment could demonstrate the matching hypothesis?",
+      "opts": [
+        "Randomly assign members of each preference group to both methods, use a common test and examine a crossover.",
+        "Teach each group its preferred mode and compare different tests.",
+        "Compare satisfaction across groups.",
+        "Teach everyone with pictures and count clicks."
+      ],
+      "a": 0,
+      "why": "A matching crossover is the critical pattern.",
+      "ref": "pashler",
+      "domain": "m1"
+    },
+    {
+      "q": "An instructor claims a class is 65% visual without a source. What is the appropriate response?",
+      "opts": [
+        "Use it to predict each student's grades.",
+        "Ask for the sample, instrument and evidence; do not treat it as a population fact.",
+        "Use the percentage to allocate teaching time.",
+        "Accept it as a biological classification."
+      ],
+      "a": 1,
+      "why": "Unsupported prevalence statistics cannot guide instruction.",
+      "ref": "cuevas",
+      "domain": "m1"
+    },
+    {
+      "q": "A learner prefers video but performs poorly on independent listening. Which response is strongest?",
+      "opts": [
+        "Label the student visual and use only pictures.",
+        "Assume preference is proof of ability.",
+        "Identify the listening difficulty and use appropriate scaffolds and new listening tasks.",
+        "Remove listening from the curriculum."
+      ],
+      "a": 2,
+      "why": "Match supports to the goal and measured needs.",
+      "ref": "cast",
+      "domain": "m1"
+    },
+    {
+      "q": "A teacher wants to clarify the relationship between events in a story. Which visual aid is most useful?",
+      "opts": [
+        "Several decorative photos with no relation to the story.",
+        "A dense unrelated grammar table.",
+        "A preference survey.",
+        "A simple labeled timeline paired with a concise explanation."
+      ],
+      "a": 3,
+      "why": "A relevant representation shows meaningful relationships.",
+      "ref": "mayer",
+      "domain": "m2"
+    },
+    {
+      "q": "A child names pictures while the words are visible. How can the instructor investigate retention?",
+      "opts": [
+        "Hide the words, elicit them from new pictures and check again later.",
+        "Keep the words visible during every test.",
+        "Count the number of cards flipped.",
+        "Ask whether the child enjoys pictures."
+      ],
+      "a": 0,
+      "why": "Retrieval and delayed assessment provide better evidence.",
+      "ref": "roediger",
+      "domain": "m2"
+    },
+    {
+      "q": "A color-coded grammar chart is hard for some learners to distinguish. What is the best adaptation?",
+      "opts": [
+        "Classify the students as nonvisual.",
+        "Add clear labels or symbols, maintain contrast and use color consistently.",
+        "Increase dependence on red and green alone.",
+        "Remove all grammatical explanations."
+      ],
+      "a": 1,
+      "why": "Accessible visual representations use redundant cues.",
+      "ref": "cast",
+      "domain": "m2"
+    },
+    {
+      "q": "Teens use a map for giving directions. Which outcome is most meaningful?",
+      "opts": [
+        "Name the preferred visual modality.",
+        "Copy every model sentence.",
+        "Give and follow accurate directions on a new map without a complete script.",
+        "Produce the most attractive map."
+      ],
+      "a": 2,
+      "why": "Align the assessment with independent communicative performance.",
+      "ref": "biggs",
+      "domain": "m2"
+    },
+    {
+      "q": "Students miss word boundaries in connected speech. Which support is most appropriate?",
+      "opts": [
+        "Show only pictures of the topic.",
+        "Replace listening with writing.",
+        "Ask learners to choose a style label.",
+        "Replay short phrases, analyze the signal and practice identifying the words in a new recording."
+      ],
+      "a": 3,
+      "why": "Bottom-up practice targets decoding difficulties.",
+      "ref": "field",
+      "domain": "m3"
+    },
+    {
+      "q": "An instructor wants a purposeful listening sequence. Which plan is strongest?",
+      "opts": [
+        "Activate context, listen for gist and details, then use the information in a response.",
+        "Play audio repeatedly without a goal.",
+        "Read the transcript only.",
+        "Ask for a full transcription before introducing the context."
+      ],
+      "a": 0,
+      "why": "Pre–while–post sequencing supports purposeful listening.",
+      "ref": "peachey",
+      "domain": "m3"
+    },
+    {
+      "q": "A student enjoys podcasts but cannot discriminate two phonemes. What evidence is needed?",
+      "opts": [
+        "A written vocabulary survey alone.",
+        "Performance on a spoken minimal-pair task and later discrimination in new examples.",
+        "A higher auditory preference score.",
+        "A count of podcasts downloaded."
+      ],
+      "a": 1,
+      "why": "Listening aptitude and performance require appropriate tasks.",
+      "ref": "field",
+      "domain": "m3"
+    },
+    {
+      "q": "Adults prepare with an audio model before class. Which classroom activity best develops use?",
+      "opts": [
+        "Take a style inventory instead of speaking.",
+        "Copy the transcript for the entire lesson.",
+        "A meaningful exchange with new information, followed by targeted feedback.",
+        "Listen to the identical audio without interaction."
+      ],
+      "a": 2,
+      "why": "Preparation should support purposeful language use.",
+      "ref": "nation",
+      "domain": "m3"
+    },
+    {
+      "q": "A student responds to TPR by imitating peers. How can the instructor assess learning?",
+      "opts": [
+        "Count how many times the learner moved.",
+        "Repeat the exact demonstration.",
+        "Ask the learner to report a kinesthetic score.",
+        "Give a novel spoken command and check an individual accessible response."
+      ],
+      "a": 3,
+      "why": "Independent responses distinguish comprehension from imitation.",
+      "ref": "asher",
+      "domain": "m4"
+    },
+    {
+      "q": "A learner cannot enact a gesture. What does the gesture research permit?",
+      "opts": [
+        "Offer gesture observation or an accessible equivalent; check vocabulary learning.",
+        "Exclude the learner from the activity.",
+        "Require movement because observation never helps.",
+        "Assume gesture observation guarantees retention."
+      ],
+      "a": 0,
+      "why": "Observation can support learning; the evidence is limited and context-specific.",
+      "ref": "oppici",
+      "domain": "m4"
+    },
+    {
+      "q": "Which hands-on adult task has a communicative outcome?",
+      "opts": [
+        "Recite identical sentences without an information gap.",
+        "Use real appointment forms to negotiate a feasible booking.",
+        "Arrange cards by color without a language purpose.",
+        "Move around to satisfy a kinesthetic label."
+      ],
+      "a": 1,
+      "why": "Meaning-focused action should serve a defined result.",
+      "ref": "ellis",
+      "domain": "m4"
+    },
+    {
+      "q": "A teacher wants to know whether a multimodal activity worked. What should be measured?",
+      "opts": [
+        "The learner's dominant style.",
+        "The number of participants who enjoyed the lesson.",
+        "Independent target performance, delayed recall or transfer, not only engagement.",
+        "The total number of visual, auditory and movement activities."
+      ],
+      "a": 2,
+      "why": "Learning outcomes require evidence beyond participation.",
+      "ref": "black",
+      "domain": "m4"
+    }
+  ],
+  "preferenceScoring": {
+    "method": "One point per selected category; percentage = selected choices ÷ completed questions × 100. No weights, norms or validated cutoff.",
+    "labels": [
+      "Visual",
+      "Auditory",
+      "Kinesthetic"
+    ]
+  },
+  "brainstorm": {
+    "prompt": "What do you know about this topic?",
+    "questions": [
+      "What does a learning style mean to you?",
+      "What have you noticed about learners' preferences?",
+      "What would count as evidence that an adaptation improved learning?"
+    ]
+  }
 }
