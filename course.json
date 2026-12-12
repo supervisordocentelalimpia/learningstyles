@@ -109,6 +109,22 @@
     "tprvideo": [
       "ProLiteracy (2012). Total Physical Response, Foreign Language Demonstration [Video].",
       "https://www.youtube.com/watch?v=j6De52Pzr8c"
+    ],
+    "willinghamVideo": [
+      "Willingham, D. T. (2008). Learning Styles Don't Exist [Video]. YouTube.",
+      "https://www.youtube.com/watch?v=sIv9rz2NTUk"
+    ],
+    "flashcardsVideo": [
+      "British Council TeachingEnglish. (2013). Teaching tips: Using flashcards in the classroom [Video].",
+      "https://www.youtube.com/watch?v=AIciRkz3INI"
+    ],
+    "listeningVideo": [
+      "Bruzzano, C. (2024). Making Listening Work: Do's, Don'ts and Tech for Engaging Listening Activities [Webinar]. Trinity College London.",
+      "https://www.youtube.com/watch?v=vOx0J6zR_Yg"
+    ],
+    "cambridgeTPR": [
+      "Cambridge University Press ELT. (2010). Total Physical Response (TPR): Teacher Training film no. 8 [Video].",
+      "https://www.youtube.com/watch?v=bkMQXFOqyQA"
     ]
   },
   "modules": [
@@ -119,30 +135,41 @@
       "mins": 50,
       "objective": "Explain VAK/VARK, distinguish preferences from measured abilities, and identify learner needs without unsupported labels.",
       "video": {
-        "title": "Learning Styles — introductory video",
-        "id": "3_bQUSFzLI4",
-        "source": "Opening video selected for this course",
-        "url": "https://www.youtube.com/watch?v=3_bQUSFzLI4",
-        "focus": "What claims does the video make about learning? Which claims describe preferences and which imply improved achievement?",
-        "ref": "pashler",
+        "title": "Learning Styles Don't Exist",
+        "id": "sIv9rz2NTUk",
+        "source": "Daniel T. Willingham · Cognitive psychology",
+        "url": "https://www.youtube.com/watch?v=sIv9rz2NTUk",
+        "focus": "Distinguish preferences from the claim that matching instruction improves learning.",
+        "ref": "willinghamVideo",
         "resource": "https://doi.org/10.1111/j.1539-6053.2009.01038.x",
-        "alternative": "Read the Facts section and list one claim about preferences and one about learning outcomes. Explain what evidence would be needed to support each.",
-        "replaceWith": ""
+        "alternative": "Read the Facts section. Try the interactive knowledge check below.",
+        "replaceWith": "",
+        "check": {
+          "q": "What should a preference questionnaire determine?",
+          "opts": [
+            "A permanent instructional category.",
+            "A starting point for reflection, not a diagnosis.",
+            "A student's cognitive capacity."
+          ],
+          "a": 1,
+          "why": "Reported preferences can inform a conversation, but do not validate matching.",
+          "ref": "pashler"
+        }
       },
       "sections": [
         {
-          "title": "What do you know about this topic?",
-          "body": "Before reading, activate your knowledge. What is a learning style? How would you identify one? Think of a student who preferred images, listening or hands-on tasks. Did that preference predict success on an independent assessment? Distinguish your observations from your explanations.",
-          "example": "Write two things you believe, one classroom example and one question you want to investigate. Revisit these notes at the end of the course.",
+          "title": "What are learning preferences?",
+          "body": "Learning preferences are choices about how a learner likes to encounter or practice information. They may change with the task, proficiency and context. A preference is not a diagnosis of a fixed cognitive type, nor proof that a matching method improves achievement.",
+          "example": "A learner chooses a diagram to review directions. Assess whether the learner can give and follow new directions, rather than assuming the preference predicts success.",
           "refs": [
             "pashler",
             "reid"
           ]
         },
         {
-          "title": "Brainstorm: visual, auditory and kinesthetic",
+          "title": "Visual, auditory and kinesthetic approaches",
           "body": "The historical VAK framework categorizes preferred ways of encountering information into visual, auditory and kinesthetic or tactile modes. Barbe, Swassing and Milone explored modality strengths; Reid investigated ESL learners' perceptual preferences. Fleming and Mills introduced VARK, separating reading/writing from visual representations. These descriptions are useful for discussing preferences, not prescriptions for categorizing every learner.",
-          "example": "List three tools you already use: a map, a dialogue and an action-based task. For each, identify what the student must learn rather than what type of student it is intended for.",
+          "example": "A map clarifies spatial relationships, a dialogue models language in context, and an action-based task lets students demonstrate comprehension. Select each according to its purpose.",
           "refs": [
             "barbe",
             "reid",
@@ -364,15 +391,26 @@
       "mins": 50,
       "objective": "Identify visual preferences responsibly and design visual supports that improve comprehension, recall and independent language use.",
       "video": {
-        "title": "Language functions & graphic organizers",
-        "id": "3gxJGmvjup4",
-        "source": "SEAL · Classroom strategies for teachers",
-        "url": "https://www.youtube.com/watch?v=3gxJGmvjup4",
-        "focus": "Notice how the organizer supports sequencing, comparison or description. How could you use that structure in your EFL group?",
-        "ref": "seal",
-        "resource": "https://www.teachingenglish.org.uk/professional-development/teachers/managing-resources/articles/using-flashcards-young-learners",
-        "alternative": "Read Budden's flashcard resource. Sketch a three-step sequence: present an image, remove the label for retrieval, then use a new image in a communicative task.",
-        "replaceWith": ""
+        "title": "Teaching tips: Using flashcards in the classroom",
+        "id": "AIciRkz3INI",
+        "source": "British Council · TeachingEnglish",
+        "url": "https://www.youtube.com/watch?v=AIciRkz3INI",
+        "focus": "Identify a way to remove visual prompts gradually so learners retrieve vocabulary independently.",
+        "ref": "flashcardsVideo",
+        "resource": "https://www.teachingenglish.org.uk/professional-development/teachers/knowing-subject/flashcards",
+        "alternative": "Read Budden's flashcard resource and identify a technique that requires recall rather than copying.",
+        "replaceWith": "",
+        "check": {
+          "q": "Which flashcard technique requires active recall?",
+          "opts": [
+            "Keep the answer visible.",
+            "Use a colorful border.",
+            "Hide the word and elicit it from the image."
+          ],
+          "a": 2,
+          "why": "Retrieval requires reconstructing the word from memory.",
+          "ref": "roediger"
+        }
       },
       "sections": [
         {
@@ -607,15 +645,28 @@
       "mins": 50,
       "objective": "Recognize auditory preferences, distinguish listening processes from preferences, and plan purposeful listening and oral practice for diverse EFL groups.",
       "video": {
-        "title": "How can we use technology to make engaging listening activities?",
-        "id": "rtZ-oaBXBdE",
-        "source": "Chiara Bruzzano · British Council TeachingEnglish",
-        "url": "https://www.youtube.com/watch?v=rtZ-oaBXBdE",
-        "focus": "Watch a relevant short excerpt and identify one way of turning an audio comprehension test into a learning activity.",
-        "ref": "bruzzano",
-        "resource": "https://www.teachingenglish.org.uk/professional-development/teachers/planning-lessons-and-courses/framework-planning-listening-skills",
-        "alternative": "Read the listening framework. Plan a gist question, a detail question and a post-listening response to one short recording.",
-        "replaceWith": ""
+        "title": "Making Listening Work",
+        "id": "vOx0J6zR_Yg",
+        "source": "Chiara Bruzzano · Trinity College London",
+        "url": "https://www.youtube.com/watch?v=vOx0J6zR_Yg",
+        "focus": "Watch 10:09–20:00 for approaches and issues in teaching listening; identify a support that addresses a decoding difficulty.",
+        "ref": "listeningVideo",
+        "resource": "https://www.teachingenglish.org.uk/professional-development/teachers/professional-development-pathways/pathways-teaching-listening",
+        "alternative": "Read the listening framework. Identify a gist question, a detail question and a meaningful response.",
+        "replaceWith": "",
+        "start": 609,
+        "end": 1200,
+        "check": {
+          "q": "Which listening sequence is most purposeful?",
+          "opts": [
+            "Listen for gist, then details, then use the message.",
+            "Transcribe every word first.",
+            "Play the recording without a task."
+          ],
+          "a": 0,
+          "why": "A focused sequence scaffolds comprehension and use.",
+          "ref": "peachey"
+        }
       },
       "sections": [
         {
@@ -852,15 +903,26 @@
       "mins": 50,
       "objective": "Adapt hands-on, tactile and movement-based techniques to language objectives, design inclusive tasks, and evaluate learning independently of physical participation.",
       "video": {
-        "title": "Total Physical Response, Foreign Language Demonstration",
-        "id": "j6De52Pzr8c",
-        "source": "ProLiteracy · TPR demonstration",
-        "url": "https://www.youtube.com/watch?v=j6De52Pzr8c",
-        "focus": "Observe how a teacher models actions and gradually checks comprehension without requiring immediate speech. The target language shown is Indonesian; transfer the technique to English.",
-        "ref": "tprvideo",
+        "title": "Total Physical Response (TPR): Teacher Training film no. 8",
+        "id": "bkMQXFOqyQA",
+        "source": "Günter Gerngross · Cambridge University Press ELT",
+        "url": "https://www.youtube.com/watch?v=bkMQXFOqyQA",
+        "focus": "Notice how the instructor uses gestures, drawings and mime. Identify how to check comprehension without a model.",
+        "ref": "cambridgeTPR",
         "resource": "https://www.teachingenglish.org.uk/professional-development/teachers/managing-lesson/total-physical-response-tpr",
-        "alternative": "Read Frost's TPR guide. Write three simple commands and a new combination, then plan an accessible alternative for students who prefer not to move.",
-        "replaceWith": ""
+        "alternative": "Read Frost's TPR guide and identify how to check a novel command without copying.",
+        "replaceWith": "",
+        "check": {
+          "q": "How can you check understanding in TPR?",
+          "opts": [
+            "Count the learners' movements.",
+            "Give a novel command without modeling and check the response.",
+            "Ask whether learners enjoyed the game."
+          ],
+          "a": 1,
+          "why": "An independent response to a new command is evidence beyond imitation.",
+          "ref": "asher"
+        }
       },
       "sections": [
         {
@@ -1599,13 +1661,40 @@
       "Kinesthetic"
     ]
   },
-  "brainstorm": {
-    "prompt": "What do you know about this topic?",
-    "questions": [
-      "What does a learning style mean to you?",
-      "What have you noticed about learners' preferences?",
-      "What would count as evidence that an adaptation improved learning?"
-    ]
-  },
-  "enrollmentUrl": "https://script.google.com/macros/s/AKfycbwuZSfzg8DmH2TU4MTL4BS0Wp_XX4xjv3Z8_AQWX5WVVp6iKvd7popDaX4yZhaZuOgozA/exec"
+  "enrollmentUrl": "https://script.google.com/macros/s/AKfycbwuZSfzg8DmH2TU4MTL4BS0Wp_XX4xjv3Z8_AQWX5WVVp6iKvd7popDaX4yZhaZuOgozA/exec",
+  "warmup": [
+    {
+      "q": "A learner prefers diagrams. What can we conclude?",
+      "opts": [
+        "Diagrams are always the best method for this learner.",
+        "The learner reports a preference; effectiveness still needs evidence.",
+        "The learner should avoid listening activities."
+      ],
+      "a": 1,
+      "why": "Preference is not a measured ability or a demonstration that matching improves learning.",
+      "ref": "pashler"
+    },
+    {
+      "q": "Which is the strongest evidence that an activity improved learning?",
+      "opts": [
+        "Students enjoyed the activity.",
+        "Students selected it in a survey.",
+        "Students independently use the target language in a new task."
+      ],
+      "a": 2,
+      "why": "Engagement matters, but an independent performance is stronger evidence of learning.",
+      "ref": "black"
+    },
+    {
+      "q": "A student enjoys movement. How should the teacher respond?",
+      "opts": [
+        "Offer purposeful action where useful and assess the intended outcome.",
+        "Assign the student a permanent kinesthetic label.",
+        "Replace all reading with physical activities."
+      ],
+      "a": 0,
+      "why": "Movement is an instructional resource, not a basis for a fixed learner classification.",
+      "ref": "cast"
+    }
+  ]
 }
