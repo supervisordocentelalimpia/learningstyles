@@ -208,3 +208,13 @@ function checkConfiguration_(){
   if(c.title!=='LEARNING STYLES'||c.duration!==240||c.modules.length!==4||c.final.length!==16)throw Error('Unexpected curriculum release.');
   return {configured:true,release:cfg.ref,version:c.version,modules:c.modules.length,minutes:c.duration,assessmentItems:c.modules.reduce((n,m)=>n+m.quiz.length,0)+c.final.length};
 }
+
+/** Run once from the Apps Script editor of the private administrative spreadsheet. */
+function setupCourse_(){
+  const ss=SpreadsheetApp.getActiveSpreadsheet();
+  if(!ss)throw Error('Open Apps Script from the administrative spreadsheet.');
+  PropertiesService.getScriptProperties().setProperty('COURSE_SHEET_ID',ss.getId());
+  const result=checkConfiguration_();
+  console.log(JSON.stringify(result));
+  return result;
+}
