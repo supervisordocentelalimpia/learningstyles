@@ -1,37 +1,46 @@
 # LEARNING STYLES
 
-Self-paced EFL professional development. **4 academic hours / 240 planned minutes (60 minutes per hour).** Version 1.1.
+Self-paced EFL professional development. **4 academic hours / 240 planned minutes (60 minutes per hour).** Release 2.0.
 
-## Preview
-Download [preview.html](preview.html) and open it in a current browser. No real registration or verified certificates are issued in preview mode. External videos and some narration voices require internet. Local browser storage is used for progress.
+## Course pathway
 
-For static hosting, enable GitHub Pages at Settings → Pages → Source: GitHub Actions. Static hosting is only a preview; for registration, recorded grades and certificates use the Apps Script web app below.
+- Registration, orientation, diagnostic: 20 min.
+- Module 1 — Learning Styles: Approaches & Facts: 50 min.
+- Module 2 — Visual Learners: 50 min.
+- Module 3 — Auditory Learners: 50 min.
+- Module 4 — Kinesthetic Learners: 50 min.
+- Final assessment and comparison: 20 min.
 
-## Administrative deployment
-1. Open the private administrative spreadsheet prepared for this course. Keep the Enrollments and Course Events headers intact. Do not share the spreadsheet publicly.
-2. Extensions → Apps Script. Replace the entire Code.gs with [apps-script/Code.gs](apps-script/Code.gs). Save.
-3. Run setupCourse_ from the editor and authorize the requested permissions. If the function is unavailable, set Project Settings → Script Properties → COURSE_SHEET_ID to the spreadsheet ID. Optional COURSE_REF pins a trusted Git commit SHA instead of main; pin a reviewed release for production.
-4. Deploy → New deployment → Web app. Execute as the spreadsheet owner and limit access to the intended audience (prefer the managed Workspace organization). Do not grant participants access to the spreadsheet.
-5. Open the generated /exec URL. Test registration, resume, progress, quiz grading, certification and verification with a fictitious participant in a separate private test spreadsheet with identical headers before distributing the production URL.
+Each module includes readings, video lessons, flashcards, adaptive Learn, and a quiz. The course discusses preferences critically, without assuming matching instruction to a fixed sensory type improves learning. The initial diagnostic is not graded. The first final attempt is compared with the diagnostic overall and by domain; both use the same items with shuffled order and choices. Practice effects are possible. The best final score counts toward certification.
 
-## Curriculum
-- Introduction and reflection: 10 min
-- Four modules: 50 min each (15 reading, 10 video/narrated lesson, 15 adaptive practice, 10 module quiz)
-- Final assessment: 30 min
-- Total: 240 planned minutes. This is workload, not verified seat time.
+The original 12-item preference questionnaire assigns one unweighted point per selected category; each score is choices in category divided by 12, multiplied by 100. It has no psychometric validation, norms, or diagnostic cutoffs. The donut and item-by-item scoring make that transparent.
 
-32 flashcards, 48 assessment items (32 module and 16 final), and 23 references. Initial mastery uses recognition, application and typed recall. Errors are requeued and future reviews scheduled. Certification requires all module activities, initial mastery, at least 80% in each module quiz and the final assessment. Grades are rounded to whole percentages. This is open-resource PD, not a proctored exam or verification of actual teaching competence.
+## Preview and official course
 
-## Data handling
-Real registrations are stored in the private sheet; only a hash of the recovery token is stored server-side. The token grants access to the participant's record; treat it as a password. Verification returns the code, masked initials and issue date. No personal records, spreadsheet ID, credentials or recovery tokens are included in GitHub files. Download counts record requested PDF/print actions, not proof of actual opening or printing. Progress is self-reported by the client; assessment answers are graded server-side, but the public curriculum includes answer keys. Restrict access and retention appropriately.
+[GitHub Pages](https://supervisordocentelalimpia.github.io/learningstyles/) and [preview.html](preview.html) are previews; they do not collect national IDs or issue verified certificates. For actual registration, learners open the existing Apps Script web app's /exec URL. Set the optional enrollmentUrl in course.json to that exact URL if the administrator wants to link the public preview to the registered course. Never embed credentials or personal records.
 
-## Editing
-- course.json: curriculum, references, video sources, narrated slide scripts, cards and question banks.
-- index.html: responsive interface, adaptive scheduler, progress state and PDF generation.
-- preview.html: standalone snapshot; regenerate after changes to the first two files.
-- apps-script/Code.gs: private administrative integration.
+The official Apps Script home page collects full name, national identity number and consent before the diagnostic. The server already uses the existing Enrollments and Course Events sheets. Do not change their original headers. No spreadsheet rebuild is needed.
 
-Flashcards use original schematic SVGs. Narrated lessons provide English speech synthesis and transcripts; voice availability depends on the device. Two YouTube lessons are embedded and two British Council lessons linked. No generated MP4 files are included.
+## Update an already deployed Apps Script
+
+The previous backend can serve the updated frontend and grade the new module/final quizzes when COURSE_REF is main, but it does not record diagnostic or first-final domain results on the server. They remain local until the new backend is deployed.
+
+To enable full before/after tracking, replace Code.gs in the existing bound Apps Script project with [apps-script/Code.gs](apps-script/Code.gs). Save. Keep the existing COURSE_SHEET_ID script property. If COURSE_REF pins an older SHA, set it to the reviewed release or main. Deploy > Manage deployments > Edit > New version > Deploy; keep the existing deployment and URL. Execute as owner, restrict access to authorized learners. No new spreadsheet or new registration scheme is needed. If setup has never been completed, run setupCourse_ from the editor or set COURSE_SHEET_ID directly.
+
+The updated backend stores the baseline and first-final result in the existing Progress JSON column and logs DIAGNOSTIC and FIRST_FINAL events. Late baseline synchronization is marked as such. The original worksheet schema is unchanged. Verify with a fictitious participant in a separate private test spreadsheet before distributing the production link.
+
+## Progress and data handling
+
+Use the same browser and device, avoid private mode, do not clear site data. There is no reset-preview button. Recovery codes can restore server-recorded enrollment progress. Version 1.1 local data remains under its original storage key; the revised curriculum uses a separate 2.0 namespace so earlier unrelated assessment results are not mislabeled as mastery of the new curriculum.
+
+Registration and verified certificates require the Apps Script version. National ID is stored in the restricted sheet, not public verification. Recovery tokens are hashed server-side; treat the private recovery code like a password. Preview certificates are clearly unverified. Course Events records requested downloads/prints, not evidence that a file was opened.
+
+## Video and references
+
+Each video lesson has the original source link and a relevant alternative study activity if the embed fails. Video publishers, network and browser policies can restrict playback. The introductory video was provided by the course administrator; its playback has not been independently confirmed. The other video links reference SEAL, British Council TeachingEnglish and ProLiteracy. No narrated slide lessons are included. Flashcards retain English speech synthesis where the browser supports it.
+
+Edit course.json for content and video links (replaceWith accepts an HTTPS MP4/WebM or supported YouTube URL). Edit index.html for the interface. Regenerate preview.html after changes. favicon.svg is the course icon. Do not publish identity records.
 
 ## Validation
-34 simulated frontend JavaScript checks passed, covering totals, gating, adaptive progression, requeueing, review dates, preferences, assessment scores and PDF structure. 25 mock backend checks passed for registration, authorization, duplicate prevention, progress, grading, retry idempotency, issuing, verification, download requests and resuming. No fictitious entries were written to the real sheet. Real-browser rendering/audio and deployed authorization remain unverified. Complete acceptance testing after deployment.
+
+Release 2.0 passed 58 simulated frontend checks and 28 mock backend checks, including diagnostic gating, adaptive practice, before/after comparison, retained first attempt, score calculation, preference scoring, certificate eligibility and recovery. No test participant was written to the actual spreadsheet. Live Google deployment, embedded video playback and device-specific audio require production acceptance testing.
