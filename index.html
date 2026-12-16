@@ -16,6 +16,14 @@
  
 
 .access-panel{margin-top:18px;padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--row-hover);text-align:center}.personal-code{max-width:230px;display:block;margin:12px auto;font:800 clamp(28px,6vw,42px)/1.2 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.18em;text-align:center;padding:12px!important;user-select:all}.access-panel p{font-size:13px;line-height:1.55}.code-entry{text-transform:uppercase;letter-spacing:.12em;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.resume-help form{margin-top:12px}
+
+.cert .cert-signoff{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:end;margin:24px auto 4px;max-width:640px;color:#072649}
+.cert .cert-signature{border-top:1px solid #072649;max-width:270px;width:100%;margin:0 auto 18px;padding-top:8px;font-weight:700}
+.cert .cert-qr{display:flex;align-items:center;flex-direction:column;gap:4px;font-size:12px;font-weight:700;color:#072649;text-decoration:none}
+.cert .cert-qr svg{display:block;max-width:100%;height:auto}
+.cert .cert-demo{font-size:12px;color:#A8121C;font-weight:700}
+@media(max-width:520px){.cert .cert-signoff{grid-template-columns:1fr}.cert .cert-signature{margin:20px auto 6px}}
+@media print{@page{size:A4 landscape;margin:10mm}body:has(.cert) #main>*:not(.cert){display:none!important}.cert{print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid;padding:18px}.cert .cert-signoff{grid-template-columns:1fr 150px}.cert p{margin:8px auto}.cert .cert-name{margin:16px auto}.cert .cert-qr svg{width:100px;height:100px}}
 </style></head>
 <body><a class="sr" href="#main">Skip to content</a><div class="shell"><aside id="sidebar" aria-label="Course navigation"></aside><div class="workspace"><header class="topbar"><div class="row"><button id="menu" class="btn secondary menu-toggle" aria-label="Open course navigation" aria-expanded="false">☰</button><strong>SELF-PACED · 4 ACADEMIC HOURS</strong></div><div class="row"><span id="person" class="muted person"></span><button class="btn secondary" id="theme" aria-pressed="false">◐ Theme</button></div></header><main id="main" class="content" tabindex="-1"><div class="loading" role="status">Loading your course…</div></main></div></div><div id="toast" class="toast" role="status" aria-live="polite"></div><script type="application/json" id="embedded-data"></script>
 <script>
@@ -158,14 +166,1319 @@ function prefOrder(i){return [[1,0,2],[2,1,0],[0,2,1],[1,2,0],[2,0,1],[0,1,2]][i
 function donut(counts){const n=D.preference.length,labels=['Visual','Auditory','Kinesthetic'],colors=['#3080e3','#c54986','#00832d'];const circumference=2*Math.PI*77;let offset=0;const circles=counts.map((c,i)=>{const length=c/n*circumference;const el=c?'<circle class="donut-segment" data-pref-focus="'+i+'" role="button" tabindex="0" aria-label="'+labels[i]+' '+Math.round(c/n*100)+' percent" cx="105" cy="105" r="77" fill="none" stroke="'+colors[i]+'" stroke-width="'+(prefHighlight===i?33:27)+'" stroke-dasharray="'+length+' '+(circumference-length)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 105 105)" opacity="'+(prefHighlight===-1||prefHighlight===i?1:.35)+'"/>':'';offset+=length;return el}).join('');return '<div class="donut-layout"><div class="donut-shell"><svg viewBox="0 0 210 210" role="group" aria-label="Learning preference distribution"><circle cx="105" cy="105" r="77" fill="none" stroke="var(--border)" stroke-width="27"/>'+circles+'<text x="105" y="103" font-size="29" font-weight="800" text-anchor="middle" fill="currentColor">'+(prefHighlight<0?n:Math.round(counts[prefHighlight]/n*100)+'%')+'</text><text x="105" y="123" font-size="11" fill="currentColor" text-anchor="middle">'+(prefHighlight<0?'choices':labels[prefHighlight])+'</text></svg></div><div class="donut-legend">'+labels.map((l,i)=>'<button data-pref-focus="'+i+'" aria-pressed="'+(prefHighlight===i)+'"><span class="dot" style="background:'+colors[i]+'"></span><span>'+l+' <small>('+counts[i]+'/'+n+')</small></span><strong>'+Math.round(counts[i]/n*100)+'%</strong></button>').join('')+'<p class="muted">Select a segment or category to explore your responses.</p></div></div>'}
 function preferences(){if(prefsDone){const counts=[0,1,2].map(i=>prefAnswers.filter(a=>a===i).length);return '<section class="card stack"><div class="eyebrow">REFLECTION ONLY · NOT GRADED</div><h1>Your reported preferences</h1>'+donut(counts)+'<div class="notice"><strong>How your score is calculated</strong><p>Each selected answer contributes exactly one point to its associated category. Each percentage is the number of choices in that category divided by '+D.preference.length+', multiplied by 100. Percentages are rounded independently; small rounding differences are possible. There are no weights, cutoffs or diagnostic norms.</p><p>These are reported choices, not a scientifically validated measure of your abilities or of how you learn best.</p></div>'+(prefHighlight>=0?'<section class="tool-note"><strong>Your '+['visual','auditory','kinesthetic'][prefHighlight]+' choices</strong>'+(counts[prefHighlight]===0?'<p>No choices in this category. This does not imply inability to learn through it.</p>':prefAnswers.map((a,i)=>a===prefHighlight?'<p>'+H(D.preference[i][0])+'<br><strong>'+H(D.preference[i][a+1])+'</strong></p>':'').join(''))+'</section>':'')+'<details><summary>View scoring for every response</summary>'+D.preference.map((q,i)=>'<div class="review-row"><strong>'+H(q[0])+'</strong><p>'+H(q[prefAnswers[i]+1])+' · +1 '+['Visual','Auditory','Kinesthetic'][prefAnswers[i]]+'</p></div>').join('')+'</details><p><strong>Reflect:</strong> Does what you prefer necessarily correspond to what produces the strongest learning outcomes?</p>'+refs(['pashler','fleming','cuevas'])+'<div class="row">'+escAction('go:'+(state.diagnostic?'m1':'diagnostic'),state.diagnostic?'Explore the evidence →':'Take diagnostic test →')+'</div></section>'}const q=D.preference[prefIndex];return '<section class="card assessment"><div class="eyebrow">OPTIONAL SELF-REFLECTION · NO DIAGNOSIS</div><h1>What are your learning preferences?</h1><p>Choose the option that appeals to you most right now. There are no correct answers. This original questionnaire is not psychometrically validated.</p><div class="row spread"><span>Question '+(prefIndex+1)+' of '+D.preference.length+'</span><span class="muted">'+prefAnswers.filter(x=>x!==undefined&&x!==null).length+' answered</span></div>'+bar((prefIndex+1)/D.preference.length*100,'Question position')+'<p class="question" style="margin-top:24px">'+H(q[0])+'</p><div class="options">'+prefOrder(prefIndex).map(i=>'<button class="option'+(prefAnswers[prefIndex]===i?' chosen':'')+'" data-pref="'+i+'" aria-pressed="'+(prefAnswers[prefIndex]===i)+'">'+H(q[i+1])+'</button>').join('')+'</div><div class="row spread">'+escAction('pref-back','← Back','btn secondary',prefIndex===0)+escAction('pref-next',prefIndex===D.preference.length-1?'View results':'Next →','btn',prefAnswers[prefIndex]===undefined||prefAnswers[prefIndex]===null)+'</div></section>'}
 function referencePage(){return '<div class="eyebrow">Further reading</div><h1>Reference library</h1><p>Explore the original studies, reviews and instructional frameworks that underpin the course. References also appear beside their corresponding lessons and quiz explanations.</p><section class="card">'+Object.values(D.refs).map(r=>'<div class="review-row">'+link(r[1],r[0])+'</div>').join('')+'</section>'}
-function verifyPage(){return '<div class="eyebrow">Certificate verification</div><h1>Verify a certificate</h1><section class="card stack"><p>Enter the verification code printed on the certificate. No identity number is displayed. Preview certificates are not verifiable.</p><form id="verify-form" class="stack"><label for="verify-code">Verification code</label><input id="verify-code" name="code" required maxlength="80" autocomplete="off"><button type="submit" class="btn" '+(!official?'disabled':'')+'>Verify certificate</button></form><div id="verify-result" aria-live="polite">'+(!official?'<p class="muted">Verification requires the deployed course server.</p>':'')+'</div></section>'}
+/* QRCode for JavaScript, Copyright (c) 2009 Kazuhiko Arase.
+ * Adapted from qrcode-terminal vendor/QRCode (Node refactoring; browser module wrapper added).
+ * MIT License: Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal in the Software
+ * without restriction, including without limitation the rights to use, copy, modify, merge,
+ * publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons
+ * to whom the Software is furnished to do so, subject to the following conditions:
+ * The above copyright notice and this permission notice shall be included in all copies or
+ * substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ * ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+ * COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+ * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+ * THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ */
+const CourseQR=(()=>{const modules={"./QR8bitByte":function(module,exports,require){
+var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+},"./QRBitBuffer":function(module,exports,require){
+function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+},"./QRErrorCorrectLevel":function(module,exports,require){
+module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+},"./QRMaskPattern":function(module,exports,require){
+module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+},"./QRMath":function(module,exports,require){
+var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+},"./QRMode":function(module,exports,require){
+module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+},"./QRPolynomial":function(module,exports,require){
+var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+},"./QRRSBlock":function(module,exports,require){
+var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+},"./QRUtil":function(module,exports,require){
+var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+},"./index":function(module,exports,require){
+//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+}};const cache={};function require(id){if(!cache[id]){const m={exports:{}};cache[id]=m;modules[id](m,m.exports,require)}return cache[id].exports}return require("./index")})();
+
+
+const CERT_BASE='https://supervisordocentelalimpia.github.io/learningstyles/';
+const CERT_CODE=/^LS-[A-F0-9]{32}$/;
+let verifyInput='',verifyResult='',verifySequence=0;
+function certificateCode(c){const v=String(c?.code||'').trim().toUpperCase();return !c?.preview&&CERT_CODE.test(v)?v:'DEMO-NOT-ISSUED'}
+function certificateUrl(c){return CERT_BASE+'?verify='+encodeURIComponent(certificateCode(c))}
+function certificateQR(c){const q=new CourseQR(-1,0);q.addData(certificateUrl(c));q.make();return q.modules}
+function qrSvg(c){const m=certificateQR(c),n=m.length+8;let p='';m.forEach((row,y)=>row.forEach((v,x)=>{if(v)p+='M'+(x+4)+' '+(y+4)+'h1v1h-1z'}));return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+n+' '+n+'" width="120" height="120" role="img" aria-label="Certificate verification QR code" shape-rendering="crispEdges"><rect width="'+n+'" height="'+n+'" fill="white"/><path d="'+p+'" fill="black"/></svg>'}
+function verifyPage(){return '<div class="eyebrow">Certificate verification</div><h1>Verify a certificate</h1><section class="card stack"><p>Scan a certificate QR or enter its unique code. Only initials and issuance details are displayed.</p><form id="verify-form" class="stack"><label for="verify-code">Certificate code</label><input id="verify-code" name="code" required maxlength="80" autocomplete="off" value="'+H(verifyInput)+'"><button type="submit" class="btn" '+(!official?'disabled':'')+'>Verify certificate</button></form><div id="verify-result" aria-live="polite">'+(verifyResult||(!official?'<p class="muted">Verification requires the official course.</p>':''))+'</div></section>'}
+function showVerify(html){verifyResult=html;const el=$('#verify-result');if(el)el.innerHTML=html}
+async function verifyCertificateCode(raw){
+ const id=++verifySequence, code=String(raw||'').trim().toUpperCase();verifyInput=code.slice(0,80);
+ if(code==='DEMO-NOT-ISSUED'||code==='PREVIEW - NOT VERIFIED'){showVerify('<div class="notice"><strong>Sample certificate - not issued or verified</strong><p>This QR demonstrates the verification process. It is not a real academic credential.</p></div>');return}
+ if(!CERT_CODE.test(code)){showVerify('<div class="notice"><strong>Invalid certificate code</strong><p>Check the code or scan the original QR again.</p></div>');return}
+ if(!official){showVerify('<div class="notice">Verification is available in the <a href="'+H(CERT_BASE+'?verify='+encodeURIComponent(code))+'">official course</a>.</div>');return}
+ showVerify('<p role="status">Checking the certificate registry…</p>');
+ try{
+  const r=await requestApi({action:'verify',version:D.version,code});if(id!==verifySequence)return;
+  if(!r||String(r.code).toUpperCase()!==code||!r.maskedName||!r.issuedAt||!Number.isFinite(Date.parse(r.issuedAt)))throw Error('The registration service returned incomplete certificate information.');
+  showVerify('<div class="notice"><strong class="ok">✓ Valid certificate</strong><p>Course: LEARNING STYLES<br>Recipient (initials): '+H(r.maskedName)+'<br>Issued: '+H(formatDate(r.issuedAt))+'<br>Academic workload: 4 academic hours (240 planned minutes)<br>Code: '+H(r.code)+'</p><small>Confirmed against the course certificate registry. Compare these details with the original document.</small></div>');
+ }catch(e){if(id!==verifySequence)return;const message=String(e.message||'');if(/No (active|matching) certificate/i.test(message))showVerify('<div class="notice"><strong>Certificate not found or inactive</strong><p>Confirm the original QR or contact the course administrator.</p></div>');else showVerify('<div class="notice"><strong>Could not verify certificate</strong><p>'+H(message)+'</p><p>Retry when the service is available. This does not establish that the certificate is invalid.</p></div>')}
+}
+
 function avg(){return Math.round((D.modules.reduce((n,m)=>n+(state.scores[m.id]||0),0)+state.final)/5)}
-function certificatePage(){const c=state.cert;let body='<div class="eyebrow">Professional development</div><h1>Certification</h1>';if(!c&&!eligible())return body+'<section class="card"><h2>Complete the requirements</h2><p>Study all four modules, master the core concepts in Learn, pass each module quiz and pass the final assessment at '+D.pass+'% or above.</p>'+D.modules.map(m=>'<div class="review-row row spread"><span>'+H(m.title)+'</span><strong class="'+(ready(m)&&(state.scores[m.id]||0)>=D.pass?'ok':'muted')+'">'+(ready(m)&&(state.scores[m.id]||0)>=D.pass?'✓ Completed':'Not complete')+'</strong></div>').join('')+'<div class="review-row row spread"><span>Final assessment</span><strong>'+state.final+'%</strong></div>'+escAction('go:home','Return to overview','btn secondary')+'</section>';if(!c)return body+'<section class="card"><h2>All learning requirements met</h2><p>Average of your five best assessment scores: <strong>'+avg()+'%</strong>. Planned academic workload: 4 academic hours (240 minutes).</p><p>'+(official&&profile?'Request your verified certificate. The course administrator records issuance and download requests.':'You are in preview mode. You can create a sample certificate, but it will be marked unverified and is not an official completion record.')+'</p>'+escAction('issue',official?'Request certificate':'Preview sample certificate','btn',busy||(official&&!profile))+'</section>';return body+comparison()+'<div class="cert"><div class="eyebrow" style="color:var(--cv-orlando)">LEARNING STYLES</div><h2>Certificate of Completion</h2><p>This certifies that</p><div class="cert-name">'+H(c.name)+'</div><p>has successfully completed the self-paced LEARNING STYLES course and met its knowledge assessment requirements.</p><h3>4 academic hours · 240 planned minutes</h3><p>Assessment average: <strong>'+H(c.average)+'%</strong></p><p>Issued: '+H(formatDate(c.issuedAt))+'</p><small>Verification code: '+H(c.code)+'</small>'+(c.preview?'<p><strong>PREVIEW — NOT VERIFIED</strong></p>':'<p><small>Verify in the course under “Verify certificate.”</small></p>')+'</div><div class="page-controls no-print">'+escAction('go:home','← Overview','btn secondary')+escAction('download-cert','Download PDF','btn',busy)+escAction('print-cert','Print certificate','btn secondary',busy)+'</div><p class="muted no-print">The certificate records completion and assessment results, not verified seat time or observed teaching competence.</p>'}
+function certificatePage(){const c=state.cert;let body='<div class="eyebrow">Professional development</div><h1>Certification</h1>';if(!c&&!eligible())return body+'<section class="card"><h2>Complete the requirements</h2><p>Study all four modules, master the core concepts in Learn, pass each module quiz and pass the final assessment at '+D.pass+'% or above.</p>'+D.modules.map(m=>'<div class="review-row row spread"><span>'+H(m.title)+'</span><strong class="'+(ready(m)&&(state.scores[m.id]||0)>=D.pass?'ok':'muted')+'">'+(ready(m)&&(state.scores[m.id]||0)>=D.pass?'✓ Completed':'Not complete')+'</strong></div>').join('')+'<div class="review-row row spread"><span>Final assessment</span><strong>'+state.final+'%</strong></div>'+escAction('go:home','Return to overview','btn secondary')+'</section>';if(!c)return body+'<section class="card"><h2>All learning requirements met</h2><p>Average of your five best assessment scores: <strong>'+avg()+'%</strong>. Planned academic workload: 4 academic hours (240 minutes).</p><p>'+(official&&profile?'Request your verified certificate. The course administrator records issuance and download requests.':'You are in preview mode. You can create a sample certificate, but it will be marked unverified and is not an official completion record.')+'</p>'+escAction('issue',official?'Request certificate':'Preview sample certificate','btn',busy||(official&&!profile))+'</section>';return body+comparison()+'<div class="cert"><div class="eyebrow" style="color:var(--cv-orlando)">LEARNING STYLES</div><h2>Certificate of Completion</h2><p>This certifies that</p><div class="cert-name">'+H(c.name)+'</div><p>has successfully completed the self-paced LEARNING STYLES course and met its knowledge assessment requirements.</p><h3>4 academic hours · 240 planned minutes</h3><p>Assessment average: <strong>'+H(c.average)+'%</strong></p><p>Issued: '+H(formatDate(c.issuedAt))+'</p><div class="cert-signoff"><div class="cert-signature">Academic Director</div><a class="cert-qr" href="'+H(certificateUrl(c))+'" target="_blank" rel="noopener noreferrer">'+qrSvg(c)+'<span>SCAN TO VERIFY</span></a></div>'+(certificateCode(c)==='DEMO-NOT-ISSUED'?'<p class="cert-demo">SAMPLE | NOT ISSUED | NOT VERIFIED</p>':'')+'</div><div class="page-controls no-print">'+escAction('go:home','← Overview','btn secondary')+escAction('download-cert','Download PDF','btn',busy)+escAction('print-cert','Print certificate','btn secondary',busy)+'</div><p class="muted no-print">The certificate records completion and assessment results, not verified seat time or observed teaching competence.</p>'}
 function formatDate(value){const d=new Date(value);return isNaN(d)?String(value):new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'America/Caracas'}).format(d)}
 async function issue(){if(busy||!eligible())return;busy=true;render();try{if(official){if(!profile)throw Error('Register before requesting a certificate.');await syncProgress();state.cert=await api('certificate')}else state.cert={name:'Preview participant',average:avg(),issuedAt:new Date().toISOString(),code:'PREVIEW - NOT VERIFIED',preview:true};save(false)}catch(e){notify(e.message)}finally{busy=false;render()}}
 function pdfText(s){return String(s).normalize('NFC').replace(/[^\x20-\xff]/g,'?').replace(/[\\()]/g,'\\$&').replace(/[\x80-\xff]/g,c=>'\\'+c.charCodeAt(0).toString(8).padStart(3,'0'))}
-function makePDF(c){const name=String(c.name).slice(0,100),size=Math.min(32,Math.max(14,Math.floor(650/(name.length*.58||1))));let ops='0.99 0.97 0.96 rg 0 0 842 595 re f\n0.027 0.149 0.286 RG 3 w 25 25 792 545 re S\n0.949 0.804 0.235 RG 1.5 w 36 36 770 523 re S\n';function line(t,y,s=16,b=false){const w=String(t).length*s*(b?.53:.48);ops+='BT /'+(b?'F2':'F1')+' '+s+' Tf 0.027 0.149 0.286 rg '+Math.max(48,(842-w)/2).toFixed(2)+' '+y+' Td ('+pdfText(t)+') Tj ET\n'}line('LEARNING STYLES',500,21,true);line('CERTIFICATE OF COMPLETION',440,29,true);line('This certifies that',388,16);line(name,330,size,true);ops+='0.949 0.804 0.235 RG 1 w 95 315 m 747 315 l S\n';line('has successfully completed the self-paced LEARNING STYLES course',280,16);line('and met its knowledge assessment requirements.',254,16);line('4 academic hours (240 planned minutes)',207,21,true);line('Assessment average: '+c.average+'%',166,17,true);line('Issued: '+formatDate(c.issuedAt),128,15);line('Verification code: '+c.code,98,13);line(c.preview?'PREVIEW - NOT VERIFIED':'Verify the code in the course certificate verification page.',74,12);const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>','<< /Length '+ops.length+' >>\nstream\n'+ops+'endstream'];let pdf='%PDF-1.4\n',offsets=[0];objs.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});const xref=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';return new Blob([pdf],{type:'application/pdf'})}
-async function downloadCertificate(print=false){if(!state.cert||busy)return;busy=true;try{if(official){const r=await api('download',{kind:print?'print':'pdf'});state.cert=r;save(false)}if(print){window.print()}else{const url=URL.createObjectURL(makePDF(state.cert)),a=document.createElement('a');a.href=url;a.download='Learning_Styles_'+state.cert.code.replace(/[^A-Za-z0-9-]/g,'_')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}notify('Certificate '+(print?'print requested.':'download requested.'))}catch(e){notify(e.message)}finally{busy=false}}
+
+function makePDF(c){
+ const widthTable=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,761,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556]];
+ const name=String(c.name||'').normalize('NFC').replace(/[‘’]/g,"'").slice(0,100);
+ function tw(t,s,b){return Array.from(String(t).normalize('NFC')).reduce((n,ch)=>n+(widthTable[b?1:0][ch.charCodeAt(0)-32]||556)*s/1000,0)}
+ const size=Math.min(32,650/Math.max(1,tw(name,1,true)));
+ let ops='0.99 0.97 0.96 rg 29 29 784 537 re f\n0.027 0.149 0.286 RG 2.6 w 29 29 784 537 re S\n0.949 0.804 0.235 RG 1.25 w 39 39 764 517 re S\n';
+ function line(t,y,s=16,b=false,x=421,red=false){ops+='BT /'+(b?'F2':'F1')+' '+s.toFixed(2)+' Tf '+(red?'0.66 0.07 0.11':'0.027 0.149 0.286')+' rg '+(x-tw(t,s,b)/2).toFixed(2)+' '+y+' Td ('+pdfText(t)+') Tj ET\n'}
+ line('LEARNING STYLES',515,20,true);line('CERTIFICATE OF COMPLETION',468,29,true);line('This certifies that',423,15);line(name,372,size,true);
+ ops+='0.949 0.804 0.235 RG 1.2 w 87 352 m 755 352 l S\n';
+ line('has successfully completed the self-paced LEARNING STYLES course',322,15);line('and met its knowledge assessment requirements.',299,15);line('4 academic hours (240 planned minutes)',258,21,true);line('Assessment average: '+c.average+'%',227,13,true);line('Issued: '+formatDate(c.issuedAt),202,13);
+ ops+='0.027 0.149 0.286 RG 0.8 w 296 141 m 546 141 l S\n';line('Academic Director',124,12,true);
+ const m=certificateQR(c),sizeQR=96,step=sizeQR/(m.length+8),qx=683,qy=103;
+ ops+='1 1 1 rg '+qx+' '+qy+' '+sizeQR+' '+sizeQR+' re f\n0 0 0 rg\n';
+ m.forEach((row,y)=>row.forEach((v,x)=>{if(v)ops+=(qx+(x+4)*step).toFixed(4)+' '+(qy+(m.length+3-y)*step).toFixed(4)+' '+step.toFixed(4)+' '+step.toFixed(4)+' re\n'}));ops+='f\n';
+ line('SCAN TO VERIFY',95,9,true,qx+sizeQR/2);
+ const demo=certificateCode(c)==='DEMO-NOT-ISSUED';
+ if(demo)line('SAMPLE | NOT ISSUED | NOT VERIFIED',74,11,true,421,true);
+ else line('Verify authenticity using the QR code.',74,10);
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R /Annots [7 0 R] >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>','<< /Length '+ops.length+' >>\nstream\n'+ops+'endstream','<< /Type /Annot /Subtype /Link /Rect [683 90 779 199] /Border [0 0 0] /A << /S /URI /URI ('+pdfText(certificateUrl(c))+') >> >>'];
+ let pdf='%PDF-1.4\n',offsets=[0];objs.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});const xref=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';return new Blob([pdf],{type:'application/pdf'});
+}
+async function downloadCertificate(print=false){if(!state.cert||busy)return;busy=true;try{if(official){const r=await api('download',{kind:print?'print':'pdf'});state.cert=r;save(false);render()}if(print){window.print()}else{const url=URL.createObjectURL(makePDF(state.cert)),a=document.createElement('a');a.href=url;a.download='Learning_Styles_'+state.cert.code.replace(/[^A-Za-z0-9-]/g,'_')+'.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}notify('Certificate '+(print?'print requested.':'download requested.'))}catch(e){notify(e.message)}finally{busy=false}}
 function updateVoiceSelect(){const select=$('#voices');if(!select||!('speechSynthesis'in window))return;const voices=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>Number(b.lang==='en-US')-Number(a.lang==='en-US')||a.name.localeCompare(b.name));select.innerHTML='<option value="">Default English (en-US)</option>'+voices.map(v=>'<option value="'+H(v.voiceURI)+'">'+H(v.name+' ('+v.lang+')')+'</option>').join('');if(!voiceURI){const v=voices.find(v=>/Google US English/i.test(v.name))||voices.find(v=>v.lang==='en-US');if(v)voiceURI=v.voiceURI}select.value=voices.some(v=>v.voiceURI===voiceURI)?voiceURI:''}
 function stopSpeech(){if('speechSynthesis'in window)speechSynthesis.cancel();speaking=false}
 function speak(t){if(!('speechSynthesis'in window)){notify('Speech synthesis is unavailable. Read the transcript.');return}stopSpeech();const u=new SpeechSynthesisUtterance(t);const v=speechSynthesis.getVoices().find(v=>v.voiceURI===voiceURI);u.lang=v?.lang||'en-US';if(v)u.voice=v;u.rate=.94;u.onend=()=>speaking=false;u.onerror=()=>{speaking=false;notify('Narration unavailable. Try another English voice or read the transcript.')};speaking=true;speechSynthesis.speak(u)}
@@ -197,8 +1510,8 @@ case 'logout':if(busy||!profile)return;if(confirm('Sign out on this device? Make
 document.addEventListener('keydown',e=>{const f=e.target.closest?.('[data-pref-focus]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const i=Number(f.dataset.prefFocus);prefHighlight=prefHighlight===i?-1:i;render()}});
 
 document.addEventListener('change',e=>{if(e.target.id==='voices'){voiceURI=e.target.value;stopSpeech()}});
-document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,data=new FormData(f);if(f.id==='learn-form'){checkLearn(data.get('answer'));return}if(busy)return;busy=true;const btn=f.querySelector('button[type=submit]')||document.querySelector('button[form="'+f.id+'"]');if(btn)btn.disabled=true;try{if(f.id==='enroll-form'){if(!await checkConnection())throw Error(connection.message);const id=normalizeNationalId(data.get('nationalId')),token=registrationToken();const r=await api('registerShort',{name:String(data.get('name')).trim(),nationalId:id,consent:data.get('consent')==='on',registrationToken:token});if(!validIssuedCode(r.accessCode))throw Error('Registration service did not return an access code. Retry with the same details.');mergeServer(r);write('pendingRecoveryCode',null);write('pendingRegistrationToken',null);pageTo('home');notify('Registered. Save your four-character access code.')}else if(f.id==='resume-form'){const id=normalizeNationalId(data.get('nationalId')),accessCode=normalizeAccessCode(data.get('accessCode'));const r=await api('shortLogin',{nationalId:id,accessCode});mergeServer(r);pageTo('home');notify('Signed in. Your enrollment has been restored.')}else if(f.id==='legacy-password-form'){const token=await passwordTokenFor(data.get('nationalId'),String(data.get('password')||''));const r=await api('resume',{resumeToken:token});mergeServer(r);accessCodeStatus=validIssuedCode(r.accessCode)?'ready':'unavailable';pageTo('home');notify(validIssuedCode(r.accessCode)?'Signed in. Save your access code.':'Signed in. You can retry retrieving your access code.')}else if(f.id==='legacy-form'){const r=await api('resume',{resumeToken:await recoveryTokenFor(data.get('token'))});mergeServer(r);accessCodeStatus=validIssuedCode(r.accessCode)?'ready':'unavailable';pageTo('home');notify(validIssuedCode(r.accessCode)?'Signed in. Save your access code.':'Signed in. You can retry retrieving your access code.')}else if(f.id==='verify-form'){const r=await api('verify',{code:String(data.get('code')).trim()});$('#verify-result').innerHTML='<div class="notice"><strong class="ok">✓ Valid certificate</strong><p>Course: LEARNING STYLES<br>Recipient: '+H(r.maskedName)+'<br>Issued: '+H(formatDate(r.issuedAt))+'<br>4 academic hours (240 planned minutes)<br>Code: '+H(r.code)+'</p></div>'}}catch(err){let message=err.message;if(['resume-form','enroll-form'].includes(f.id)&&/not supported/i.test(message))message='The administrator must activate the new access-code service. Your existing enrollment is not affected.';notify(message);for(const [formId,statusId] of [['resume-form','signin-status'],['legacy-form','legacy-status'],['legacy-password-form','legacy-password-status']])if(f.id===formId&&$('#'+statusId))$('#'+statusId).textContent=message;if(f.id==='verify-form')$('#verify-result').textContent=err.message;if(f.id==='enroll-form'&&$('#registration-status'))$('#registration-status').textContent=err.message}finally{busy=false;if(btn&&btn.isConnected)btn.disabled=false}});
-async function init(){removeTracking();try{const embedded=$('#embedded-data').textContent.trim();D=embedded?JSON.parse(embedded):await fetch('./course.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Course content could not be loaded.');return r.json()});official=!embedded;if(official&&!endpointValid(D.enrollmentUrl))throw Error('The course registration endpoint is not configured.');profile=official?read('profile',null):null;state=read(activeKey(),blank());restorePreferences();if(official&&state.diagnostic&&!state.firstPost&&state.diagnostic.serverSaved){delete state.diagnostic.score;delete state.diagnostic.correct;delete state.diagnostic.domains}render();if(official&&!profile)void checkConnection();if(profile){await refreshAccessCode();if(profile){try{await pushBaseline()}catch(e){notify('Your diagnostic is saved locally. Server sync can be retried.')}}}if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=updateVoiceSelect;$('#theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches)));render()}catch(e){$('#main').innerHTML='<div class="card"><h1>Course could not load</h1><p>'+H(e.message)+'</p><button class="btn" onclick="location.reload()">Retry</button></div>'}}
+document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,data=new FormData(f);if(f.id==='verify-form'){await verifyCertificateCode(data.get('code'));return}if(f.id==='learn-form'){checkLearn(data.get('answer'));return}if(busy)return;busy=true;const btn=f.querySelector('button[type=submit]')||document.querySelector('button[form="'+f.id+'"]');if(btn)btn.disabled=true;try{if(f.id==='enroll-form'){if(!await checkConnection())throw Error(connection.message);const id=normalizeNationalId(data.get('nationalId')),token=registrationToken();const r=await api('registerShort',{name:String(data.get('name')).trim(),nationalId:id,consent:data.get('consent')==='on',registrationToken:token});if(!validIssuedCode(r.accessCode))throw Error('Registration service did not return an access code. Retry with the same details.');mergeServer(r);write('pendingRecoveryCode',null);write('pendingRegistrationToken',null);pageTo('home');notify('Registered. Save your four-character access code.')}else if(f.id==='resume-form'){const id=normalizeNationalId(data.get('nationalId')),accessCode=normalizeAccessCode(data.get('accessCode'));const r=await api('shortLogin',{nationalId:id,accessCode});mergeServer(r);pageTo('home');notify('Signed in. Your enrollment has been restored.')}else if(f.id==='legacy-password-form'){const token=await passwordTokenFor(data.get('nationalId'),String(data.get('password')||''));const r=await api('resume',{resumeToken:token});mergeServer(r);accessCodeStatus=validIssuedCode(r.accessCode)?'ready':'unavailable';pageTo('home');notify(validIssuedCode(r.accessCode)?'Signed in. Save your access code.':'Signed in. You can retry retrieving your access code.')}else if(f.id==='legacy-form'){const r=await api('resume',{resumeToken:await recoveryTokenFor(data.get('token'))});mergeServer(r);accessCodeStatus=validIssuedCode(r.accessCode)?'ready':'unavailable';pageTo('home');notify(validIssuedCode(r.accessCode)?'Signed in. Save your access code.':'Signed in. You can retry retrieving your access code.')}}catch(err){let message=err.message;if(['resume-form','enroll-form'].includes(f.id)&&/not supported/i.test(message))message='The administrator must activate the new access-code service. Your existing enrollment is not affected.';notify(message);for(const [formId,statusId] of [['resume-form','signin-status'],['legacy-form','legacy-status'],['legacy-password-form','legacy-password-status']])if(f.id===formId&&$('#'+statusId))$('#'+statusId).textContent=message;if(f.id==='verify-form')$('#verify-result').textContent=err.message;if(f.id==='enroll-form'&&$('#registration-status'))$('#registration-status').textContent=err.message}finally{busy=false;if(btn&&btn.isConnected)btn.disabled=false}});
+async function init(){removeTracking();try{const embedded=$('#embedded-data').textContent.trim();D=embedded?JSON.parse(embedded):await fetch('./course.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Course content could not be loaded.');return r.json()});official=!embedded;if(official&&!endpointValid(D.enrollmentUrl))throw Error('The course registration endpoint is not configured.');profile=official?read('profile',null):null;state=read(activeKey(),blank());restorePreferences();const verifyParam=new URL(location.href).searchParams.get('verify');if(verifyParam!==null){page='verify';verifyInput=verifyParam.slice(0,80);render();await verifyCertificateCode(verifyParam);return}if(official&&state.diagnostic&&!state.firstPost&&state.diagnostic.serverSaved){delete state.diagnostic.score;delete state.diagnostic.correct;delete state.diagnostic.domains}render();if(official&&!profile)void checkConnection();if(profile){await refreshAccessCode();if(profile){try{await pushBaseline()}catch(e){notify('Your diagnostic is saved locally. Server sync can be retried.')}}}if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=updateVoiceSelect;$('#theme').setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme: dark)').matches)));render()}catch(e){$('#main').innerHTML='<div class="card"><h1>Course could not load</h1><p>'+H(e.message)+'</p><button class="btn" onclick="location.reload()">Retry</button></div>'}}
 if(typeof window.addEventListener==='function')window.addEventListener('online',()=>{if(profile&&!validIssuedCode(profile.accessCode))void refreshAccessCode()});
 init();
 </script></body></html>
