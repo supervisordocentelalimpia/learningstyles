@@ -6,6 +6,15 @@ Self-paced EFL professional development. **4 academic hours / 240 planned minute
 
 [Open Learning Styles](https://supervisordocentelalimpia.github.io/learningstyles/). The full course, registration form, diagnostics, lessons and certificate interface are hosted on GitHub Pages. No participant is redirected to an Apps Script web page. The browser sends registration and assessment requests as HTTPS POST JSON bodies to the Apps Script endpoint configured in course.json. Only the API communicates with the private spreadsheet. The standalone preview.html file is for testing without personal information and cannot issue a verified certificate.
 
+
+## Password-account update (December 2026)
+
+The official course now supports a numeric national ID as username, full name, institutional email and a participant-chosen password (8–128 characters, no required character classes). The browser derives a credential with PBKDF2-SHA256, and the service stores a salted, server-peppered verifier instead of the password. Login creates a separate random session credential; five failed password attempts lock that account for 15 minutes. Do not share the enrollment spreadsheet.
+
+**Activation:** First make the Learning Styles Course spreadsheet restricted (no public or domain-wide link access). Then copy [apps-script/Code.gs](apps-script/Code.gs) into its bound Apps Script project, save, run `setupCourse` (authorize the Drive read scope needed to verify that sharing is private), and deploy a new version of the existing web app using its existing /exec URL. The additional columns W:AA hold institutional email and password technical metadata; setup will not overwrite occupied columns and it checks sharing before creating them. Do not regenerate COURSE_ACCESS_SECRET or delete previous enrollment or event rows. Health must report `passwordAccounts:true` before the frontend activates the new form. Until then the old access-code flow remains available, avoiding a production outage.
+
+Existing participants: use the previous four-character code or existing legacy recovery credentials once, then set a password on the signed-in overview. Their enrollment ID, progress, assessments and certificate remain unchanged; the former short code is retired only after migration. The numeric login also checks previously stored V/E-prefixed IDs; ambiguous duplicate identities must be resolved by the administrator. Password recovery currently requires contacting the administrator (no public password reset endpoint). Test the migration and positive login with a fictitious participant in a private test spreadsheet before widespread distribution. Do not sign in with or disclose real participant credentials during testing.
+
 ## Required update to the existing Apps Script deployment
 
 The old version rendered the entire site through Apps Script and could fail to load remote files. The new Code.gs is a self-contained JSON service, with the assessment answer manifest bundled. It does not retrieve the HTML or curriculum from GitHub.
