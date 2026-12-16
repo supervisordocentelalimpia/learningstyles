@@ -57,7 +57,7 @@ function ensureCode_(sheet,pos,r){
 }
 function accessResponse_(sheet,pos,r,token){
   const result=response_(r,token);
-  if(accessReady_(sheet))result.accessCode=ensureCode_(sheet,pos,r);
+  if(hasPassword_(sheet,pos))return passwordResponse_(sheet,pos,r,token);if(accessReady_(sheet))result.accessCode=ensureCode_(sheet,pos,r);
   return result;
 }
 function shortLogin_(sheet,events,req){
@@ -67,7 +67,7 @@ function shortLogin_(sheet,events,req){
   if(!/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}$/.test(code))throw Error(generic);
   const pos=find_(sheet,4,id);
   if(!pos)throw Error(generic);
-  const r=row_(sheet,pos),meta=accessMeta_(sheet,pos),attempts=Number(meta[2])||0,until=Number(meta[3])||0;
+  if(hasPassword_(sheet,pos))throw Error(generic);const r=row_(sheet,pos),meta=accessMeta_(sheet,pos),attempts=Number(meta[2])||0,until=Number(meta[3])||0;
   if(!meta[0])throw Error(generic);
   if(attempts>=10)throw Error('Your code access is locked. Contact the course administrator to verify your identity and replace your code.');
   if(until>Date.now())throw Error('Your code access is temporarily locked. Try again after 15 minutes.');
@@ -87,12 +87,95 @@ function shortLogin_(sheet,events,req){
   return {...response_(r,token),accessCode:code};
 }
 function replaceShortCode_(sheet,pos,r){
-  checkCodeSetup_(sheet);const meta=accessMeta_(sheet,pos),assigned=nextCode_(sheet,String(r[0]),Number(meta[1])||0),token=sessionFor_(String(r[0]),assigned.counter);
+  if(hasPassword_(sheet,pos))throw Error('Your password account is active. A short code cannot replace it.');checkCodeSetup_(sheet);const meta=accessMeta_(sheet,pos),assigned=nextCode_(sheet,String(r[0]),Number(meta[1])||0),token=sessionFor_(String(r[0]),assigned.counter);
   // Both credentials are revoked before the new code is delivered.
   sheet.getRange(pos,ACCESS_COL_,1,4).setValues([[assigned.tag,assigned.counter,0,0]]);
   sheet.getRange(pos,5).setNumberFormat('@').setValue(hash_(token));
   SpreadsheetApp.flush();return assigned.code;
 }
+
+/* Password accounts: separate password verifier and session credential.
+ * The client derives a key with PBKDF2-SHA256 (600,000 iterations) from the
+ * password and numeric ID. The server stores only a salted, peppered HMAC.
+ */
+const PASSWORD_COL_=23,PASSWORD_HEADERS_=['Institutional email','Password salt','Password verifier','Failed password attempts','Password retry after'];
+function passwordReady_(sheet){return sheet.getMaxColumns()>=27&&sheet.getRange(1,PASSWORD_COL_,1,5).getDisplayValues()[0].join('|')===PASSWORD_HEADERS_.join('|')&&accessReady_(sheet)}
+function setupPasswords_(sheet){
+ if(DriveApp.getFileById(settings_().id).getSharingAccess()!==DriveApp.Access.PRIVATE)throw Error('Administrative sheet must be restricted before activating password accounts. Remove public or domain-wide sharing.');
+ if(sheet.getMaxColumns()<27)sheet.insertColumnsAfter(sheet.getMaxColumns(),27-sheet.getMaxColumns());
+ const range=sheet.getRange(1,PASSWORD_COL_,1,5),headers=range.getDisplayValues()[0];
+ if(headers.join('|')!==PASSWORD_HEADERS_.join('|')){
+  if(headers.some(Boolean)||sheet.getLastColumn()>=PASSWORD_COL_)throw Error('Administrative columns W:AA contain other data. Do not overwrite them.');
+  range.setValues([PASSWORD_HEADERS_]);
+ }
+ sheet.hideColumns(PASSWORD_COL_+1,4);
+}
+function passwordMeta_(sheet,pos){return passwordReady_(sheet)?sheet.getRange(pos,PASSWORD_COL_,1,5).getValues()[0]:['','','',0,0]}
+function hasPassword_(sheet,pos){return !!passwordMeta_(sheet,pos)[2]}
+function numericId_(v){const id=String(v||'');if(!/^\d{5,12}$/.test(id))throw Error('Enter only numbers in your national identity number (5–12 digits).');return id}
+function findNumeric_(sheet,id){
+ const positions=[id,'V'+id,'E'+id].map(x=>find_(sheet,4,x)).filter(Boolean);
+ if(new Set(positions).size>1)throw Error('Your identity number matches more than one existing record. Contact the administrator.');
+ return positions[0]||0;
+}
+function email_(v){const email=String(v||'').trim().toLowerCase();if(email.length>254||!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9.-]+\.[a-z]{2,}$/i.test(email))throw Error('Enter a valid institutional email address.');return email}
+function passwordKey_(v){const key=String(v||'');if(!/^[a-f0-9]{64}$/.test(key))throw Error('Your password credential is invalid. Reload and try again.');return key}
+function passwordTag_(salt,key){return hmac_('course-password/verifier/v1:'+salt+':'+key)}
+function equalTag_(a,b){a=String(a);b=String(b);let diff=a.length^b.length;for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^(b.charCodeAt(i)||0);return diff===0}
+function checkPasswords_(sheet){if(!passwordReady_(sheet))throw Error('The course administrator must run setupCourse and deploy the password-account service.');if(DriveApp.getFileById(settings_().id).getSharingAccess()!==DriveApp.Access.PRIVATE)throw Error('Administrative sheet must be restricted before using password accounts. Contact the administrator.')}
+function passwordResponse_(sheet,pos,r,token){return {...response_(r,token),passwordAccount:hasPassword_(sheet,pos),numericId:String(r[3]).replace(/^[VE]/,'')}}
+function writePassword_(sheet,pos,email,key){
+ const salt=token_().toLowerCase(),tag=passwordTag_(salt,key);
+ sheet.getRange(pos,PASSWORD_COL_,1,3).setNumberFormat('@').setValues([[email,salt,tag]]);
+ sheet.getRange(pos,PASSWORD_COL_+3,1,2).setValues([[0,0]]);
+ // The legacy code is no longer an authentication method after migration.
+ sheet.getRange(pos,ACCESS_COL_,1,4).clearContent();
+}
+function startPasswordSession_(sheet,pos,r){
+ const token=token_().toLowerCase(),hash=hash_(token);
+ sheet.getRange(pos,5).setNumberFormat('@').setValue(hash);r[4]=hash;
+ updateActivity_(sheet,pos);SpreadsheetApp.flush();return passwordResponse_(sheet,pos,r,token);
+}
+function registerPassword_(sheet,events,req,course){
+ checkPasswords_(sheet);if(req.consent!==true)throw Error('Consent is required for administrative registration.');
+ const name=cleanName_(req.name),id=numericId_(req.nationalId),email=email_(req.email),key=passwordKey_(req.passwordKey);
+ const old=findNumeric_(sheet,id);
+ if(old)throw Error('Could not create a new enrollment. If you already registered, sign in or contact the course administrator.');
+ const enrollment=enrollmentId_(),now=new Date(),token=token_().toLowerCase(),salt=token_().toLowerCase();
+ const record=[enrollment,now,name,id,hash_(token),now,JSON.stringify(progress_({})),0,0,0,0,0,0,'','',0,'','IN PROGRESS','','','','',email,salt,passwordTag_(salt,key),0,0];
+ const pos=sheet.getLastRow()+1;if(pos>sheet.getMaxRows())sheet.insertRowsAfter(sheet.getMaxRows(),100);
+ sheet.getRange(pos,4,1,2).setNumberFormat('@');sheet.getRange(pos,PASSWORD_COL_,1,3).setNumberFormat('@');
+ sheet.getRange(pos,1,1,record.length).setValues([record]);
+ log_(events,enrollment,'REGISTER','','','Consent recorded; password account; course version '+course.version);
+ SpreadsheetApp.flush();return passwordResponse_(sheet,pos,record,token);
+}
+function loginPassword_(sheet,req){
+ checkPasswords_(sheet);
+ const generic='Your identity number or password was not recognized. Check both and try again.';
+ const id=numericId_(req.nationalId),key=passwordKey_(req.passwordKey),pos=findNumeric_(sheet,id);
+ if(!pos)throw Error(generic);
+ const m=passwordMeta_(sheet,pos),now=Date.now();
+ if(!m[2])throw Error(generic);
+ let failed=Number(m[3])||0,until=Number(m[4])||0;
+ if(until>now)throw Error('Your access is temporarily locked. Try again after 15 minutes.');
+ if(until&&until<=now)failed=0;
+ if(!equalTag_(passwordTag_(String(m[1]),key),m[2])){
+  failed++;sheet.getRange(pos,PASSWORD_COL_+3,1,2).setValues([[failed,failed>=5?now+ACCESS_LOCK_MS_:0]]);SpreadsheetApp.flush();
+  throw Error(failed>=5?'Your access is temporarily locked. Try again after 15 minutes.':generic);
+ }
+ sheet.getRange(pos,PASSWORD_COL_+3,1,2).setValues([[0,0]]);
+ return startPasswordSession_(sheet,pos,row_(sheet,pos));
+}
+function migratePassword_(sheet,events,pos,r,req){
+ checkPasswords_(sheet);if(hasPassword_(sheet,pos))throw Error('Your password account is already active. Sign in with your password.');
+ const id=numericId_(req.nationalId);
+ if(id!==String(r[3]).replace(/^[VE]/,'')||findNumeric_(sheet,id)!==pos)throw Error('Your registered identity number does not match. Contact the administrator.');
+ const email=email_(req.email),key=passwordKey_(req.passwordKey);
+ writePassword_(sheet,pos,email,key);
+ const result=startPasswordSession_(sheet,pos,r);
+ log_(events,String(r[0]),'PASSWORD_ACCOUNT_ENABLED','','','Existing enrollment migrated; progress preserved');return result;
+}
+
 function settings_(){
   const id=PropertiesService.getScriptProperties().getProperty('COURSE_SHEET_ID');
   if(!id||!/^[A-Za-z0-9_-]{20,}$/.test(id))throw Error('The course administrator must run setupCourse in the Apps Script editor.');
@@ -103,7 +186,7 @@ function json_(value){return ContentService.createTextOutput(JSON.stringify(valu
 function health_(){
   try{
     checkConfiguration_();
-    return {ok:true,data:{service:'learning-styles',apiVersion:2,version:RELEASE_GRADING_.version,ready:true,passwordChange:true,shortCodes:accessReady_(sheets_().enroll)}};
+    return {ok:true,data:{service:'learning-styles',apiVersion:2,version:RELEASE_GRADING_.version,ready:true,passwordChange:true,shortCodes:accessReady_(sheets_().enroll),passwordAccounts:passwordReady_(sheets_().enroll)}};
   }catch(e){
     // No internal IDs or participant data in the public health response.
     const msg=String(e&&e.message||'');
@@ -119,7 +202,7 @@ function doPost(e){
     const req=JSON.parse(e.postData.contents);
     if(!req||typeof req!=='object'||Array.isArray(req))return json_({ok:false,message:'Invalid course request.'});
     if(req.action==='health')return json_(health_());
-    if(!['register','registerShort','resume','shortLogin','changePassword','progress','diagnostic','quiz','certificate','download','verify'].includes(req.action))return json_({ok:false,message:'This course action is not supported.'});
+    if(!['register','registerShort','registerPassword','loginPassword','migratePassword','resume','shortLogin','changePassword','progress','diagnostic','quiz','certificate','download','verify'].includes(req.action))return json_({ok:false,message:'This course action is not supported.'});
     if(req.version!==RELEASE_GRADING_.version)return json_({ok:false,message:'The course and registration service versions do not match. Contact the administrator.'});
     return json_(courseApi(req));
   }catch(e){return json_({ok:false,message:'Invalid course request or temporary service error.'})}
@@ -232,9 +315,9 @@ function courseApi(req){
     const lock=LockService.getScriptLock();if(!lock.tryLock(15000))throw Error('The course is busy. Please retry.');
     try{
       const s=sheets_(),sheet=s.enroll,events=s.events,course=content_(),pass=Number(course.pass)||80;
-      if(action==='shortLogin')return {ok:true,data:shortLogin_(sheet,events,req)};
+      if(action==='registerPassword')return {ok:true,data:registerPassword_(sheet,events,req,course)};if(action==='loginPassword')return {ok:true,data:loginPassword_(sheet,req)};if(action==='shortLogin')return {ok:true,data:shortLogin_(sheet,events,req)};
       if(action==='register'||action==='registerShort'){
-        const short=action==='registerShort';if(short)checkCodeSetup_(sheet);
+        if(passwordReady_(sheet))throw Error('The course now uses password accounts. Reload the page to create an account.');const short=action==='registerShort';if(short)checkCodeSetup_(sheet);
         if(req.consent!==true)throw Error('Consent is required for administrative registration.');
         const name=cleanName_(req.name),nationalId=cleanId_(req.nationalId);
         const token=String(req.registrationToken||'');
@@ -257,8 +340,9 @@ function courseApi(req){
       }
       const token=action==='resume'?req.resumeToken:req.token,a=auth_(sheet,token),pos=a.pos,r=a.row,id=String(r[0]);
       if(action==='resume'){updateActivity_(sheet,pos);return {ok:true,data:accessResponse_(sheet,pos,r,token)}}
+      if(action==='migratePassword')return {ok:true,data:migratePassword_(sheet,events,pos,r,req)};
       if(action==='changePassword'){
-        const nationalId=cleanId_(req.nationalId),next=String(req.newToken||'');
+        if(hasPassword_(sheet,pos))throw Error('Your password account is active. Contact the administrator for password recovery.');const nationalId=cleanId_(req.nationalId),next=String(req.newToken||'');
         if(nationalId!==String(r[3])||!/^[a-f0-9]{64}$/.test(next))throw Error('Your registered identity number or new credential is invalid.');
         const nextHash=hash_(next),existing=find_(sheet,5,nextHash);
         if(existing&&existing!==pos)throw Error('Your new credential cannot be used. Choose another password.');
@@ -353,8 +437,8 @@ function setupCourse(){
   const ss=SpreadsheetApp.getActiveSpreadsheet();
   if(ss)PropertiesService.getScriptProperties().setProperty('COURSE_SHEET_ID',ss.getId());
   else settings_();
-  const configured=sheets_();setupAccess_(configured.enroll);
-  const result={...checkConfiguration_(),shortCodes:accessReady_(configured.enroll)};
+  const configured=sheets_();setupAccess_(configured.enroll);setupPasswords_(configured.enroll);
+  const result={...checkConfiguration_(),shortCodes:accessReady_(configured.enroll),passwordAccounts:passwordReady_(configured.enroll)};
   console.log(JSON.stringify(result));
   return result;
 }
