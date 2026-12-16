@@ -9,19 +9,20 @@ class Sheet{
     getValues(){return Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>s.rows[r+i-1]?.[c+j-1]??''))},
     getDisplayValues(){return this.getValues().map(v=>v.map(String))},
     setValues(v){for(let i=0;i<n;i++){while(s.rows.length<r+i)s.rows.push([]);for(let j=0;j<m;j++)s.rows[r+i-1][c+j-1]=v[i][j]}return this},
-    setValue(v){return this.setValues([[v]])},setNumberFormat(){return this},
+    setValue(v){return this.setValues([[v]])},clearContent(){return this.setValues(Array.from({length:n},()=>Array(m).fill("")))},setNumberFormat(){return this},
     createTextFinder(value){return {matchEntireCell(){return this},matchCase(){return this},useRegularExpression(){return this},findNext(){for(let i=0;i<n;i++)if(String(s.rows[r+i-1]?.[c-1]??'')===value)return {getRow:()=>r+i};return null}}}
   }}
 }
 const ss={Enrollments:new Sheet(),'Course Events':new Sheet()},props={COURSE_SHEET_ID:'TEST_ID_012345678901234567890'};
 const spreadsheet={getSheetByName:n=>ss[n],getId:()=>props.COURSE_SHEET_ID};
-const backend=new Function('PropertiesService','Utilities','SpreadsheetApp','LockService','ContentService','console',source+'\nreturn {doPost,doGet,setupCourse,setupAccess_,replaceShortCode_,nextCode_,codeTag_,row_,ENROLL_HEADERS_,EVENT_HEADERS_,ACCESS_HEADERS_,setGenerator:f=>{codeFor_=f},getGenerator:()=>codeFor_};')(
+const backend=new Function('PropertiesService','Utilities','SpreadsheetApp','LockService','ContentService','console','DriveApp',source+'\nreturn {doPost,doGet,setupCourse,setupAccess_,replaceShortCode_,nextCode_,codeTag_,row_,ENROLL_HEADERS_,EVENT_HEADERS_,ACCESS_HEADERS_,PASSWORD_HEADERS_,setGenerator:f=>{codeFor_=f},getGenerator:()=>codeFor_};')(
   {getScriptProperties:()=>({getProperty:k=>props[k],setProperty:(k,v)=>props[k]=v})},
   {getUuid:()=>crypto.randomUUID(),computeDigest:(a,b)=>Array.from(crypto.createHash('sha256').update(b).digest()),computeHmacSha256Signature:(v,key)=>Array.from(crypto.createHmac('sha256',key).update(v).digest()),DigestAlgorithm:{SHA_256:0},Charset:{UTF_8:0}},
   {openById:()=>spreadsheet,getActiveSpreadsheet:()=>spreadsheet,flush(){}},
   {getScriptLock:()=>({tryLock:()=>true,releaseLock(){}})},
   {MimeType:{JSON:'json'},createTextOutput:t=>({text:t,setMimeType(){return this}})},
-  {log(){},error(){}}
+  {log(){},error(){}},
+  {Access:{PRIVATE:"PRIVATE"},getFileById:()=>({getSharingAccess:()=>"PRIVATE"})}
 );
 ss.Enrollments.appendRow(backend.ENROLL_HEADERS_);ss['Course Events'].appendRow(backend.EVENT_HEADERS_);
 const call=req=>JSON.parse(backend.doPost({postData:{contents:JSON.stringify({version:'2.0',...req})}}).text);
@@ -34,10 +35,15 @@ assert.equal(enroll.rows.length,1);
 const oldHeaders=enroll.rows[0].slice();
 assert.equal(backend.setupCourse().shortCodes,true);
 assert.deepEqual(enroll.rows[0].slice(0,18),oldHeaders);
-assert.deepEqual(enroll.rows[0].slice(18),backend.ACCESS_HEADERS_);
+assert.deepEqual(enroll.rows[0].slice(18,22),backend.ACCESS_HEADERS_);
 const secret=props.COURSE_ACCESS_SECRET;assert.match(secret,/^[a-f0-9]{64}$/);backend.setupCourse();assert.equal(props.COURSE_ACCESS_SECRET,secret);
 const collisionSheet=new Sheet();collisionSheet.appendRow([...oldHeaders,'Other data']);assert.throws(()=>backend.setupAccess_(collisionSheet));assert.equal(collisionSheet.rows[0][18],'Other data');
 assert.equal(JSON.parse(backend.doGet().text).data.shortCodes,true);
+assert.equal(JSON.parse(backend.doGet().text).data.passwordAccounts,true);
+assert.deepEqual(enroll.rows[0].slice(22,27),backend.PASSWORD_HEADERS_);
+assert.equal(register('V12345678','a'.repeat(64)).ok,false);
+// Simulate installations not yet upgraded, then restore the schema below.
+enroll.rows[0].splice(22,5);
 const a=register('V12345678','a'.repeat(64));
 assert.ok(a.ok);assert.match(a.data.accessCode,/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{4}$/);
 assert.match(a.data.accessCode,/[A-Z]/);assert.match(a.data.accessCode,/[2-9]/);
@@ -73,6 +79,22 @@ assert.ok(login('V12345680',migrated.data.accessCode).ok);
 const actualGenerator=backend.getGenerator();let first=true;backend.setGenerator((id,counter)=>{if(first){first=false;return b.data.accessCode}return actualGenerator(id,counter)});
 const assigned=backend.nextCode_(enroll,'FORCED_COLLISION_TEST',0);assert.ok(assigned.counter>1);assert.notEqual(assigned.code,b.data.accessCode);backend.setGenerator(actualGenerator);
 assert.equal(new Set(enroll.rows.slice(1).map(r=>r[18])).size,enroll.rows.length-1);
+backend.setupCourse();
+assert.equal(JSON.parse(backend.doGet().text).data.passwordAccounts,true);
+const key='e'.repeat(64),other='f'.repeat(64),newId='98765432';
+const passwordReg=(id)=>call({action:'registerPassword',nationalId:id,name:'Fictional Test Person',email:'fictional@example.test',passwordKey:key,consent:true});
+assert.equal(passwordReg('98.765.432').ok,false);
+assert.equal(passwordReg('12345678').ok,false);
+const account=passwordReg(newId);assert.ok(account.ok,account.message);assert.ok(account.data.passwordAccount);
+assert.equal(passwordReg(newId).ok,false);
+const accountRow=enroll.rows.at(-1);assert.equal(accountRow[3],newId);assert.ok(!accountRow.includes(key));assert.notEqual(accountRow[4],account.data.token);
+const passLogin=(id,secret)=>call({action:'loginPassword',nationalId:id,passwordKey:secret});
+const ps=passLogin(newId,key);assert.ok(ps.ok);assert.notEqual(ps.data.token,account.data.token);assert.equal(ps.data.enrollmentId,account.data.enrollmentId);
+for(let i=0;i<5;i++)assert.equal(passLogin(newId,other).ok,false);
+assert.equal(passLogin(newId,key).ok,false);assert.ok(accountRow[26]>Date.now());
+const migratedAccount=call({action:'migratePassword',token:restored.data.token,nationalId:'12345678',email:'legacy@example.test',passwordKey:key});
+assert.ok(migratedAccount.ok,migratedAccount.message);assert.ok(migratedAccount.data.passwordAccount);assert.equal(migratedAccount.data.enrollmentId,a.data.enrollmentId);assert.equal(migratedAccount.data.scores.m1,88);assert.equal(migratedAccount.data.final,94);
+assert.ok(passLogin('12345678',key).ok);assert.equal(login('V12345678',newCode).ok,false);
 const savedSecret=props.COURSE_ACCESS_SECRET;delete props.COURSE_ACCESS_SECRET;assert.throws(()=>backend.setupCourse());props.COURSE_ACCESS_SECRET=savedSecret;
 assert.equal(JSON.parse(backend.doGet().text).data.shortCodes,true);
-console.log('Access API: setup, uniqueness, collision retry, code login, rate locks, legacy migration and credential replacement verified using real Node HMAC and mock Sheets.');
+console.log('Access API: setup, uniqueness, collision retry, code login, rate locks, legacy migration and credential replacement, password registration and lockout, and migration verified using real Node HMAC and mock Sheets.');
