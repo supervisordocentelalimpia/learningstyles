@@ -36,9 +36,11 @@ new Function(fs.readFileSync('apps-script/RecoveryAdmin.gs','utf8'));
 const webcrypto=require('node:crypto').webcrypto, {pbkdf2Sync}=require('node:crypto');
 const store=new Map(),historyCalls=[];
 const pageWindow={location:{href:'https://example.test/learningstyles/?utm_source=chatgpt.com&ref=class#top'},history:{state:null,replaceState:(state,title,url)=>historyCalls.push(url)}};
-const fakeDoc={querySelector:()=>null,addEventListener(){}};
+const fakeElements=new Map();
+function fakeElement(selector){if(!fakeElements.has(selector))fakeElements.set(selector,{classList:{toggle(){}},setAttribute(){},querySelector:fakeElement});return fakeElements.get(selector)}
+const fakeDoc={querySelector:fakeElement,addEventListener(){}};
 const js=h.split('<script>').pop().split('</script>')[0].replace(/\ninit\(\);\s*$/,"\n");
-const rc=new Function('document','window','localStorage','crypto','TextEncoder','DATA',js+"\nD=DATA;state=blank();official=true;return {normalizeNationalId,normalizeAccessCode,validIssuedCode,registrationToken,passwordTokenFor,recoveryTokenFor,removeTracking,home,accessCodePanel,setAccessCodeStatus:v=>accessCodeStatus=v,setProfile:p=>profile=p};")(fakeDoc,pageWindow,{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},webcrypto,TextEncoder,d);
+const rc=new Function('document','window','localStorage','crypto','TextEncoder','DATA','matchMedia',js+"\nD=DATA;state=blank();official=true;return {normalizeNationalId,normalizeAccessCode,validIssuedCode,registrationToken,passwordTokenFor,recoveryTokenFor,removeTracking,home,accessCodePanel,setAccessCodeStatus:v=>accessCodeStatus=v,setProfile:p=>profile=p,setPasswordMode:v=>passwordMode=v,numericLoginId,accountPasswordKey,authAccountPanel,toggleNavigation};")(fakeDoc,pageWindow,{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},webcrypto,TextEncoder,d,()=>({matches:false,addEventListener(){}}));
 (async()=>{
  const id='V12345678',password='Example-only phrase 42';
  assert.equal(rc.normalizeNationalId('v-12.345.678'),id);
@@ -60,6 +62,14 @@ const rc=new Function('document','window','localStorage','crypto','TextEncoder',
  rc.setAccessCodeStatus('unavailable');assert.ok(rc.accessCodePanel().includes('Try again')&&!rc.accessCodePanel().includes('administrator'));
  rc.setProfile({enrollmentId:'TEST-01',name:'Test Participant',token:expected,accessCode:'A7B9'});
  assert.ok(rc.home().includes('value="A7B9"')&&!rc.home().includes(expected));
+ rc.setProfile(null);rc.setPasswordMode(true);
+ const auth=rc.home();
+ for(const field of ['password-register-form','password-login-form','Institutional email','pattern="[0-9]{5,12}"','type="password"','Create account'])assert.ok(auth.includes(field),field);
+ assert.throws(()=>rc.numericLoginId('12.345.678')); assert.throws(()=>rc.numericLoginId('V12345678'));
+ assert.equal(rc.numericLoginId('12345678'),'12345678');
+ assert.match(await rc.accountPasswordKey('12345678',password,true),/^[a-f0-9]{64}$/);
+ await assert.rejects(rc.accountPasswordKey('12345678','short',true));
+ rc.toggleNavigation();assert.equal(store.get('ls-menu-collapsed'),'1');rc.toggleNavigation();assert.equal(store.get('ls-menu-collapsed'),'0');
  rc.removeTracking();assert.deepEqual(historyCalls,['/learningstyles/?ref=class#top']);
  console.log('Four-character registration, login fields, legacy credentials and canonical URL verified.');
  require('./access.cjs');
