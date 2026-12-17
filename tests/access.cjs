@@ -95,6 +95,28 @@ assert.equal(passLogin(newId,key).ok,false);assert.ok(accountRow[26]>Date.now())
 const migratedAccount=call({action:'migratePassword',token:restored.data.token,nationalId:'12345678',email:'legacy@example.test',passwordKey:key});
 assert.ok(migratedAccount.ok,migratedAccount.message);assert.ok(migratedAccount.data.passwordAccount);assert.equal(migratedAccount.data.enrollmentId,a.data.enrollmentId);assert.equal(migratedAccount.data.scores.m1,88);assert.equal(migratedAccount.data.final,94);
 assert.ok(passLogin('12345678',key).ok);assert.equal(login('V12345678',newCode).ok,false);
+// Resume the exact ungraded draft after authenticating on a new device.
+const content=JSON.parse(fs.readFileSync('course.json','utf8')),bank=content.modules[0].quiz;
+const mkDraft=(id,questions)=>({id,order:questions.map((_,i)=>i).reverse(),options:questions.map(q=>q.opts.map((_,i)=>i).reverse()),pos:2,answers:{7:2,6:1},attemptId:'QA-attempt-fixed-001',submitted:false});
+const draft=mkDraft('m1',bank),ui={rev:12345,position:{page:'m1',tab:'quiz',cardIndex:0,flipped:false},drafts:{m1:draft},checks:{},preferences:null,learning:{}};
+const token=migratedAccount.data.token;
+const loginAgain=passLogin('12345678',key);assert.ok(loginAgain.ok);
+const active=loginAgain.data.token;
+const study={study:true,video:true,seen:8,mastered:8,reviewed:[0,1,2,3,4,5,6,7],cards:{}};
+let saveUi=call({action:'progress',token:active,progress:{m1:study,ui}});
+assert.ok(saveUi.ok,saveUi.message);assert.equal(saveUi.data.uiRev,12345);
+const newDevice=passLogin('12345678',key);assert.ok(newDevice.ok);assert.deepEqual(newDevice.data.progress.ui.drafts.m1,draft);assert.equal(newDevice.data.progress.ui.position.page,'m1');
+assert.equal(newDevice.data.scores.m1,88);
+assert.equal(call({action:'progress',token:newDevice.data.token,progress:{ui:{...ui,rev:12344}}}).data.uiRev,12345);
+assert.equal(call({action:'quizStatus',token:newDevice.data.token,id:'m1',attemptId:draft.attemptId}).data.found,false);
+const pre=call({action:'diagnostic',token:newDevice.data.token,answers:content.diagnostic.map(q=>q.a)});assert.ok(pre.ok,pre.message);
+const submitted=call({action:'quiz',token:newDevice.data.token,id:'m1',attemptId:draft.attemptId,answers:bank.map(q=>q.a)});assert.ok(submitted.ok,submitted.message);assert.equal(submitted.data.score,100);
+const status=call({action:'quizStatus',token:newDevice.data.token,id:'m1',attemptId:draft.attemptId});assert.ok(status.data.found);assert.equal(status.data.score,100);
+const eventsBefore=ss['Course Events'].rows.length;
+assert.ok(call({action:'quiz',token:newDevice.data.token,id:'m1',attemptId:draft.attemptId,answers:bank.map(q=>q.a)}).ok);
+assert.equal(ss['Course Events'].rows.length,eventsBefore);
+assert.equal(call({action:'quizStatus',token:newDevice.data.token,id:'m2',attemptId:draft.attemptId}).ok,false);
+console.log('Draft sync, stale revision handling, exact cross-device resume, authoritative scoring and idempotent quiz status verified.');
 const savedSecret=props.COURSE_ACCESS_SECRET;delete props.COURSE_ACCESS_SECRET;assert.throws(()=>backend.setupCourse());props.COURSE_ACCESS_SECRET=savedSecret;
 assert.equal(JSON.parse(backend.doGet().text).data.shortCodes,true);
 console.log('Access API: setup, uniqueness, collision retry, code login, rate locks, legacy migration and credential replacement, password registration and lockout, and migration verified using real Node HMAC and mock Sheets.');
