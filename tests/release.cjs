@@ -72,7 +72,7 @@ const rc=new Function('document','window','localStorage','crypto','TextEncoder',
  rc.toggleNavigation();assert.equal(store.get('ls-menu-collapsed'),'1');rc.toggleNavigation();assert.equal(store.get('ls-menu-collapsed'),'0');
  rc.removeTracking();assert.deepEqual(historyCalls,['/learningstyles/?ref=class#top']);
  console.log('Four-character registration, login fields, legacy credentials and canonical URL verified.');
- require('./access.cjs');
+ require('./access.cjs');require('./sync.cjs');
 })().catch(err=>{console.error(err);process.exitCode=1});
 
 for (const html of [h,p]) {
