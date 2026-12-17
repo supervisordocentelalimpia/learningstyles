@@ -186,7 +186,7 @@ function json_(value){return ContentService.createTextOutput(JSON.stringify(valu
 function health_(){
   try{
     checkConfiguration_();
-    return {ok:true,data:{service:'learning-styles',apiVersion:2,version:RELEASE_GRADING_.version,ready:true,passwordChange:true,shortCodes:accessReady_(sheets_().enroll),passwordAccounts:passwordReady_(sheets_().enroll)}};
+    return {ok:true,data:{service:'learning-styles',apiVersion:2,version:RELEASE_GRADING_.version,ready:true,passwordChange:true,shortCodes:accessReady_(sheets_().enroll),passwordAccounts:passwordReady_(sheets_().enroll),syncProtocol:1}};
   }catch(e){
     // No internal IDs or participant data in the public health response.
     const msg=String(e&&e.message||'');
@@ -202,7 +202,7 @@ function doPost(e){
     const req=JSON.parse(e.postData.contents);
     if(!req||typeof req!=='object'||Array.isArray(req))return json_({ok:false,message:'Invalid course request.'});
     if(req.action==='health')return json_(health_());
-    if(!['register','registerShort','registerPassword','loginPassword','migratePassword','resume','shortLogin','changePassword','progress','diagnostic','quiz','certificate','download','verify'].includes(req.action))return json_({ok:false,message:'This course action is not supported.'});
+    if(!['register','registerShort','registerPassword','loginPassword','migratePassword','resume','shortLogin','changePassword','progress','diagnostic','quiz','quizStatus','certificate','download','verify'].includes(req.action))return json_({ok:false,message:'This course action is not supported.'});
     if(req.version!==RELEASE_GRADING_.version)return json_({ok:false,message:'The course and registration service versions do not match. Contact the administrator.'});
     return json_(courseApi(req));
   }catch(e){return json_({ok:false,message:'Invalid course request or temporary service error.'})}
@@ -238,6 +238,26 @@ function auth_(sheet,token){
 function log_(events,id,event,assessment,score,details){
   events.appendRow([new Date(),id,event,assessment||'',typeof score==='number'?score:'',details||'']);
 }
+function uiState_(raw){
+  if(!raw||typeof raw!=='object'||!Number.isSafeInteger(raw.rev)||raw.rev<1)return null;
+  const o={rev:raw.rev,position:null,drafts:{},checks:{},preferences:null,learning:{}};
+  const pos=raw.position||{},pages=['home','diagnostic','preferences',...MODS_,'final','certificate','references'];
+  if(pages.includes(pos.page))o.position={page:pos.page,tab:['cards','learn','video','study','quiz'].includes(pos.tab)?pos.tab:'cards',cardIndex:bounded_(pos.cardIndex,0,7),flipped:pos.flipped===true};
+  const perm=(a,n)=>Array.isArray(a)&&a.length===n&&new Set(a).size===n&&a.every(x=>Number.isInteger(x)&&x>=0&&x<n);
+  const course=content_();
+  for(const id of ['diagnostic',...MODS_,'final']){
+    const q=raw.drafts?.[id],bank=id==='diagnostic'?course.diagnostic:id==='final'?course.final:course.modules.find(m=>m.id===id)?.quiz;
+    if(!q||!bank||q.id!==id||!perm(q.order,bank.length)||!Array.isArray(q.options)||q.options.length!==bank.length||!q.options.every((a,i)=>perm(a,bank[i].opts.length))||!/^[a-zA-Z0-9-]{10,80}$/.test(q.attemptId||''))continue;
+    const answers={};for(let i=0;i<bank.length;i++)if(Number.isInteger(q.answers?.[i])&&q.answers[i]>=0&&q.answers[i]<bank[i].opts.length)answers[i]=q.answers[i];
+    o.drafts[id]={id,order:q.order,options:q.options,pos:bounded_(q.pos,0,bank.length-1),answers,attemptId:q.attemptId,submitted:q.submitted===true};
+  }
+  for(const k of ['warmup-0','warmup-1','warmup-2',...MODS_.map(id=>'video-'+id)])if(Number.isInteger(raw.checks?.[k])&&raw.checks[k]>=0&&raw.checks[k]<4)o.checks[k]=raw.checks[k];
+  const pref=raw.preferences;if(pref&&Array.isArray(pref.answers)){o.preferences={answers:Array.from({length:Math.min(12,pref.answers.length)},(_,i)=>Number.isInteger(pref.answers[i])&&pref.answers[i]>=0&&pref.answers[i]<3?pref.answers[i]:null),index:bounded_(pref.index,0,11),done:pref.done===true}}
+  for(const id of MODS_){const l=raw.learning?.[id];if(!l)continue;if(l.finished===true){o.learning[id]={finished:true};continue}if(!Number.isInteger(l.i)||l.i<0||l.i>7||!Number.isInteger(l.stage)||l.stage<0||l.stage>2||!Array.isArray(l.options)||l.options.length!==4||new Set(l.options).size!==4||!l.options.every(i=>Number.isInteger(i)&&i>=0&&i<8)||!l.options.includes(l.i))continue;
+    o.learning[id]={i:l.i,stage:l.stage,options:l.options,review:l.review===true,feedback:l.feedback?{correct:l.feedback.correct===true,choice:typeof l.feedback.choice==='number'?bounded_(l.feedback.choice,0,7):String(l.feedback.choice||'').slice(0,120)}:null};
+  }
+  return o;
+}
 function progress_(v){
   const out={};let data={};try{data=typeof v==='string'?JSON.parse(v):v||{}}catch(e){}
   MODS_.forEach(id=>{
@@ -254,6 +274,7 @@ function progress_(v){
     out[id]={study:p.study===true,video:p.video===true,seen:seen,mastered:mastered,reviewed:reviewed,cards:cards};
   });
   out.turn=bounded_(data.turn,0,10000000);
+  const ui=uiState_(data.ui);if(ui)out.ui=ui;
   if(data.diagnostic)out.diagnostic=assessmentRecord_(data.diagnostic);
   if(data.firstPost)out.firstPost=assessmentRecord_(data.firstPost);
   return out;
@@ -281,6 +302,7 @@ function mergeProgress_(old,incoming){
     merged[id]={study:x.study||y.study,video:x.video||y.video,seen:Math.max(x.seen,y.seen,reviewed.length),mastered:Math.max(x.mastered,y.mastered,Object.values(cards).filter(c=>c.masteredEver).length),reviewed:reviewed,cards:cards};
   });
   merged.turn=Math.max(a.turn,b.turn);
+  if(a.ui||b.ui)merged.ui=!a.ui?b.ui:!b.ui?a.ui:b.ui.rev>=a.ui.rev?b.ui:a.ui;
   // Diagnostic and first post-assessment are server-owned; never merge a client-supplied score.
   if(a.diagnostic)merged.diagnostic=a.diagnostic;
   if(a.firstPost)merged.firstPost=a.firstPost;
@@ -369,7 +391,15 @@ function courseApi(req){
         const p=mergeProgress_(r[6],req.progress);
         sheet.getRange(pos,7).setValue(JSON.stringify(p));
         updateActivity_(sheet,pos);completeStatus_(sheet,pos,r,p,pass);
-        return {ok:true,data:{saved:true}};
+        SpreadsheetApp.flush();return {ok:true,data:{saved:true,uiRev:p.ui?.rev||0}};
+      }
+      if(action==='quizStatus'){
+        const assessment=String(req.id||''),attemptId=String(req.attemptId||''),bank=assessment==='final'?course.final:course.modules.find(m=>m.id===assessment)?.quiz;
+        if(!bank||!/^[a-zA-Z0-9-]{10,80}$/.test(attemptId))throw Error('Invalid attempt identifier.');
+        const existing=find_(events,6,'attempt:'+attemptId);if(!existing)return {ok:true,data:{found:false}};
+        const ev=events.getRange(existing,1,1,EVENT_HEADERS_.length).getValues()[0];
+        if(ev[1]!==id||ev[3]!==assessment||ev[2]!=='QUIZ')throw Error('This attempt identifier is invalid.');
+        const score=Number(ev[4]),p=progress_(r[6]);return {ok:true,data:{found:true,score,correct:Math.round(score*bank.length/100),scores:scores_(r),final:Number(r[11])||0,firstPost:p.firstPost||null,diagnostic:p.firstPost?p.diagnostic:null}};
       }
       if(action==='quiz'){
         if(req.version!==course.version)throw Error('The course has been updated. Reload before submitting this assessment.');
