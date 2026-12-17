@@ -74,3 +74,15 @@ const rc=new Function('document','window','localStorage','crypto','TextEncoder',
  console.log('Four-character registration, login fields, legacy credentials and canonical URL verified.');
  require('./access.cjs');
 })().catch(err=>{console.error(err);process.exitCode=1});
+
+for (const html of [h,p]) {
+ const app = html.split('<script>').pop().split('</script>')[0];
+ new Function(app);
+ assert.ok(html.includes('Learning Styles self-paced course'));
+ assert.ok(!/240 planned minutes|Four 60-minute academic hours|Course pathway & planned workload|Do not clear browser data|Your enrollment and progress are remembered/.test(html));
+ assert.equal((html.match(/4 academic hours/g)||[]).length,2);
+ assert.match(app, /tabs=\[\['cards','Flashcards',allCards\(m\)\],\['learn','Learn',initialMastery\(m\)===8\],\['video','Video lesson',ms.video\],\['study','Readings',ms.study\],\['quiz','Quiz'/);
+ assert.match(app, /case 'video-done':[^\n]+tab='study'/);
+ assert.match(app, /case 'read-done':[^\n]+tab='quiz'/);
+ assert.ok(app.includes("pagehide',flushProgress"));
+}
