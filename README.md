@@ -1,6 +1,6 @@
 # LEARNING STYLES
 
-Self-paced EFL professional development. **4 academic hours / 240 planned minutes (60 minutes per hour).** Curriculum 2.0.
+Self-paced EFL professional development. Curriculum 2.0.
 
 ## Official course
 
@@ -43,13 +43,13 @@ The page still removes utm_* tracking parameters from its address bar. No course
 
 ## Curriculum
 
-Orientation and Diagnostic Test 1: 20 min; four modules of 50 min each (Foundations, Visual Learners, Auditory Learners, Kinesthetic Learners); Diagnostic Test 2: 20 min. Total 240 planned minutes, not verified seat time.
+The course starts with orientation and Diagnostic Test 1. The four study modules follow: Foundations, Visual Learners, Auditory Learners, and Kinesthetic Learners. Each module goes from Flashcards to Learn, Video lesson, Readings, and Quiz. Diagnostic Test 2 closes the learning pathway.
 
 Diagnostic Test 1 is ungraded and shows a completion confirmation only. Its score is recorded in the private sheet but omitted from participant API responses until the first final assessment. Diagnostic Test 2 displays both scores and percentage-point change, overall and by domain. The first final attempt is retained for comparison, the best final score is used for certification. The same questions with shuffled choices/order may create familiarity effects.
 
 Learning preferences are scored transparently, one unweighted point per chosen category, not a validated diagnostic instrument. Module 1 includes three automatically corrected activation questions rather than an unreviewed brainstorm. Each module has a referenced video, a link to the original source, an alternative study resource and an automatically corrected question before completion. Video availability and embedding depend on the publisher and browser. No narrated slides or reset button.
 
-Adaptive Learn uses recognition, application, typed recall, delayed repetition of errors and scheduled review. Certification requires all study components, initial mastery, at least 80% in each module quiz and at least 80% in the final assessment. Use the same browser and device to preserve local progress; the registered identity number and four-character code restore synchronized records. No reset of the existing storage namespace.
+Adaptive Learn uses recognition, application, typed recall, delayed repetition of errors and scheduled review. Certification requires all study components, initial mastery, at least 80% in each module quiz and at least 80% in the final assessment. Completed study milestones and submitted scores are synchronized with the course account. Sign in on another device to restore synchronized records. Unsynced progress and unsubmitted quiz drafts remain on the device where they were entered. The existing storage namespace is unchanged.
 
 ## Files
 - index.html: hosted application, in-page registration, diagnostic comparison.
